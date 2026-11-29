@@ -128,3 +128,5 @@ Character fixes (28 Nov 2026, evening). These build on another session's rewrite
 - The active section is the one filling most of the screen, with a 15% margin before switching, so he no longer flips at section edges.
 - The skimming line is now "No rush, take your time.". It fires anywhere a section is skipped and is followed by the section's own line.
 - Hard rules: `notes/animation.md`.
+
+Positioning (29 Nov 2026): Satyam doesn't use a job title. The homepage headline is "Hi, I'm Satyam & I design stuff." The tab title, meta description, share title and homepage share image all follow it. The About section now opens with his own bio, "Just a designer" (lightly edited from his words, with the electricity line softened to "by a lot"), followed by "How I work" and the workflow diagrams. The room-references line was removed from the intro because the bio covers it. Case study fact strips still list "Product designer" or "Lead designer" as his role on that project.

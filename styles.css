@@ -47,7 +47,7 @@ section > .label, footer > .label { margin-bottom: 12px; }
 section > .heading, footer > .heading { margin-bottom: 28px; font-size: clamp(28px, 2.6vw, 38px); }
 
 /* Intro */
-#home h1 { font-size: clamp(44px, 4.6vw, 64px); }
+#home h1 { font-size: clamp(44px, 4.6vw, 64px); text-wrap: balance; }
 .intro { margin-top: 28px; color: var(--muted); max-width: 54ch; }
 .intro p + p { margin-top: 14px; }
 .intro strong { color: var(--ink); font-weight: 600; }
@@ -77,6 +77,13 @@ section > .heading, footer > .heading { margin-bottom: 28px; font-size: clamp(28
 .playground-link { display: grid; gap: 8px; margin-top: 48px; padding: 24px 0; border-block: 1px solid var(--rule); text-decoration: none; }
 .playground-link:hover { color: inherit; }
 .pl-title { font: 400 22px/1.25 var(--display); letter-spacing: -.01em; }
+
+/* About: bio, then the workflow */
+.bio { max-width: 60ch; color: var(--muted); }
+.bio p + p { margin-top: 16px; }
+.bio strong { color: var(--ink); font-weight: 600; }
+.label.how { margin-top: clamp(48px, 6vw, 72px); margin-bottom: 10px; }
+.subheading { margin-bottom: 22px; font: 400 clamp(22px, 2vw, 28px)/1.15 var(--display); letter-spacing: -.02em; }
 
 /* Workflows */
 .workflows { display: grid; gap: 16px; }

@@ -16,7 +16,7 @@ const check = async (frame, label) => frame.evaluate(async label => {
   const blocks = ['.about', '#work .feature:nth-child(1)', '#work .feature:nth-child(2)', '#work .feature:nth-child(3)', '.process', '.note-paper', '.photos'].map(s => [s, document.querySelector(s).getBoundingClientRect()]);
   for (let i = 1; i < blocks.length; i++) if (blocks[i][1].top < blocks[i - 1][1].bottom - 0.5) issues.push(`overlap ${blocks[i - 1][0]} / ${blocks[i][0]}`);
   const R = s => document.querySelector(s).getBoundingClientRect();
-  const gaps = { 'about→zorro': [R('.about').bottom, R('#work .feature:nth-child(1)').top, 44], 'zorro→jumbo': [R('#work .feature:nth-child(1)').bottom, R('#work .feature:nth-child(2)').top, 20], 'jumbo→vertera': [R('#work .feature:nth-child(2)').bottom, R('#work .feature:nth-child(3)').top, 20], 'vertera→process': [R('#work').bottom, R('.process').top, 44], 'process→note': [R('.process').bottom, R('.note-paper').top, 44] };
+  const gaps = { 'about→zorro': [R('.about').bottom, R('#work .feature:nth-child(1)').top, 32], 'zorro→jumbo': [R('#work .feature:nth-child(1)').bottom, R('#work .feature:nth-child(2)').top, 24], 'jumbo→vertera': [R('#work .feature:nth-child(2)').bottom, R('#work .feature:nth-child(3)').top, 24], 'vertera→process': [R('#work').bottom, R('.process').top, 44], 'process→note': [R('.process').bottom, R('.note-paper').top, 44] };
   for (const [k, [a, z, want]] of Object.entries(gaps)) if (Math.abs(z - a - want) > 1) issues.push(`${k} is ${Math.round(z - a)}px, expected ${want}px`);
   const pols = [...document.querySelectorAll('.polaroid')].map(e => e.getBoundingClientRect());
   const vis = Math.min(...pols.map(r => r.top)) - document.querySelector('.note-paper').getBoundingClientRect().bottom;
@@ -37,10 +37,13 @@ const checkCaseStudies = async (frame, expectedWidth) => {
       throw new Error('Case-study images loaded before opening a sheet');
     }
   });
-  const hasInsetFocus = selector => {
+  const hasKeyboardFocus = (selector, indicator) => {
     const element = document.querySelector(selector);
     const style = getComputedStyle(element);
-    return document.activeElement === element && style.outlineStyle !== 'none' && style.outlineOffset === '-2px';
+    if (document.activeElement !== element || style.outlineStyle !== 'none') return false;
+    return indicator === 'marker'
+      ? getComputedStyle(element, '::before').content === '""'
+      : style.backgroundColor === 'rgb(35, 35, 35)' && style.color === 'rgb(255, 255, 255)';
   };
   for (const project of ['jumbo', 'zorro', 'vertera']) {
     const selector = `#case-${project}`;
@@ -51,14 +54,14 @@ const checkCaseStudies = async (frame, expectedWidth) => {
     await frame.focus(link);
     await p.keyboard.press('Enter');
     await frame.waitForSelector(`${selector}[open]`);
-    await frame.waitForFunction(hasInsetFocus, { timeout: 3000 }, `${selector} .close`);
+    await frame.waitForFunction(hasKeyboardFocus, { timeout: 3000 }, `${selector} .close`, 'fill');
     await frame.evaluate(async (selector, expectedWidth) => {
       const sheet = document.querySelector(selector);
       const body = sheet.querySelector('.sheet-body');
       const close = sheet.querySelector('.close');
       if (document.activeElement !== close) throw new Error(`${selector} did not focus its close button`);
       const closeBox = close.getBoundingClientRect();
-      if (closeBox.width !== 32 || closeBox.height !== 32 || getComputedStyle(close).borderRadius !== '4px') {
+      if (closeBox.width !== 32 || closeBox.height !== 32 || parseFloat(getComputedStyle(close).borderRadius) < 16) {
         throw new Error(`${selector} dismiss control has the wrong size or radius`);
       }
       if (body.scrollWidth > body.clientWidth + 1) throw new Error(`${selector} overflows horizontally`);
@@ -89,7 +92,7 @@ const checkCaseStudies = async (frame, expectedWidth) => {
     await p.keyboard.press('Escape');
     await frame.waitForFunction((selector, link) => !document.querySelector(selector).open &&
       document.activeElement === document.querySelector(link), {}, selector, link);
-    await frame.waitForFunction(hasInsetFocus, { timeout: 3000 }, link);
+    await frame.waitForFunction(hasKeyboardFocus, { timeout: 3000 }, link, 'marker');
     await frame.click(link);
     await frame.waitForFunction(selector => {
       const sheet = document.querySelector(selector);
@@ -104,6 +107,12 @@ const checkSwipe = async (frame, label, cols) => {
   await frame.click('[data-open="swipe"]');
   await frame.waitForFunction(() => document.getElementById('swipe').open);
   const r = await frame.evaluate(async () => {
+    const close = document.querySelector('#swipe .close').getBoundingClientRect();
+    const title = document.querySelector('#swipe-title').getBoundingClientRect();
+    const sameDismiss = close.width === 32 && parseFloat(getComputedStyle(document.querySelector('#swipe .close')).borderRadius) >= 16;
+    const centred = Math.abs(title.left + title.width / 2 - innerWidth / 2) < 1;
+    const meta = document.querySelector('#swipe .meta-row');
+    const metaOk = !meta.offsetParent || (meta.scrollWidth <= meta.clientWidth && meta.getBoundingClientRect().right < title.left);
     const body = document.querySelector('#swipe .swipe-body');
     for (let y = 0; y <= body.scrollHeight; y += 300) { body.scrollTop = y; await new Promise(r => setTimeout(r, 60)); }
     await new Promise(r => setTimeout(r, 1500));
@@ -115,7 +124,7 @@ const checkSwipe = async (frame, label, cols) => {
     document.querySelector('#swipe .swipe-chip[data-filter="motion"]').click();
     const shown = items.filter(i => !i.hidden).length;
     document.querySelector('#swipe .swipe-chip[data-filter="all"]').click();
-    return { cols: lefts.size, broken: imgs.filter(i => !i.complete || !i.naturalWidth).length, motions, ready, shown,
+    return { sameDismiss, centred, metaOk, cols: lefts.size, broken: imgs.filter(i => !i.complete || !i.naturalWidth).length, motions, ready, shown,
       overflow: body.scrollWidth > body.clientWidth + 1 };
   });
   const bad = [];
@@ -124,6 +133,9 @@ const checkSwipe = async (frame, label, cols) => {
   if (r.ready !== r.motions) bad.push(`${r.ready}/${r.motions} motions ready`);
   if (r.shown !== r.motions) bad.push(`Motion filter shows ${r.shown}`);
   if (r.overflow) bad.push('sideways overflow');
+  if (!r.sameDismiss) bad.push('dismiss button is not the shared 32px round one');
+  if (!r.centred) bad.push('title not centred on the page');
+  if (!r.metaOk) bad.push('greeting/time/visitors row clipped or touching the title');
   await frame.click('#swipe .close');
   await frame.waitForFunction(() => !document.getElementById('swipe').open);
   return `${label} swipe file: ${bad.length ? 'FAIL ' + bad.join('; ') : 'OK'}`;

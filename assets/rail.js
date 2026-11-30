@@ -31,22 +31,19 @@ function greet() {
   const h = now.getHours();
   const part = h >= 5 && h < 12 ? 0 : h >= 12 && h < 17 ? 1 : 2;
   const day = h >= 6 && h < 18;
-  const g = document.querySelector('[data-greeting]');
-  const clock = document.querySelector('[data-clock]');
-  if (g) { g.textContent = GREETINGS[lang][part]; g.lang = lang; }
+  // Every meta row on the page: the sidebar and the swipe file header.
+  document.querySelectorAll('[data-greeting]').forEach(g => { g.textContent = GREETINGS[lang][part]; g.lang = lang; });
   document.querySelectorAll('[data-icon]').forEach(i => i.toggleAttribute('hidden', i.dataset.icon !== (day ? 'day' : 'night'))); // SVGs have no .hidden property
-  if (clock) {
-    clock.textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }); // "10:22 PM", as in Figma, in the visitor's own time zone
-    clock.dateTime = now.toISOString();
-  }
+  const time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }); // "10:22 PM", as in Figma, in the visitor's own time zone
+  document.querySelectorAll('[data-clock]').forEach(clock => { clock.textContent = time; clock.dateTime = now.toISOString(); });
   // Next update exactly on the next minute.
   setTimeout(greet, 60_000 - (now.getSeconds() * 1000 + now.getMilliseconds()) + 50);
 }
 
 /* ── Visitors: each browser is counted once; the server adds the 800 head start ── */
 async function visitors() {
-  const out = document.querySelector('[data-visitors]');
-  if (!out) return;
+  const outs = document.querySelectorAll('[data-visitors]');
+  if (!outs.length) return;
   const KEY = 'iamsatyam:counted';
   let counted = false;
   try { counted = localStorage.getItem(KEY) === '1'; } catch {}
@@ -56,8 +53,7 @@ async function visitors() {
     const { visitors: n } = await res.json();
     if (!Number.isFinite(n)) return;
     if (!counted) try { localStorage.setItem(KEY, '1'); } catch {}
-    out.textContent = `${n.toLocaleString()} visitors`;
-    out.hidden = false;
+    outs.forEach(out => { out.textContent = `${n.toLocaleString()} visitors`; out.hidden = false; });
     document.querySelectorAll('[data-visitors-sep]').forEach(s => { s.hidden = false; });
   } catch { /* offline or local preview without the API: the count simply stays hidden */ }
 }

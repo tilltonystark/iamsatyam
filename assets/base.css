@@ -68,7 +68,7 @@ h1, h2, h3, h4 { text-wrap: balance; font: inherit; }
 
 /* The hotspot is the rounded tip in the cursor image's pixel coordinates. */
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
-  html { cursor: url("icons/navigation-cursor.svg") 6 2, auto; }
+  html { cursor: url("icons/navigation-cursor.svg") 5 2, auto; }
   :where(input, textarea, select, [contenteditable]) { cursor: auto; }
   button, :where(a[href], summary) { cursor: inherit; }
 }
@@ -89,18 +89,19 @@ h1, h2, h3, h4 { text-wrap: balance; font: inherit; }
 strong, b { font-weight: var(--weight-strong); color: var(--text-strong); }
 em { font-style: normal; font-weight: var(--weight-emphasis); color: var(--text-strong); }
 
-/* ── Focus: visible for keyboards, never for mouse clicks ── */
-:focus-visible {
-  outline: var(--gap-hair) solid var(--text-muted);
-  outline-offset: calc(-1 * var(--gap-hair));
-  border-radius: var(--radius-tile);
+/* ── Keyboard focus uses the control's own surface or text. ── */
+:focus { outline: none; }
+a:focus-visible { text-decoration: underline; }
+button:focus-visible { background: var(--bg-action); color: var(--text-on-action); }
+
+@media (forced-colors: active) {
+  button:focus-visible { forced-color-adjust: none; background: Highlight; color: HighlightText; }
 }
-:focus:not(:focus-visible) { outline: none; }
 
 /* ── Helpers ── */
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .skip-link { position: absolute; left: var(--grid-margin); top: var(--px-8); z-index: 10; padding: var(--pad-chip); border-radius: var(--radius-pill); background: var(--bg-action); color: var(--text-on-action); transform: translateY(-200%); }
-.skip-link:focus-visible { transform: none; outline-color: var(--text-on-action); }
+.skip-link:focus-visible { transform: none; }
 
 /* ── Motion safety: every animation in the site has this off switch ── */
 @media (prefers-reduced-motion: reduce) {

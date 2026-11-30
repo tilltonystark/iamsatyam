@@ -98,6 +98,7 @@
   --track-title: -.024em;
   --track-heading: -.03em;
   --track-body: -.013em;
+  --track-nav: -0.16px;
   --track-label: .06em;   /* uppercase needs air */
   --weight-emphasis: var(--weight-medium);
   --weight-strong: var(--weight-semibold);
@@ -110,10 +111,12 @@
   --gap-inline: var(--px-8);    /* chips, icon + text, meta row */
   --gap-stack: var(--px-12);    /* media + its caption, tiles in a column */
   --gap-group: var(--px-16);    /* paragraphs, blocks inside a card */
-  --gap-list: var(--px-20);     /* homepage project list, sidebar cards */
+  --gap-list: var(--px-20);     /* general list spacing */
   --gap-chapter: var(--px-28);  /* between case study chapters */
   --gap-section: var(--px-32);  /* generous spacing inside sections */
   --gap-home-section: 44px;     /* separates the homepage sections */
+  --gap-home-work-start: var(--px-32);
+  --gap-home-projects: var(--px-24);
   --gap-end: var(--px-64);      /* page bottom, sidebar top to first card */
   --pad-chip: 7px var(--px-12); /* figma 7/12: keeps chips 28px tall */
   --pad-card: var(--px-12) var(--px-16);
@@ -127,7 +130,7 @@
   --radius-card: var(--r-8);    /* media cards, note cards */
   --radius-large: var(--r-12);  /* About card, full-width media card */
   --radius-device: var(--r-12); /* phone bezel */
-  --radius-pill: var(--r-full); /* chips, close button */
+  --radius-pill: var(--r-full); /* chips, the dismiss button */
   --bezel: 3px;                 /* phone frame, homepage size */
   --bezel-lg: 7px;              /* phone frame, case study size */
 
@@ -148,7 +151,9 @@
   --sheet-max: 834px;           /* default sheet cap and case study reference at 1024px */
   --sheet-wide-max: 1024px;     /* swipe file sheet */
   --sheet-inset: var(--px-24);  /* space around a sheet on desktop */
-  --size-case-dismiss: var(--px-32);
+  --size-dismiss: var(--px-32);
+  --size-dismiss-hit-area: 44px;
+  --size-focus-marker: var(--px-8);
   --measure: 65ch;              /* longest readable line */
 
   /* MOTION: tokens per job. Every one has a reduced-motion path (DESIGN.md). */

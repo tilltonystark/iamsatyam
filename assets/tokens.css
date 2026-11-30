@@ -110,10 +110,12 @@
   --gap-inline: var(--px-8);    /* chips, icon + text, meta row */
   --gap-stack: var(--px-12);    /* media + its caption, tiles in a column */
   --gap-group: var(--px-16);    /* paragraphs, blocks inside a card */
-  --gap-list: var(--px-20);     /* homepage project list, sidebar cards */
+  --gap-list: var(--px-20);     /* general list spacing */
   --gap-chapter: var(--px-28);  /* between case study chapters */
   --gap-section: var(--px-32);  /* generous spacing inside sections */
   --gap-home-section: 44px;     /* separates the homepage sections */
+  --gap-home-work-start: var(--px-32);
+  --gap-home-projects: var(--px-24);
   --gap-end: var(--px-64);      /* page bottom, sidebar top to first card */
   --pad-chip: 7px var(--px-12); /* figma 7/12: keeps chips 28px tall */
   --pad-card: var(--px-12) var(--px-16);

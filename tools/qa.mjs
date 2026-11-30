@@ -115,7 +115,8 @@ const checkSwipe = async (frame, label, cols) => {
     const metaOk = !meta.offsetParent || (meta.scrollWidth <= meta.clientWidth && meta.getBoundingClientRect().right < title.left);
     const body = document.querySelector('#swipe .swipe-body');
     for (let y = 0; y <= body.scrollHeight; y += 300) { body.scrollTop = y; await new Promise(r => setTimeout(r, 60)); }
-    await new Promise(r => setTimeout(r, 1500));
+    // Motions load lazily; give slow loads up to 8s before calling it a failure.
+    for (let t = 0; t < 80 && document.querySelectorAll('#swipe .motion-stage.is-ready').length < document.querySelectorAll('#swipe [data-motion]').length; t++) await new Promise(r => setTimeout(r, 100));
     const items = [...document.querySelectorAll('#swipe .swipe-item')];
     const lefts = new Set(items.map(i => Math.round(i.getBoundingClientRect().left)));
     const imgs = [...document.querySelectorAll('#swipe img')];

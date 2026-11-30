@@ -66,7 +66,7 @@ const ITEMS = [
 
 // Grid tiles are about 235px wide at 1024 and 330px at the 1440 cap; previews go much larger.
 const WIDTHS = [400, 600, 800, 1200, 1600];
-const SIZES = '(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw';
+const SIZES = 'auto, (max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw';
 // Same settings as the "screen" profile in tools/images.mjs (tested on UI screenshots, DESIGN.md).
 const AVIF = { quality: 66, effort: 6, chromaSubsampling: '4:4:4' };
 const WEBP = { quality: 86, effort: 6 };

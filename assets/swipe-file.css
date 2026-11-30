@@ -54,7 +54,7 @@
 .swipe-media[role="button"] { touch-action: manipulation; }
 @media (hover: hover) and (pointer: fine) {
   .swipe-media[role="button"] { transition: box-shadow var(--dur-hover) ease; }
-  .swipe-media[role="button"]:hover { box-shadow: var(--shadow-screen); }
+  .swipe-media[role="button"]:hover { box-shadow: var(--shadow-photo); }
 }
 .swipe-media[role="button"]:focus-visible::before {
   content: ""; position: absolute; inset-block-start: var(--gap-stack); inset-inline-start: var(--gap-stack);
@@ -162,4 +162,28 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .motion-stage, .motion-stage.is-ready { filter: none; transition: none; }
+}
+
+/* Keep feedback above the reserved media space and any cached thumbnail. */
+.viewer-art { position: relative; }
+.viewer-art > picture, .viewer-art > .viewer-thumbnail { grid-area: 1 / 1; }
+.viewer-image.is-pending { opacity: 0; }
+.swipe-media-status {
+  position: absolute; inset: 0; z-index: 1;
+  display: grid; place-items: center; pointer-events: none;
+  color: var(--text-strong); font: var(--type-label);
+  background: var(--bg-surface);
+}
+.swipe-media-status.is-loading { color: transparent; background: transparent; font-size: 0; }
+.swipe-media-status.is-loading::after {
+  content: ""; position: absolute;
+  inline-size: var(--gap-group); block-size: var(--gap-group);
+  border: thin solid var(--border-default); border-block-start-color: var(--text-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg-raised);
+  box-shadow: 0 0 0 var(--gap-tight) var(--bg-raised);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .swipe-media-status.is-loading::after { animation: swipe-loading calc(2 * var(--dur-image)) linear infinite; }
+  @keyframes swipe-loading { to { transform: rotate(1turn); } }
 }

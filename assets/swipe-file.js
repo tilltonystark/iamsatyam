@@ -19,6 +19,28 @@ if (sheet) {
     });
   }
 
+  function mediaStatus(media) {
+    const status = document.createElement('span');
+    status.className = 'swipe-media-status';
+    status.setAttribute('role', 'status');
+    status.hidden = true;
+    media.append(status);
+    return state => {
+      status.classList.toggle('is-loading', state === 'loading');
+      status.hidden = !state;
+      status.textContent = state === 'loading' ? 'Loading preview' : state ? 'Preview unavailable' : '';
+    };
+  }
+
+  for (const media of sheet.querySelectorAll('.swipe-media:has(picture)')) {
+    const image = media.querySelector('img');
+    if (image.complete && image.naturalWidth) continue;
+    const status = mediaStatus(media);
+    image.addEventListener('load', () => status(), { once: true });
+    image.addEventListener('error', () => status('error'), { once: true });
+    status(image.complete && image.currentSrc ? 'error' : 'loading');
+  }
+
   // ── Motions ──
   const players = new Map();   // tile → player
   const playing = new Set();
@@ -63,7 +85,9 @@ if (sheet) {
   };
 
   async function load(tile) {
-    const data = await (await fetch(tile.dataset.motion)).json();
+    const response = await fetch(tile.dataset.motion);
+    if (!response.ok) throw new Error('Could not load motion preview');
+    const data = await response.json();
     const stage = document.createElement('div');
     stage.className = 'motion-stage';
     stage.style.width = `${data.w}px`;
@@ -106,20 +130,46 @@ if (sheet) {
     return player;
   }
 
+  const motionStatuses = new Map();
+  const motionPlayer = tile => {
+    if (players.has(tile)) return players.get(tile);
+    const status = motionStatuses.get(tile);
+    status('loading');
+    const pending = load(tile).then(player => {
+      players.set(tile, player);
+      status();
+      if (viewer?.open) {
+        if (tile.dataset.visible === '1') pausedForViewer.add(player);
+      } else if (tile.dataset.visible === '1') start(player);
+      return player;
+    }).catch(() => {
+      players.delete(tile);
+      status('error');
+      return null;
+    });
+    players.set(tile, pending);
+    return pending;
+  };
+
   const io = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) { const p = players.get(target); if (p && !(p instanceof Promise)) stop(p); continue; }
-      let p = players.get(target);
-      if (!p) {
-        p = load(target).then(ready => { players.set(target, ready); if (target.dataset.visible === '1') start(ready); return ready; })
-          .catch(() => { players.delete(target); });   // a failed load leaves the plain tile; retried next time it's seen
-        players.set(target, p);
-      } else if (!(p instanceof Promise)) start(p);
+      target.dataset.visible = isIntersecting ? '1' : '0';
+      const player = players.get(target);
+      if (!isIntersecting) {
+        if (player?.stage && !player.previewStage) stop(player);
+      } else if (player?.stage) {
+        if (viewer?.open) pausedForViewer.add(player);
+        else start(player);
+      } else motionPlayer(target);
     }
-    for (const { target, isIntersecting } of entries) target.dataset.visible = isIntersecting ? '1' : '0';
   }, { rootMargin: '200px 0px' });
 
-  for (const tile of sheet.querySelectorAll('.swipe-media[data-motion]')) io.observe(tile);
+  for (const tile of sheet.querySelectorAll('.swipe-media[data-motion]')) {
+    const status = mediaStatus(tile);
+    status('loading');
+    motionStatuses.set(tile, status);
+    io.observe(tile);
+  }
 
   // ── Full-screen viewer ──
   const viewer = document.getElementById('swipe-viewer');
@@ -136,6 +186,7 @@ if (sheet) {
     let activePlayer = null;
     let changeId = 0;
     let opening = false;
+    let openingTransition = null;
 
     const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
     const visibleCards = () => cards.filter(card => !card.hidden);
@@ -156,19 +207,6 @@ if (sheet) {
       art.style.setProperty('--viewer-aspect', `${ratio}`);
       return width;
     }
-    const motionPlayer = async media => {
-      let player = players.get(media);
-      if (!player) {
-        player = load(media);
-        players.set(media, player);
-      }
-      if (player instanceof Promise) {
-        player = await player;
-        if (player) players.set(media, player);
-      }
-      return player;
-    };
-
     for (const card of cards) {
       const media = card.querySelector('.swipe-media');
       const heading = card.querySelector('.swipe-caption p:first-child')?.textContent.trim() || 'Swipe file item';
@@ -187,17 +225,28 @@ if (sheet) {
       count.textContent = `${index + 1} / ${total}`;
     }
 
-    async function showArt(card) {
+    async function showArt(card, id) {
       if (activePlayer) {
         activePlayer.previewStage = null;
-        if (viewer.open) stop(activePlayer);
+        stop(activePlayer);
       }
       activePlayer = null;
       art.replaceChildren();
+      const status = mediaStatus(art);
+      status('loading');
       const media = card.querySelector('.swipe-media');
       if (media.dataset.motion) {
+        const style = getComputedStyle(media);
+        const bounds = media.getBoundingClientRect();
+        sizeArt((bounds.width / bounds.height) || 1);
+        art.classList.add('is-motion');
+        art.style.setProperty('--motion-bg', style.getPropertyValue('--motion-bg'));
         const player = await motionPlayer(media);
-        if (!player) return;
+        if (id !== changeId) return;
+        if (!player) {
+          status('error');
+          return;
+        }
         const stage = player.stage.cloneNode(true);
         stage.style.position = 'absolute';
         stage.style.inset = '0 auto auto 0';
@@ -206,9 +255,8 @@ if (sheet) {
         fit.style.width = `${player.width}px`;
         fit.style.height = `${player.height}px`;
         fit.append(stage);
-        art.classList.add('is-motion');
         const width = sizeArt(player.width / player.height);
-        art.style.setProperty('--motion-bg', getComputedStyle(media).getPropertyValue('--motion-bg'));
+        status();
         art.append(fit);
         activePlayer = player;
         player.previewStage = stage;
@@ -220,9 +268,10 @@ if (sheet) {
       } else {
         art.classList.remove('is-motion');
         art.style.removeProperty('--motion-bg');
-        const picture = media.querySelector('picture')?.cloneNode(true);
-        if (!picture) return;
+        const original = media.querySelector('img');
+        const picture = media.querySelector('picture').cloneNode(true);
         const image = picture.querySelector('img');
+        picture.className = 'viewer-image is-pending';
         const width = Number(image.getAttribute('width')) || image.naturalWidth || 1;
         const height = Number(image.getAttribute('height')) || image.naturalHeight || 1;
         const previewWidth = sizeArt(width / height);
@@ -230,21 +279,34 @@ if (sheet) {
         image.loading = 'eager';
         image.fetchPriority = 'high';
         image.removeAttribute('data-resolve');
+        image.classList.remove('loading-blur', 'is-loaded');
         art.append(picture);
-        await image.decode().catch(() => {});
+
+        let thumbnail;
+        if (original.complete && original.naturalWidth) {
+          thumbnail = new Image();
+          thumbnail.alt = '';
+          thumbnail.className = 'viewer-thumbnail';
+          thumbnail.src = original.currentSrc;
+          art.prepend(thumbnail);
+        }
+        try {
+          await image.decode();
+          if (id !== changeId) return;
+          picture.classList.remove('is-pending');
+          thumbnail?.remove();
+          status();
+        } catch {
+          if (id === changeId) status('error');
+        }
       }
     }
 
-    function clearTransitionNames() {
-      activeTile?.querySelector('.swipe-media')?.style.removeProperty('view-transition-name');
+    function clearTransitionNames(source) {
+      source?.style.removeProperty('view-transition-name');
       art.style.removeProperty('view-transition-name');
       document.documentElement.removeAttribute('data-swipe-transition');
       document.documentElement.removeAttribute('data-swipe-exiting');
-    }
-
-    function fitMotionPreview() {
-      const fit = art.querySelector('.viewer-motion-fit');
-      if (fit && activePlayer && art.clientWidth) fit.style.scale = String(art.clientWidth / activePlayer.width);
     }
 
     async function openViewer(card, animate = true) {
@@ -255,8 +317,13 @@ if (sheet) {
       opening = true;
       activeTile = card;
       updateDetails(card, activeIndex, list.length);
-      try { await showArt(card); } catch { opening = false; activeTile = null; return; }
-      pauseForViewer(activePlayer);
+      const id = ++changeId;
+      const open = () => {
+        viewer.showModal();
+        pauseForViewer(null);
+        void showArt(card, id);
+        closeButton.focus({ preventScroll: true });
+      };
 
       const source = card.querySelector('.swipe-media');
       const shared = animate && !reduced.matches && typeof document.startViewTransition === 'function';
@@ -264,43 +331,49 @@ if (sheet) {
         source.style.viewTransitionName = 'swipe-art';
         art.style.viewTransitionName = 'swipe-art';
         document.documentElement.setAttribute('data-swipe-transition', '');
-        const transition = document.startViewTransition(async () => {
-          viewer.showModal();
+        const transition = openingTransition = document.startViewTransition(() => {
+          open();
           source.style.viewTransitionName = 'none';
-          await nextFrame();
-          fitMotionPreview();
-          closeButton.focus({ preventScroll: true });
         });
-        opening = false;
-        transition.finished.catch(() => {}).finally(clearTransitionNames);
+        const resetOpening = () => { opening = false; };
+        transition.updateCallbackDone.then(resetOpening, resetOpening);
+        transition.finished.catch(() => {}).finally(() => {
+          if (openingTransition !== transition) return;
+          openingTransition = null;
+          clearTransitionNames(source);
+        });
       } else {
         if (!animate) viewer.setAttribute('data-instant', '');
-        viewer.showModal();
+        open();
         await nextFrame();
-        fitMotionPreview();
-        closeButton.focus({ preventScroll: true });
         if (!animate) viewer.removeAttribute('data-instant');
         opening = false;
       }
     }
 
     function finishClose(card) {
-      if (activePlayer) activePlayer.previewStage = null;
+      if (activePlayer) {
+        activePlayer.previewStage = null;
+        stop(activePlayer);
+      }
       activePlayer = null;
       art.replaceChildren();
       art.classList.remove('is-motion', 'is-changing');
       viewer.removeAttribute('data-instant');
       card?.querySelector('.swipe-media')?.focus({ preventScroll: true });
-      clearTransitionNames();
+      clearTransitionNames(card?.querySelector('.swipe-media'));
       activeTile = null;
       resumeAfterViewer();
     }
 
     function closeViewer(animate = true) {
       if (!viewer.open) return;
+      const entering = openingTransition;
+      entering?.skipTransition();
+      ++changeId;
       const card = activeTile;
       const source = card?.querySelector('.swipe-media');
-      const shared = animate && source && !reduced.matches && typeof document.startViewTransition === 'function';
+      const shared = animate && source && !entering && !reduced.matches && typeof document.startViewTransition === 'function';
       if (shared) {
         source.style.viewTransitionName = 'swipe-art';
         art.style.viewTransitionName = 'swipe-art';
@@ -331,9 +404,8 @@ if (sheet) {
       }
       if (id !== changeId) return;
       updateDetails(card, activeIndex, list.length);
-      await showArt(card);
-      fitMotionPreview();
-      if (id === changeId) art.classList.remove('is-changing');
+      void showArt(card, id);
+      art.classList.remove('is-changing');
     }
 
     sheet.addEventListener('click', event => {

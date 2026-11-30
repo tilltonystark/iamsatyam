@@ -98,6 +98,7 @@
   --track-title: -.024em;
   --track-heading: -.03em;
   --track-body: -.013em;
+  --track-nav: -0.16px;
   --track-label: .06em;   /* uppercase needs air */
   --weight-emphasis: var(--weight-medium);
   --weight-strong: var(--weight-semibold);

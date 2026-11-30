@@ -59,7 +59,7 @@
   inline-size: var(--size-focus-marker); block-size: var(--size-focus-marker); background: var(--bg-action); z-index: 2; pointer-events: none;
 }
 .swipe-media picture, .swipe-media img { display: block; width: 100%; height: auto; }
-.swipe-caption { display: flex; flex-direction: column; font: var(--type-body); letter-spacing: var(--track-body); }
+.swipe-caption { display: flex; flex-direction: column; font: var(--type-body); line-height: 1.15; letter-spacing: var(--track-body); }
 .swipe-caption .c-strong { font-weight: var(--weight-emphasis); }
 .swipe-caption p { margin: 0; }
 

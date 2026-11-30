@@ -27,6 +27,7 @@
   --black-a60: rgb(0 0 0 / .6);
 
   /* Type */
+  --family-hand: "Shantell Sans", "Comic Sans MS", "Marker Felt", cursive;
   --family-sans: Inter, "Inter Fallback", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --size-11: 11px;
   --size-13: 13px;
@@ -84,7 +85,9 @@
   /* TYPE: four styles, no more. Use the shorthand vars below, never set size/weight by hand.
      Emphasis inside body text is --weight-medium (names) or --weight-semibold (key phrases); nothing else. */
   --font: var(--family-sans);
-  --font-hand: /* ASK SATYAM: handwritten accent face, Figma Hand has no web licence */ var(--family-sans);
+  /* Handwritten accent: asides, process steps, photo captions, case study margin notes.
+     Figma Hand is only licensed inside Figma, so the site uses Shantell Sans (OFL), the closest open match. */
+  --font-hand: var(--family-hand);
   --type-title: var(--weight-semibold) var(--size-28) / 32px var(--font);   /* case study title, page title */
   --type-heading: var(--weight-semibold) var(--size-18) / 24px var(--font); /* section heading, "Just a designer" */
   --type-body: var(--weight-regular) var(--size-13) / 1.5 var(--font);      /* every paragraph, caption, chip, fact */
@@ -145,6 +148,7 @@
   --dur-press: 150ms;    /* :active scale(.96) */
   --dur-hover: 150ms;    /* colour, shadow */
   --dur-pop: 200ms;      /* tooltips, the speech bubble */
+  --dur-move: 280ms;     /* something on screen moving to a new place: the nav dot */
   --dur-sheet: 240ms;    /* case study opening, with its overlay */
   --dur-sheet-out: 180ms;
   --dur-reveal: 700ms;   /* scroll reveal, kept from v1 */
@@ -155,6 +159,6 @@
   --press-scale: .96;
   --sheet-scale: .97;
 
-  /* Theme: ASK SATYAM: does v2 keep the dark theme? Figma is light only. */
+  /* Light only for now (decided 2026-11-30). */
   color-scheme: light;
 }

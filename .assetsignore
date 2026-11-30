@@ -11,3 +11,8 @@ character-motion/server.mjs
 character-motion/demo.jsx
 character-motion/package.json
 character-motion/index.html
+worker.js
+package.json
+package-lock.json
+tools
+media-src

@@ -29,16 +29,37 @@
   position: sticky;
   top: 0;
   align-self: start;
-  max-height: 100dvh;
-  overflow-y: auto;
+  height: 100dvh;                 /* the sidebar holds still while the content scrolls */
+  overflow-y: auto;               /* short screens: the sidebar scrolls itself rather than clipping */
   scrollbar-width: none;
   display: flex;
   flex-direction: column;
-  padding-block: var(--pad-page);
+  padding-block: var(--pad-page); /* nav ends 24px from the bottom, like the top */
 }
-.rail-meta { display: flex; align-items: center; gap: var(--gap-inline); min-height: 20px; }
+.rail-meta { display: flex; align-items: center; gap: var(--gap-inline); min-height: 20px; white-space: nowrap; }
+.rail-meta .sep { flex: none; width: var(--gap-hair); height: var(--gap-hair); border-radius: var(--radius-pill); background: currentColor; opacity: .75; }
+.rail-meta svg { flex: none; }
 .rail-stack { display: flex; flex-direction: column; gap: var(--gap-list); margin-top: var(--gap-end); }
+
+/* Nav: pinned to the bottom-left of the sidebar. A small square marks the active item and
+   slides to whichever item becomes active. Muted → body on hover → strong when active. */
+.rail-nav { position: relative; margin-top: auto; padding-top: var(--gap-section); }
 .rail-nav ul { display: flex; flex-direction: column; gap: var(--px-6); }
+.rail-nav a { display: inline-block; color: var(--text-muted); transition: color var(--dur-hover) ease; }
+.rail-nav a[aria-current] { color: var(--text-strong); }
+@media (hover: hover) and (pointer: fine) {
+  .rail-nav a:hover { color: var(--text-body); }
+  .rail-nav a[aria-current]:hover { color: var(--text-strong); }
+}
+.nav-dot {
+  position: absolute; left: 0; top: 0;  /* an indicator over the list, placed by assets/rail.js */
+  width: var(--gap-tight); height: var(--gap-tight);
+  background: var(--text-strong);
+  pointer-events: none;
+  opacity: 0;
+}
+.nav-dot.is-placed { opacity: 1; }
+.nav-dot.is-live { transition: transform var(--dur-move) var(--ease-move); }
 
 /* ── Content column: an 8-column subgrid, so blocks share the page's columns ── */
 .content {
@@ -50,7 +71,7 @@
   padding-block: var(--pad-page) var(--gap-end);
   min-width: 0;
 }
-.content > * { grid-column: 1 / -1; min-width: 0; }
+.content > * { grid-column: 1 / -1; min-width: 0; scroll-margin-top: var(--pad-page); } /* nav jumps land 24px from the top */
 .stack-list { display: grid; grid-template-columns: subgrid; row-gap: var(--gap-list); }
 
 /* A project row: media on 5 columns, its text on 3, bottoms aligned (Figma Zorro / Vertera rows). */
@@ -64,13 +85,17 @@
 @media (max-width: 899px) {
   .rail { grid-column: 1 / span 4; }
 }
+/* Short screens: the nav must stay pinned, so the least important card (.rail-optional) steps aside. */
+@media (min-width: 720px) and (max-height: 659px) {
+  .rail .rail-optional { display: none; }
+}
 
 @media (max-width: 719px) {
   .page { --grid-columns: 4; --grid-margin: var(--px-16); }
-  .rail { grid-column: 1 / -1; position: static; max-height: none; overflow: visible; }
+  .rail { grid-column: 1 / -1; position: static; height: auto; overflow: visible; padding-bottom: 0; }
   .rail-stack { margin-top: var(--gap-section); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-stack); }
-  .rail-stack > .rail-nav { grid-column: 1 / -1; }
-  .rail-nav ul { flex-direction: row; flex-wrap: wrap; column-gap: var(--gap-group); }
+  .rail-nav { margin-top: 0; padding-top: var(--gap-group); }
+  .rail-nav ul { flex-direction: row; flex-wrap: wrap; column-gap: var(--gap-group); row-gap: var(--px-6); }
   .content { grid-column: 1 / -1; padding-top: var(--gap-section); }
   .feature > .feature-media, .feature > .feature-text,
   .feature.is-flipped > .feature-media, .feature.is-flipped > .feature-text { grid-column: 1 / -1; grid-row: auto; }

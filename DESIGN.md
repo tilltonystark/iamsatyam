@@ -1,6 +1,6 @@
 # Design system, v2
 
-A quiet grey moodboard: one sans face in four styles, four text greys, real work in soft frames, and a handwritten voice for asides. The work carries the colour; the interface stays grey.
+A quiet grey moodboard: Inter in four styles, one handwritten face for asides, four text greys, real work in soft frames. The work carries the colour; the interface stays grey.
 
 Source of values: `assets/tokens.css`. Source of visuals: Figma "Website" section. Visual check: `notes/design-system.html`.
 
@@ -36,7 +36,10 @@ Faint is #707070, not Figma's #8e8e8e, because #8e8e8e reads at 3.1:1 and fails 
 - Emphasis inside body: `--weight-emphasis` for names (Zorro, Jumbo), `--weight-strong` for a key phrase. Never a size change.
 - Nothing renders below 11px. Figma's 9 and 10px captions become Label or Body.
 - Headings use Inter's built-in optical size, so 28px gets the Display cut automatically. Don't load a separate Inter Display.
-- The handwritten face (`--font-hand`) is an accent, not a fifth style: it reuses Body or Label sizes. **Not decided yet.**
+- Two families only: Inter and the handwritten face (`--font-hand`). No serif, no third family.
+  Three voices read as indecision; two read as a system.
+- The handwritten face is an accent, not a fifth style: it reuses Body or Label sizes, in `--text-muted` or `--text-faint`. Use it for asides, process steps, photo captions and case study margin notes.
+- Figma Hand is licensed only inside Figma products, so the site uses Shantell Sans (open licence), the closest match. Swap it in one place: `--family-hand` in tokens.css.
 
 ## Surfaces and corners
 
@@ -64,6 +67,9 @@ Read from the Figma layout grid: 12 columns, 12px gutter, 24px margin at 1024, r
   Absolute layouts break the moment text or images change size.
 - The content column is a `subgrid`, so blocks snap to the page columns: project media spans 5, its text spans 3 (`.feature`, `.is-flipped`, `.is-wide`).
 - Case studies and the swipe file open in a native `<dialog class="sheet">` (834 wide; `.is-wide` for 1024). It gets Esc, focus trapping and the backdrop for free; on phones it becomes a bottom sheet.
+- Sidebar: sticky at full height; the meta row (greeting, the visitor's local time, visitor count) at the top, the nav pinned 24px from the left and bottom. Under 660px tall, `.rail-optional` (the video card) steps aside so the nav never leaves the screen.
+- Nav colours: muted, body on hover, strong when active. The colour change gives the hover feedback with no layout shift, which a weight change would cause.
+- Visitor count: `worker.js` (Cloudflare Durable Object) counts each browser once and adds 800. `assets/rail.js` hides the count if the API is unreachable.
 - Check against Figma: add `?grid` to any page URL, or press Shift+G, to overlay the grid.
 
 ## Page head and rendering
@@ -83,6 +89,7 @@ Every page starts with the head in `notes/layout.html`: `width=device-width, ini
 | Case study / swipe file opens | `--dur-sheet`, `--ease-sheet`, `--sheet-scale` | Overlay and sheet share timing. Closes faster with `--dur-sheet-out`, `--ease-exit`. |
 | Scroll reveal | `--dur-reveal`, `--reveal-blur`, `--reveal-rise`, `--stagger` | Kept from v1: arrives from a soft blur, siblings staggered, cap at 6. |
 | Image loading | `--dur-image` | Kept from v1: wireframe sketch first, real image resolves over it. |
+| Nav dot | `--dur-move`, `--ease-move` | Slides to the active item. Scroll updates it once scrolling stops; a click goes straight there. |
 | Character | `notes/animation.md` | Its own rules win. |
 
 - Animate only `transform`, `opacity` and small blurs.
@@ -92,12 +99,17 @@ Every page starts with the head in `notes/layout.html`: `width=device-width, ini
 
 ## Images
 
-- Export from Figma at 3×, then convert: photos and screenshots to WebP (quality ~80), with AVIF where it is clearly smaller; flat SVG art stays SVG.
-- Always set width and height (or aspect-ratio) so nothing shifts while loading.
-- Below the fold: `loading="lazy"` and `decoding="async"`. The first screen's images load eagerly.
+Tested on our own screenshots (2026-11-30): a 588KB Jumbo phone PNG becomes 23KB as AVIF and 42KB as WebP; a 103KB Zorro desktop PNG becomes 30KB AVIF, 28KB near-lossless WebP. At 2× zoom, small UI text is indistinguishable from the PNG.
 
-## Open decisions (ASK SATYAM)
+- **Masters:** export from Figma at 3× as PNG into `media-src/` (kept in git, never deployed).
+- **Delivered:** a `<picture>` with AVIF first (quality ~65, full-colour 4:4:4 so coloured UI text stays sharp), then WebP (quality ~85; near-lossless for flat, text-heavy UI). Every browser we support reads one of the two, so no PNG/JPEG fallback ships.
+- **Sizes:** 1×, 2× and 3× of the slot's CSS width, with `srcset` (w descriptors) and a `sizes` that matches the grid, so a phone loads the phone-sized file and a retina laptop gets the sharp one. Full-width images stop at 2×, where 3× adds weight but no visible detail.
+- **No layout shift:** `width`, `height` (or `aspect-ratio`) on every image.
+- **Loading:** the first visible image gets `fetchpriority="high"`; everything below the fold gets `loading="lazy" decoding="async"`, under the v1 wireframe-then-resolve loading state.
+- Not yet: JPEG XL (browser support still patchy).
+- Alternative if we ever want zero build step: Cloudflare Image Transformations (`/cdn-cgi/image/format=auto,…`) serve AVIF/WebP from one master on the fly; free up to 5,000 unique transformations a month.
 
-1. Handwritten accent face (`--font-hand`).
-2. Fraunces italic margin notes in case studies: keep as a second accent, or move them to the handwritten face.
-3. Dark theme in v2, or light only.
+## Decided
+
+- Margin notes in case studies use the handwritten face, not Fraunces (2026-11-30).
+- Light only for now; no dark theme in v2 (2026-11-30).

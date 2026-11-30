@@ -3,16 +3,38 @@
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-/* ── Greeting and the visitor's own local time ── */
+/* ── Greeting in the visitor's local language (by time zone), and their local time ──
+   [morning, afternoon, evening]. Time zones not listed get English. */
+const GREETINGS = {
+  en: ['Good morning', 'Good afternoon', 'Good evening'],
+  ja: ['おはようございます', 'こんにちは', 'こんばんは'],
+  ko: ['좋은 아침이에요', '안녕하세요', '좋은 저녁이에요'],
+  zh: ['早上好', '下午好', '晚上好'],
+  fr: ['Bonjour', 'Bonjour', 'Bonsoir'],
+  de: ['Guten Morgen', 'Guten Tag', 'Guten Abend'],
+  es: ['Buenos días', 'Buenas tardes', 'Buenas noches'],
+  it: ['Buongiorno', 'Buon pomeriggio', 'Buonasera'],
+  pt: ['Bom dia', 'Boa tarde', 'Boa noite'],
+  nl: ['Goedemorgen', 'Goedemiddag', 'Goedenavond'],
+};
+const ZONES = {
+  'Asia/Tokyo': 'ja', 'Asia/Seoul': 'ko',
+  'Asia/Shanghai': 'zh', 'Asia/Hong_Kong': 'zh', 'Asia/Taipei': 'zh',
+  'Europe/Paris': 'fr', 'Europe/Berlin': 'de', 'Europe/Vienna': 'de', 'Europe/Zurich': 'de',
+  'Europe/Madrid': 'es', 'America/Mexico_City': 'es', 'America/Bogota': 'es', 'America/Argentina/Buenos_Aires': 'es',
+  'Europe/Rome': 'it', 'Europe/Lisbon': 'pt', 'America/Sao_Paulo': 'pt', 'Europe/Amsterdam': 'nl',
+};
+const lang = ZONES[Intl.DateTimeFormat().resolvedOptions().timeZone] || 'en';
+
 function greet() {
   const now = new Date();
   const h = now.getHours();
-  const part = h >= 5 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'afternoon' : 'evening';
+  const part = h >= 5 && h < 12 ? 0 : h >= 12 && h < 17 ? 1 : 2;
   const day = h >= 6 && h < 18;
   const g = document.querySelector('[data-greeting]');
   const clock = document.querySelector('[data-clock]');
-  if (g) g.textContent = `Good ${part}`;
-  document.querySelectorAll('[data-icon]').forEach(i => { i.hidden = i.dataset.icon !== (day ? 'day' : 'night'); });
+  if (g) { g.textContent = GREETINGS[lang][part]; g.lang = lang; }
+  document.querySelectorAll('[data-icon]').forEach(i => i.toggleAttribute('hidden', i.dataset.icon !== (day ? 'day' : 'night'))); // SVGs have no .hidden property
   if (clock) {
     clock.textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }); // "10:22 PM", as in Figma, in the visitor's own time zone
     clock.dateTime = now.toISOString();

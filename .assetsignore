@@ -16,3 +16,4 @@ package.json
 package-lock.json
 tools
 media-src
+wrangler.preview.jsonc

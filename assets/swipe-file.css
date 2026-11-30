@@ -51,6 +51,15 @@
   background: var(--bg-surface);
   box-shadow: 0 0 0 .5px var(--border-default);
 }
+.swipe-media[role="button"] { touch-action: manipulation; }
+@media (hover: hover) and (pointer: fine) {
+  .swipe-media[role="button"] { transition: box-shadow var(--dur-hover) ease; }
+  .swipe-media[role="button"]:hover { box-shadow: var(--shadow-screen); }
+}
+.swipe-media[role="button"]:focus-visible::before {
+  content: ""; position: absolute; inset-block-start: var(--gap-stack); inset-inline-start: var(--gap-stack);
+  inline-size: var(--size-focus-marker); block-size: var(--size-focus-marker); background: var(--bg-action); z-index: 2; pointer-events: none;
+}
 .swipe-media picture, .swipe-media img { display: block; width: 100%; height: auto; }
 .swipe-caption { display: flex; flex-direction: column; gap: var(--gap-hair); font: var(--type-body); letter-spacing: var(--track-body); }
 .swipe-caption .c-strong { font-weight: var(--weight-emphasis); }
@@ -65,6 +74,80 @@
 .motion-stage p.bv-a { white-space: normal; }
 .motion-stage p.bv-a span { white-space: inherit; }
 .motion-stage .bv-t { line-height: normal; }
+
+/* Full-screen swipe-file preview. The selected tile and preview share a View Transition name
+   when supported; the dialog's opacity transition is the fallback and also carries the backdrop. */
+.swipe-viewer {
+  position: fixed; inset: 0; inline-size: 100vw; block-size: 100dvh; max-inline-size: none; max-block-size: none;
+  margin: 0; padding: max(var(--gap-inline), env(safe-area-inset-top)) max(var(--pad-page), env(safe-area-inset-right)) max(var(--gap-inline), env(safe-area-inset-bottom)) max(var(--pad-page), env(safe-area-inset-left));
+  border: 0; overflow: hidden; color: var(--text-body); background: var(--bg-glass);
+  backdrop-filter: blur(var(--blur-glass)); -webkit-backdrop-filter: blur(var(--blur-glass));
+  opacity: 0;
+}
+.swipe-viewer::backdrop { background: transparent; }
+.swipe-viewer[open] {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto; opacity: 1;
+}
+.viewer-top { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: var(--gap-group); }
+.viewer-hints { display: flex; align-items: center; gap: var(--gap-hair); white-space: nowrap; }
+.viewer-hints kbd { padding: var(--gap-hair) var(--gap-tight); border: thin solid var(--border-default); border-radius: var(--radius-tile); background: var(--bg-raised); font: inherit; line-height: 1; }
+.viewer-close, .viewer-step { z-index: 1; }
+.viewer-stage { grid-column: 1 / -1; grid-row: 2; min-block-size: 0; display: grid; place-items: center; margin: 0; padding-block: var(--gap-group); }
+.viewer-art {
+  display: grid; place-items: center; inline-size: min(var(--sheet-max), calc(100vw - 2 * var(--pad-page)), calc(100dvh - 3 * var(--px-64)));
+  max-inline-size: 100%; max-block-size: 100%; aspect-ratio: var(--viewer-aspect, 1);
+  overflow: hidden; border-radius: var(--radius-tile); background: var(--bg-raised); box-shadow: var(--shadow-screen);
+  view-transition-name: none;
+}
+.viewer-art.is-motion { background: var(--motion-bg, var(--bg-surface)); }
+.viewer-art picture, .viewer-art img { display: block; inline-size: 100%; block-size: 100%; }
+.viewer-art img { object-fit: contain; }
+.viewer-motion-fit { position: relative; flex: none; transform-origin: center; }
+.viewer-motion-fit .motion-stage { opacity: 1; filter: none; }
+.viewer-bottom { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: var(--gap-group); }
+.viewer-caption { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gap-hair); min-inline-size: 0; }
+.viewer-caption h2 { font-weight: var(--weight-strong); }
+.viewer-caption p { margin: 0; }
+.viewer-category { margin-block-start: var(--gap-hair); padding: var(--gap-hair) var(--gap-tight); border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-muted); font-size: var(--size-11); font-weight: var(--weight-medium); letter-spacing: var(--track-body); }
+.viewer-count { justify-self: center; white-space: nowrap; }
+.viewer-controls { display: flex; justify-self: end; gap: var(--gap-inline); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .swipe-viewer, .swipe-viewer::backdrop {
+    transition: opacity var(--dur-sheet-out) var(--ease-exit), display var(--dur-sheet-out) allow-discrete, overlay var(--dur-sheet-out) allow-discrete;
+  }
+  .swipe-viewer[open] { transition-duration: var(--dur-sheet); transition-timing-function: var(--ease-sheet); }
+  .viewer-art { opacity: 0; scale: var(--sheet-scale); transition: opacity var(--dur-sheet-out) var(--ease-exit), scale var(--dur-sheet-out) var(--ease-exit); }
+  .swipe-viewer[open] .viewer-art { opacity: 1; scale: 1; transition: opacity var(--dur-pop) var(--ease-enter), scale var(--dur-sheet) var(--ease-sheet); }
+  .swipe-viewer[open] .viewer-art.is-changing { opacity: 0; transition: opacity var(--dur-pop) var(--ease-exit); }
+  .swipe-viewer[data-instant], .swipe-viewer[data-instant]::backdrop, .swipe-viewer[data-instant] .viewer-art { transition: none !important; }
+  @starting-style {
+    .swipe-viewer[open] { opacity: 0; }
+    .swipe-viewer[open] .viewer-art { opacity: 0; scale: var(--sheet-scale); }
+  }
+  html[data-swipe-transition]::view-transition-old(root),
+  html[data-swipe-transition]::view-transition-new(root) { animation: none; }
+  html[data-swipe-transition]::view-transition-group(swipe-art) { animation-duration: var(--dur-sheet); animation-timing-function: var(--ease-sheet); }
+  html[data-swipe-exiting]::view-transition-group(swipe-art) { animation-duration: var(--dur-sheet-out); animation-timing-function: var(--ease-exit); }
+  html[data-swipe-transition] .viewer-art { opacity: 1; scale: 1; transition: none; }
+  ::view-transition-old(swipe-art), ::view-transition-new(swipe-art) { mix-blend-mode: normal; }
+}
+@media (max-width: 719px) {
+  .viewer-stage { padding-block: var(--gap-stack); }
+  .viewer-art { inline-size: min(100%, calc(100vw - 2 * var(--pad-page)), calc(100dvh - 3 * var(--px-64))); }
+  .viewer-bottom { gap: var(--gap-inline); }
+  .viewer-caption { grid-column: 1; }
+  .viewer-count { grid-column: 2; }
+  .viewer-controls { grid-column: 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewer-art { scale: 1; }
+  ::view-transition-group(swipe-art), ::view-transition-old(swipe-art), ::view-transition-new(swipe-art) { animation: none; }
+}
+@media (forced-colors: active) {
+  .swipe-media[role="button"]:focus-visible::before { forced-color-adjust: none; background: CanvasText; }
+}
 .motion-stage .bv-v { position: absolute; overflow: hidden; font-family: Geist, sans-serif; }
 .motion-stage svg { display: inline; } /* the reset makes svg block; the export expects inline */
 .motion-stage svg.bv-a { display: block; }

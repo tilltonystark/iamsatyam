@@ -137,6 +137,33 @@ const checkSwipe = async (frame, label, cols) => {
   if (!r.sameDismiss) bad.push('dismiss button is not the shared 32px round one');
   if (!r.centred) bad.push('title not centred on the page');
   if (!r.metaOk) bad.push('greeting/time/visitors row clipped or touching the title');
+  const firstMedia = '#swipe .swipe-item:nth-child(1) .swipe-media';
+  await frame.click(firstMedia);
+  await frame.waitForFunction(() => document.getElementById('swipe-viewer').open);
+  await new Promise(resolve => setTimeout(resolve, 320));
+  const viewer = await frame.evaluate(() => ({
+    title: document.getElementById('swipe-viewer-title').textContent,
+    count: document.getElementById('swipe-viewer-count').textContent,
+    image: document.querySelector('#swipe-viewer-art img')?.currentSrc || '',
+    size: document.querySelector('#swipe-viewer-art').getBoundingClientRect().width,
+    close: document.activeElement === document.querySelector('#swipe-viewer .viewer-close'),
+  }));
+  if (viewer.title !== 'Greptile (YC)' || !viewer.image || viewer.size <= 0 || !viewer.close) bad.push('tile preview did not open with image and focus');
+  if (!viewer.image.endsWith('.avif') && !viewer.image.endsWith('.webp')) bad.push('preview image is not an optimized format');
+  if (label === '1600px') await p.screenshot({ path: S + '/qa-swipe-viewer.png' });
+  await frame.click('#swipe-viewer [data-viewer-step="next"]');
+  await frame.waitForFunction(() => document.getElementById('swipe-viewer-count').textContent.startsWith('2 /'));
+  await p.keyboard.press('ArrowRight');
+  await frame.waitForFunction(() => document.getElementById('swipe-viewer-count').textContent.startsWith('3 /'));
+  await p.keyboard.press('Escape');
+  await frame.waitForFunction(() => !document.getElementById('swipe-viewer').open);
+  const focusRestored = await frame.evaluate(() => document.activeElement === document.querySelector('#swipe .swipe-item:nth-child(3) .swipe-media'));
+  if (!focusRestored) bad.push('closing the preview did not restore tile focus');
+  await frame.click('#swipe .swipe-item:nth-child(3) .swipe-media');
+  await frame.waitForFunction(() => document.getElementById('swipe-viewer').open && document.querySelector('#swipe-viewer-art .motion-stage'));
+  if (label === '1600px') await p.screenshot({ path: S + '/qa-swipe-motion-viewer.png' });
+  await p.keyboard.press('Escape');
+  await frame.waitForFunction(() => !document.getElementById('swipe-viewer').open);
   await frame.click('#swipe .close');
   await frame.waitForFunction(() => !document.getElementById('swipe').open);
   return `${label} swipe file: ${bad.length ? 'FAIL ' + bad.join('; ') : 'OK'}`;

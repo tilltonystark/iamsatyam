@@ -497,6 +497,36 @@
     <!-- swipe:end -->
   </dialog>
 
+  <dialog class="swipe-viewer" id="swipe-viewer" aria-labelledby="swipe-viewer-title" aria-describedby="swipe-viewer-count">
+    <header class="viewer-top">
+      <p class="viewer-hints t-body c-muted" aria-label="Escape to close. Left and right arrow keys to browse.">
+        <kbd>Esc</kbd><span>to close ·</span><kbd>←</kbd><kbd>→</kbd><span>to browse</span>
+      </p>
+      <button class="close viewer-close" type="button" aria-label="Close preview">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/icons/v2/dismiss.svg#dismiss"/></svg>
+      </button>
+    </header>
+    <figure class="viewer-stage">
+      <div class="viewer-art" id="swipe-viewer-art"></div>
+    </figure>
+    <footer class="viewer-bottom">
+      <div class="viewer-caption">
+        <h2 class="t-body c-strong" id="swipe-viewer-title"></h2>
+        <p class="t-body c-muted" id="swipe-viewer-subtitle"></p>
+        <span class="viewer-category" id="swipe-viewer-category"></span>
+      </div>
+      <p class="viewer-count t-body c-faint tnum" id="swipe-viewer-count" aria-live="polite"></p>
+      <div class="viewer-controls" aria-label="Browse swipe file">
+        <button class="close viewer-step" type="button" data-viewer-step="previous" aria-label="Previous item">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3m5 5L3 8l5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="close viewer-step" type="button" data-viewer-step="next" aria-label="Next item">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </footer>
+  </dialog>
+
   <script>
     document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.open).showModal()));
     const swipe = document.getElementById('swipe');

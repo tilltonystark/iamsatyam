@@ -62,6 +62,10 @@
 .project-media.is-wide { border-radius: var(--radius-large); }
 .project-media.has-cover { padding: 0; border-radius: var(--radius-card); background: none; box-shadow: none; } /* one composed Figma cover per case study, its own background and corners */
 .project-media.has-cover img { width: 100%; height: auto; }
+.project-media.has-cover::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  border: thin solid var(--border-default); border-radius: inherit;
+}
 .project-text { color: var(--text-muted); }
 .project-text em { color: var(--text-strong); }
 @media (hover: hover) and (pointer: fine) {

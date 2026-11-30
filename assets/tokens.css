@@ -6,8 +6,6 @@
    never a raw hex, px size, shadow or duration. If something can't be built from these,
    stop and ask Satyam before adding a token. Rules and the why behind them: DESIGN.md. */
 
-@font-face { font-family: Inter; src: url("inter-variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-/* Handwritten accent face: not decided yet (Figma Hand has no web licence). See --font-hand below. */
 
 /* ───────────── 1. Primitives: raw values. Only the semantic block below reads these. ───────────── */
 :root {
@@ -29,7 +27,7 @@
   --black-a60: rgb(0 0 0 / .6);
 
   /* Type */
-  --family-sans: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --family-sans: Inter, "Inter Fallback", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --size-11: 11px;
   --size-13: 13px;
   --size-18: 18px;
@@ -40,7 +38,7 @@
 
   /* Spacing: 4px base. 2 and 6 exist only for hairline gaps inside small parts. */
   --px-2: 2px; --px-4: 4px; --px-6: 6px; --px-8: 8px; --px-12: 12px; --px-16: 16px;
-  --px-20: 20px; --px-24: 24px; --px-32: 32px; --px-48: 48px; --px-64: 64px;
+  --px-20: 20px; --px-24: 24px; --px-28: 28px; --px-32: 32px; --px-48: 48px; --px-64: 64px;
 
   /* Corners */
   --r-4: 4px; --r-6: 6px; --r-8: 8px; --r-12: 12px; --r-full: 999px;
@@ -104,12 +102,15 @@
   --gap-inline: var(--px-8);    /* chips, icon + text, meta row */
   --gap-stack: var(--px-12);    /* media + its caption, tiles in a column */
   --gap-group: var(--px-16);    /* paragraphs, blocks inside a card */
+  --gap-list: var(--px-20);     /* homepage project list, sidebar cards */
+  --gap-chapter: var(--px-28);  /* between case study chapters */
   --gap-section: var(--px-32);  /* between homepage blocks */
-  --gap-chapter: var(--px-64);  /* between case study chapters, page bottom */
+  --gap-end: var(--px-64);      /* page bottom, sidebar top to first card */
   --pad-chip: 7px var(--px-12); /* figma 7/12: keeps chips 28px tall */
   --pad-card: var(--px-12) var(--px-16);
   --pad-card-lg: var(--px-32);
-  --pad-page: var(--px-24);     /* outer page margin and column gutter */
+  --pad-page: var(--px-24);     /* outer page margin */
+  --pad-sheet: var(--px-20) var(--px-24); /* inside a case study or swipe file sheet */
 
   /* CORNERS: nested corners use outer minus padding */
   --radius-tile: var(--r-4);    /* swipe tiles, modal media well */
@@ -126,11 +127,14 @@
   --shadow-device: 0 2px 6px rgb(0 0 0 / .12), 0 30px 60px -30px rgb(0 0 0 / .45); /* phones */
   --shadow-highlight: inset 0 1px 1px rgb(255 255 255 / .25);                    /* close button */
 
-  /* LAYOUT (desktop, from the 1024 frame): side column + main column on a 3-column grid */
+  /* LAYOUT, read from the Figma layout grid: 12 columns, 12 gutter, 24 margin, at 1024.
+     Sidebar = columns 1–3, column 4 is air, content = columns 5–12 (subgrid of 8). */
   --page-max: 1024px;
-  --grid-columns: 3;
-  --grid-gutter: var(--px-24);
+  --grid-columns: 12;
+  --grid-gutter: var(--px-12);
+  --grid-margin: var(--px-24);
   --sheet-max: 834px;           /* case study and swipe file sheets */
+  --sheet-inset: var(--px-24);  /* space around a sheet on desktop */
   --measure: 65ch;              /* longest readable line */
 
   /* MOTION: tokens per job. Every one has a reduced-motion path (DESIGN.md). */

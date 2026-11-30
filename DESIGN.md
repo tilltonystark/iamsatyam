@@ -47,8 +47,32 @@ Faint is #707070, not Figma's #8e8e8e, because #8e8e8e reads at 3.1:1 and fails 
 
 ## Spacing
 
-4px base. Pick by job, not by number: `--gap-stack` between media and its caption, `--gap-group` between paragraphs, `--gap-section` between homepage blocks, `--gap-chapter` between case study chapters.
-Use `gap` on the parent, not margins on children, so nothing leaves a trailing space.
+4px base. Pick by job, not by number: `--gap-stack` media to caption, `--gap-group` between paragraphs, `--gap-list` between projects, `--gap-chapter` (28) between case study chapters, `--gap-section` (32) between homepage blocks, `--gap-end` (64) page bottom.
+Use `gap` on the parent, not margins on children, so nothing leaves a trailing space. The one exception is `.masonry`, because CSS columns have no row gap.
+
+## Layout and grid (`assets/layout.css`)
+
+Read from the Figma layout grid: 12 columns, 12px gutter, 24px margin at 1024, rows 32/16.
+
+| Width | Sidebar | Content | Grid |
+|---|---|---|---|
+| ≥ 900 | cols 1–3, sticky | cols 5–12 (col 4 is air) | 12 col, 1024 max, centred |
+| 720–899 | cols 1–4, sticky | cols 5–12 | 12 col |
+| < 720 | page header, not sticky | full width | 4 col, 16 margin |
+
+- Everything sits in normal flow: grid and flex. No absolute positioning for layout.
+  Absolute layouts break the moment text or images change size.
+- The content column is a `subgrid`, so blocks snap to the page columns: project media spans 5, its text spans 3 (`.feature`, `.is-flipped`, `.is-wide`).
+- Case studies and the swipe file open in a native `<dialog class="sheet">` (834 wide; `.is-wide` for 1024). It gets Esc, focus trapping and the backdrop for free; on phones it becomes a bottom sheet.
+- Check against Figma: add `?grid` to any page URL, or press Shift+G, to overlay the grid.
+
+## Page head and rendering
+
+Every page starts with the head in `notes/layout.html`: `width=device-width, initial-scale=1, viewport-fit=cover`, `theme-color`, `color-scheme: light`, the Inter preload, then tokens → base → layout → page CSS.
+
+- Inter is a Latin subset (107KB instead of 352KB) with weight and optical size kept, and a metric-matched Arial fallback, so text doesn't jump when the font arrives.
+- Text uses grayscale antialiasing, kerning, optical sizing, and no fake bold or italic (`assets/base.css`).
+- Respect the safe areas (notch, home bar), keep `100dvh` not `100vh`, and never zoom inputs (they inherit 13px, so inputs get 16px on phones when we add any).
 
 ## Motion
 

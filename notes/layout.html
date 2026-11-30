@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- v2 page head: every page starts with these lines, in this order. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f7">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+  <title>Layout check · v2</title>
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/layout.css">
+  <script src="../assets/grid-overlay.js" defer></script>
+  <style>
+    /* Check page only: grey blocks at the Figma sizes. */
+    .ph { display: grid; place-items: center; border-radius: var(--radius-card); background: var(--bg-surface); box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--text-faint); font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; }
+    .ph.small { border-radius: var(--radius-small); }
+    .ph.large { border-radius: var(--radius-large); }
+    .ph.inverse { background: var(--bg-inverse); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="page">
+    <aside class="rail" aria-label="Site">
+      <p class="rail-meta t-body c-faint">Good evening · 10:22 PM · 607 visitors</p>
+      <div class="rail-stack">
+        <div class="ph small" style="height: 156px">Video</div>
+        <div class="ph small" style="height: 226px">Swipe file</div>
+        <nav class="rail-nav" aria-label="Main">
+          <ul role="list" class="t-label">
+            <li><a href="#" aria-current="page" class="c-strong">Home</a></li>
+            <li><a href="#" class="c-muted">Case studies</a></li>
+            <li><a href="#" class="c-muted">Design process</a></li>
+            <li><a href="#" class="c-muted">Other than design</a></li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content" id="content" tabindex="-1">
+      <div class="ph large inverse" style="height: 271px">About</div>
+      <div class="stack-list">
+        <div class="feature">
+          <div class="feature-media ph" style="height: 280px">Zorro · 5 cols</div>
+          <p class="feature-text"><em>Zorro</em> I designed Aviator from scratch, designed Plinko, owned the Ludo and cricket flows, and led two designers on the wallet.</p>
+        </div>
+        <div class="feature is-wide">
+          <div class="feature-media ph large" style="height: 274px">Jumbo · 8 cols</div>
+          <p class="feature-text"><em>Jumbo</em> I designed Aviator from scratch, designed Plinko, owned the Ludo and cricket flows, and led two designers on the wallet.</p>
+        </div>
+        <div class="feature is-flipped">
+          <div class="feature-media ph" style="height: 260px">Vertera · 5 cols</div>
+          <p class="feature-text"><em>VerteraHealth</em> I designed Aviator from scratch, designed Plinko, owned the Ludo and cricket flows, and led two designers on the wallet.</p>
+        </div>
+      </div>
+      <div class="ph" style="height: 196px">Design process</div>
+      <div class="ph" style="height: 499px">Just a designer</div>
+      <div class="ph" style="height: 262px">Photos</div>
+      <p><button class="t-label c-muted" data-open="case">Open case study sheet</button> · <button class="t-label c-muted" data-open="swipe">Open swipe file</button></p>
+    </main>
+  </div>
+
+  <dialog class="sheet" id="case" aria-labelledby="case-title">
+    <header class="sheet-head">
+      <h2 class="t-title" id="case-title">Jumbo <span class="c-muted">: fantasy gaming app</span></h2>
+      <form method="dialog"><button class="close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></form>
+    </header>
+    <div class="sheet-body">
+      <div class="ph" style="height: 440px; border-radius: var(--radius-tile)">Hero media</div>
+      <dl class="facts">
+        <div><dt class="t-label c-muted">About</dt><dd>Jumbo had more games than most players ever found.</dd></div>
+        <div><dt class="t-label c-muted">Downloads</dt><dd class="c-strong tnum">1M+ users</dd></div>
+        <div><dt class="t-label c-muted">Role</dt><dd class="c-strong">Lead designer</dd></div>
+      </dl>
+      <section class="split"><div class="ph" style="height: 370px">Before</div><div class="ph" style="height: 370px">Chosen</div></section>
+    </div>
+  </dialog>
+
+  <dialog class="sheet is-wide" id="swipe" aria-labelledby="swipe-title">
+    <header class="sheet-head"><h2 class="t-label c-strong" id="swipe-title">Swipe file</h2><form method="dialog"><button class="close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></form></header>
+    <div class="sheet-body"><div class="masonry"><div class="ph" style="height: 228px"></div><div class="ph" style="height: 228px"></div><div class="ph" style="height: 228px"></div><div class="ph" style="height: 228px"></div><div class="ph" style="height: 161px"></div><div class="ph" style="height: 161px"></div><div class="ph" style="height: 228px"></div></div></div>
+  </dialog>
+
+  <script>
+    document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.open).showModal()));
+    document.querySelectorAll('.sheet').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+    if (location.hash === '#case' || location.hash === '#swipe') document.getElementById(location.hash.slice(1)).showModal();
+    if (location.search.includes('measure')) document.fonts.ready.then(() => {
+      const r = s => { const b = document.querySelector(s).getBoundingClientRect(); return `${s}: x=${Math.round(b.x)} w=${Math.round(b.width)} y=${Math.round(b.y)}`; };
+      const out = ['.rail', '.rail-stack > :first-child', '.content', '.feature .feature-media', '.feature .feature-text', '.feature.is-flipped .feature-media'].map(r);
+      out.push('font: ' + document.fonts.check('13px Inter') + ' smoothing: ' + getComputedStyle(document.body).webkitFontSmoothing);
+      const pre = document.createElement('pre'); pre.id = 'm'; pre.textContent = out.join('\n'); document.body.append(pre);
+    });
+  </script>
+</body>
+</html>

@@ -36,6 +36,9 @@
   --size-15: 15px;
   --size-18: 18px;
   --size-28: 28px;
+  /* Fluid: 14→15 (body) and 12→13 (label) as the screen grows from 1024 to 1440. Phones override below. */
+  --size-body-fluid: clamp(14px, calc(14px + (100vw - 1024px) / 416), 15px);
+  --size-label-fluid: clamp(12px, calc(12px + (100vw - 1024px) / 416), 13px);
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
@@ -94,8 +97,8 @@
   --font-hand: var(--family-hand);
   --type-title: var(--weight-semibold) var(--size-28) / 32px var(--font);   /* case study title, page title */
   --type-heading: var(--weight-semibold) var(--size-18) / 24px var(--font); /* section heading, "Just a designer" */
-  --type-body: var(--weight-regular) var(--size-15) / 1.5 var(--font);      /* every paragraph, caption, chip, fact (13 → 15 on 2026-12-01: text read too small) */
-  --type-label: var(--weight-medium) var(--size-13) / 18px var(--font);     /* uppercase: fact names, Before/Chosen (11 → 13 with the body bump) */
+  --type-body: var(--weight-regular) var(--size-body-fluid) / 1.5 var(--font); /* every paragraph, caption, chip, fact: 14px at 1024 → 15px at 1440+, 15px on phones */
+  --type-label: var(--weight-medium) var(--size-label-fluid) / 18px var(--font); /* uppercase: fact names, Before/Chosen: 12px → 13px, 13px on phones */
   --track-title: -.024em;
   --track-heading: -.03em;
   --track-body: -.013em;
@@ -180,6 +183,11 @@
 
   /* Light only for now (decided 2026-11-30). */
   color-scheme: light;
+}
+
+/* Phones read up close: keep the larger sizes there. */
+@media (max-width: 719px) {
+  :root { --size-body-fluid: var(--size-15); --size-label-fluid: var(--size-13); }
 }
 
 /* On the dark About card the same four text roles map to light greys. Never a fifth role. */

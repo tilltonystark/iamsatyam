@@ -34,7 +34,7 @@ Faint is #707070, not Figma's #8e8e8e, because #8e8e8e reads at 3.1:1 and fails 
 | Label | `--type-label` + `--track-label`, uppercase | Fact names (About, Role), Before / Explored / Chosen, "Worked for". |
 
 - Emphasis inside body: `--weight-emphasis` for names (Zorro, Jumbo), `--weight-strong` for a key phrase. Never a size change.
-- Body is 15px and Label 13px (raised from 13/11 on 2026-12-01 because text read too small). Nothing renders below 11px. Figma's 9 and 10px captions become Label or Body.
+- Body and Label are fluid (2026-12-01): Body 14px at a 1024 screen → 15px at 1440+, Label 12 → 13px; phones (<720) use 15/13. Set in tokens only. Nothing renders below 11px. Figma's 9 and 10px captions become Label or Body.
 - Headings use Inter's built-in optical size, so 28px gets the Display cut automatically. Don't load a separate Inter Display.
 - Two families only: Inter and the handwritten face (`--font-hand`). No serif, no third family.
   Three voices read as indecision; two read as a system.

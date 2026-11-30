@@ -79,9 +79,11 @@
 
 /* ── Design process ── */
 .process { border-radius: var(--radius-card); background: var(--bg-sunken); box-shadow: 0 0 0 .5px var(--border-default); overflow: hidden; }
-.process-head { position: relative; display: flex; flex-direction: column; gap: var(--gap-hair); padding: var(--pad-card); }
+.process-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--gap-hair) var(--gap-group); padding: var(--pad-card); }
+.process-head .kicker { flex-basis: 100%; }
+.process-head h2 { flex: 1 1 auto; }
 .process-head .kicker { font-family: var(--font-hand); font-size: var(--size-11); line-height: 16px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
-.process-head .note { position: absolute; right: var(--gap-group); bottom: var(--gap-stack); margin-top: var(--gap-tight); color: var(--text-faint); }
+.process-head .note { margin-inline-start: auto; color: var(--text-faint); } /* drops to its own line when the title needs the room */
 .process-board {
   display: flex; justify-content: center;
   padding: 44px var(--gap-group) var(--gap-section);
@@ -89,14 +91,31 @@
   background: var(--bg-page);
   box-shadow: 0 0 1px var(--border-strong);
 }
-.process-row { position: relative; }   /* the arrows and doodle are placed against the row of steps (Figma) */
-.steps { display: flex; align-items: flex-start; gap: var(--gap-section); }
-.step { display: flex; flex-direction: column; align-items: center; gap: var(--gap-inline); width: 86px; flex: none; position: relative; z-index: 1; }
-.step img { height: 42px; width: auto; }
-.step span { font-family: var(--font-hand); color: var(--text-muted); white-space: nowrap; }
-.process-arrows { position: absolute; left: 88.5px; top: -15px; width: 393px; pointer-events: none; }
-.process-smiley { position: absolute; left: 570.5px; top: -37px; width: 30px; pointer-events: none; }
-.process-arrow-smiley { position: absolute; left: 523.5px; top: -33px; width: 44px; rotate: -29.46deg; pointer-events: none; }
+/* The row fills the board and scales with it: --s is 1 at the Figma width (1024 screen) and grows to 1.3 on wide screens.
+   Steps share equal columns so labels never collide; each arrow is centred on the line between two columns,
+   above the logos, and the smiley closes the row in line with them. */
+.process-board { container-type: inline-size; }
+.process-row {
+  --s: clamp(1, 100cqi / 615px, 1.3);
+  --logo: calc(42px * var(--s));
+  --arrow: calc(45px * var(--s));
+  --arrow-rise: calc(-15px * var(--s));
+  --smiley: calc(30px * var(--s));
+  display: flex; align-items: flex-start; width: 100%;
+}
+.steps { flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; }
+.step { display: flex; flex-direction: column; align-items: center; gap: var(--gap-inline); padding-inline: var(--gap-tight); position: relative; z-index: 1; min-width: 0; }
+.step img { height: var(--logo); width: auto; }
+.step span { font-family: var(--font-hand); color: var(--text-muted); text-align: center; text-wrap: balance; }
+.step + .step::before {
+  content: ""; position: absolute; left: 0; top: var(--arrow-rise); translate: -50% 0;
+  width: var(--arrow); aspect-ratio: 45.2 / 8.36;
+  background: url("media/home/process-arrow.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+.process-end { flex: none; display: flex; align-items: flex-start; height: var(--logo); gap: var(--gap-tight); }
+.process-arrow-smiley { width: var(--arrow); height: auto; margin-inline-start: calc(var(--arrow) / -2); margin-top: var(--arrow-rise); }
+.process-smiley { width: var(--smiley); height: auto; align-self: center; }
 
 /* ── "Just a designer" note ── */
 #other > .note { position: relative; }
@@ -144,8 +163,7 @@
 @media (max-width: 899px) {
   .about-badge { right: -24px; }
   .about-text { max-width: 60%; }
-  .steps { gap: var(--gap-group); }
-  .process-arrows, .process-smiley, .process-arrow-smiley { display: none; }
+  .step + .step::before, .process-end { display: none; }
   .photos { overflow-x: clip; }
 }
 @media (max-width: 719px) {
@@ -154,9 +172,7 @@
   .about-text { max-width: none; }
   .process-board { padding-top: var(--gap-section); }
   .process-row { width: 100%; }
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-section) var(--gap-stack); }
-  .step { width: auto; }
-  .process-head .note { position: static; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-section) var(--gap-stack); }
   .photos { flex-wrap: wrap; justify-content: center; row-gap: var(--gap-group); }
   .polaroid { margin-inline-end: 0; padding: 5px 5px 4px; gap: var(--gap-tight); }
   .polaroid img { width: min(40vw, calc(var(--w) * 1px)); height: auto; }

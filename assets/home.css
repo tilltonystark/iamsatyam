@@ -55,7 +55,7 @@
 /* ── Project rows ── */
 .content > #work {
   margin-block-start: calc(var(--gap-home-work-start) - var(--gap-home-section));
-  row-gap: var(--gap-home-projects);
+  row-gap: var(--gap-section);
 }
 
 .project-media { display: grid; place-items: center; border-radius: var(--radius-card); box-shadow: inset 0 0 0 1px var(--border-subtle); padding-block: var(--gap-section); container-type: inline-size; }
@@ -66,7 +66,7 @@
 .project-text em { color: var(--text-strong); }
 @media (hover: hover) and (pointer: fine) {
   .project-link { transition: box-shadow var(--dur-hover) ease; }
-  .project-link:hover { box-shadow: inset 0 0 0 1px var(--border-default); }
+  .project-link:hover { box-shadow: var(--shadow-photo); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .project-link { transition: scale var(--dur-press) var(--ease-enter), box-shadow var(--dur-hover) ease; }

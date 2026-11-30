@@ -56,7 +56,7 @@
   border-radius: var(--radius-large);
   background: var(--bg-inverse);
 }
-.about-text { display: flex; flex-direction: column; gap: var(--gap-group); max-width: 366px; position: relative; z-index: 1; }
+.about-text { display: flex; flex-direction: column; gap: var(--gap-group); max-width: min(100% - 217px, 560px); position: relative; z-index: 1; } /* everything left of the badge (169 + 46 in from the edge), up to a comfortable line; Figma: 366 at 1024 */
 .about-text .hello { color: var(--text-strong); }
 .about-text p { color: var(--text-muted); text-wrap: pretty; }
 .about-text p em { font-weight: var(--weight-regular); color: var(--text-body); }
@@ -120,19 +120,27 @@
 .note-pin { position: absolute; left: 50%; top: -25px; width: 50px; translate: -50% 0; z-index: 1; pointer-events: none; }
 
 /* ── Off-the-clock photos (polaroids) ── */
-.photos { display: flex; justify-content: center; align-items: flex-end; margin-bottom: -20px; } /* the last ~20px of each polaroid runs off the page bottom (Figma) */
+.photos {
+  /* Figma draws the gallery for a 647px column. --u scales every polaroid, and the overlap between them,
+     with the real column width, so the gallery always spans the column like the note above it. */
+  --u: calc(100cqi / 647);
+  display: flex; justify-content: center; align-items: flex-end;
+  margin-bottom: calc(-20 * var(--u));
+}
+#other { container-type: inline-size; } /* the last ~20px of each polaroid runs off the page bottom (Figma) */
 .content:has(> #other .photos) { padding-bottom: 0; }
 .polaroid {
-  flex: none; margin-inline-end: -10px;
-  display: flex; flex-direction: column; align-items: center; gap: var(--gap-tight);
-  padding: 5px 5px 4px;
+  flex: none; margin-inline-end: calc(-10 * var(--u));
+  display: flex; flex-direction: column; align-items: center; gap: calc(4 * var(--u));
+  padding: calc(5 * var(--u)) calc(5 * var(--u)) calc(4 * var(--u));
   background: var(--bg-raised);
   box-shadow: var(--shadow-photo);
   rotate: var(--tilt);
 }
 .polaroid:last-child { margin-inline-end: 0; }
-.polaroid figcaption { order: -1; font-family: var(--font-hand); font-size: var(--size-11); line-height: 16px; color: var(--text-faint); text-align: center; max-width: 140px; }
+.polaroid figcaption { order: -1; font-family: var(--font-hand); font-size: clamp(var(--size-11), calc(11px * 100cqi / 647px), var(--size-13)); line-height: 1.45; color: var(--text-faint); text-align: center; max-width: 90%; }
 .polaroid picture, .polaroid img { display: block; }
+.polaroid img { width: calc(var(--w) * var(--u)); height: auto; }
 
 /* ── Smaller screens ── */
 @media (max-width: 899px) {
@@ -152,8 +160,9 @@
   .step { width: auto; }
   .process-head .note { position: static; }
   .photos { flex-wrap: wrap; justify-content: center; row-gap: var(--gap-group); }
-  .polaroid { margin-inline-end: 0; }
-  .polaroid img { width: min(40vw, 158px); height: auto; }
+  .polaroid { margin-inline-end: 0; padding: 5px 5px 4px; gap: var(--gap-tight); }
+  .polaroid img { width: min(40vw, calc(var(--w) * 1px)); height: auto; }
+  .photos { margin-bottom: -20px; }
 }
 
 /* ── Arrival: blocks rise in from a soft blur as they reach the screen (v1 rule) ── */

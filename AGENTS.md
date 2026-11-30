@@ -17,7 +17,7 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 | Swipe file sheet (filter chips + 4-column grid) | ⬜ After that. The sidebar card opens an empty placeholder sheet | Figma 302:77062 |
 | Launch: v2 at `/` on iamsatyam.com | ⬜ Only when Satyam approves | |
 
-**Waiting on Satyam:** real copy for every section; the video for the hidden sidebar video card (`.card-video`, has `hidden`); confirm the "W" logo is Workers and the last logo is Zorro (alt text is a guess); a Figma Hand font file if he wants it instead of Shantell Sans.
+**Waiting on Satyam:** real copy for every section; the video for the hidden sidebar video card (`.card-video`, has `hidden`); the final "Worked for" logos (W = Workers is confirmed; Satyam will update the others, and the last one's alt text "Zorro" is a guess); a Figma Hand font file if he wants it instead of Shantell Sans.
 
 ## Run, preview, deploy
 
@@ -52,4 +52,5 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 - Children of a `subgrid` wrapper must span `1 / -1` or they collapse into one 70px column.
 - Figma exports: layers using "linear burn" turn black on a transparent background (export with the card colour). Check for hidden fills: the pin layer's hidden fill was a grey box; use the visible fill's raw image. Node SVG exports can include canvas junk; prefer the clean `svgAssets` from `get_design_context`.
 - Figma "luminosity" blends: do them in CSS (`mix-blend-mode: luminosity` + opacity), not baked into the image.
+- Figma is drawn at 1024 but the page is fluid to 1440: fixed Figma widths look cramped when wide. Scale with the column instead (About text = space left of the badge; the gallery uses `--u = 100cqi / 647`).
 - Flex items with a fixed tiny width (the 2px dots) need `flex: none` or they shrink to 0.

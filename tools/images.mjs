@@ -69,7 +69,8 @@ const CASE_STUDIES = [
   src: `case-studies/${name}@3x.png`,
   slot: [width, 440],
   profile: 'screen',
-  widths: width === 786 ? [393, 786, 1572] : undefined,
+  // Full-width artwork grows to 1125 CSS px when the site reaches its cap.
+  widths: width === 786 ? [393, 786, 1125, 1572, 2250] : [387, 557, 774, 1161],
 }));
 
 async function build(entry, group) {

@@ -59,12 +59,22 @@
 .case-gallery { gap: var(--gap-stack); }
 .case-prose {
   gap: var(--gap-group);
-  max-inline-size: calc((100% - var(--gap-stack)) / 2);
+  max-inline-size: min(var(--measure), calc((100% - var(--gap-stack)) / 2));
 }
 
 .case-aside {
   border-inline-start: thin solid var(--border-strong);
   padding: var(--gap-inline) var(--gap-group);
+}
+
+@media (min-width: 720px) {
+  .case-sheet {
+    /* Keep the Figma ratio (834 / 1024) as the site grows to its page cap. */
+    width: min(
+      max(var(--sheet-max), min(100vw, var(--page-max)) * .814453125),
+      100% - 2 * var(--sheet-inset)
+    );
+  }
 }
 
 @media (max-width: 719px) {

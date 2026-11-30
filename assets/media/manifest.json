@@ -734,7 +734,9 @@
    "widths": [
     393,
     786,
-    1572
+    1125,
+    1572,
+    2250
    ],
    "files": [
     {
@@ -754,12 +756,28 @@
      "bytes": 34634
     },
     {
+     "file": "jumbo-hero-1125.avif",
+     "bytes": 47249
+    },
+    {
+     "file": "jumbo-hero-1125.webp",
+     "bytes": 55012
+    },
+    {
      "file": "jumbo-hero-1572.avif",
      "bytes": 68460
     },
     {
      "file": "jumbo-hero-1572.webp",
      "bytes": 84216
+    },
+    {
+     "file": "jumbo-hero-2250.avif",
+     "bytes": 101660
+    },
+    {
+     "file": "jumbo-hero-2250.webp",
+     "bytes": 134840
     }
    ]
   },
@@ -769,7 +787,9 @@
    "widths": [
     393,
     786,
-    1572
+    1125,
+    1572,
+    2250
    ],
    "files": [
     {
@@ -789,12 +809,28 @@
      "bytes": 34004
     },
     {
+     "file": "jumbo-ludo-1125.avif",
+     "bytes": 44216
+    },
+    {
+     "file": "jumbo-ludo-1125.webp",
+     "bytes": 54956
+    },
+    {
      "file": "jumbo-ludo-1572.avif",
      "bytes": 64038
     },
     {
      "file": "jumbo-ludo-1572.webp",
      "bytes": 82568
+    },
+    {
+     "file": "jumbo-ludo-2250.avif",
+     "bytes": 98537
+    },
+    {
+     "file": "jumbo-ludo-2250.webp",
+     "bytes": 131220
     }
    ]
   },
@@ -803,6 +839,7 @@
    "h": 440,
    "widths": [
     387,
+    557,
     774,
     1161
    ],
@@ -814,6 +851,14 @@
     {
      "file": "jumbo-next-tournament-387.webp",
      "bytes": 9364
+    },
+    {
+     "file": "jumbo-next-tournament-557.avif",
+     "bytes": 11052
+    },
+    {
+     "file": "jumbo-next-tournament-557.webp",
+     "bytes": 14534
     },
     {
      "file": "jumbo-next-tournament-774.avif",
@@ -838,6 +883,7 @@
    "h": 440,
    "widths": [
     387,
+    557,
     774,
     1161
    ],
@@ -849,6 +895,14 @@
     {
      "file": "jumbo-seat-pool-387.webp",
      "bytes": 14136
+    },
+    {
+     "file": "jumbo-seat-pool-557.avif",
+     "bytes": 17654
+    },
+    {
+     "file": "jumbo-seat-pool-557.webp",
+     "bytes": 23398
     },
     {
      "file": "jumbo-seat-pool-774.avif",
@@ -874,7 +928,9 @@
    "widths": [
     393,
     786,
-    1572
+    1125,
+    1572,
+    2250
    ],
    "files": [
     {
@@ -894,12 +950,28 @@
      "bytes": 31302
     },
     {
+     "file": "jumbo-wallet-1125.avif",
+     "bytes": 41329
+    },
+    {
+     "file": "jumbo-wallet-1125.webp",
+     "bytes": 51450
+    },
+    {
      "file": "jumbo-wallet-1572.avif",
      "bytes": 60776
     },
     {
      "file": "jumbo-wallet-1572.webp",
      "bytes": 79276
+    },
+    {
+     "file": "jumbo-wallet-2250.avif",
+     "bytes": 93706
+    },
+    {
+     "file": "jumbo-wallet-2250.webp",
+     "bytes": 124210
     }
    ]
   },
@@ -909,7 +981,9 @@
    "widths": [
     393,
     786,
-    1572
+    1125,
+    1572,
+    2250
    ],
    "files": [
     {
@@ -929,12 +1003,28 @@
      "bytes": 11970
     },
     {
+     "file": "zorro-hero-1125.avif",
+     "bytes": 17338
+    },
+    {
+     "file": "zorro-hero-1125.webp",
+     "bytes": 21372
+    },
+    {
      "file": "zorro-hero-1572.avif",
      "bytes": 25886
     },
     {
      "file": "zorro-hero-1572.webp",
      "bytes": 35756
+    },
+    {
+     "file": "zorro-hero-2250.avif",
+     "bytes": 43379
+    },
+    {
+     "file": "zorro-hero-2250.webp",
+     "bytes": 60756
     }
    ]
   },
@@ -944,7 +1034,9 @@
    "widths": [
     393,
     786,
-    1572
+    1125,
+    1572,
+    2250
    ],
    "files": [
     {
@@ -964,12 +1056,28 @@
      "bytes": 18538
     },
     {
+     "file": "zorro-tests-1125.avif",
+     "bytes": 21315
+    },
+    {
+     "file": "zorro-tests-1125.webp",
+     "bytes": 30836
+    },
+    {
      "file": "zorro-tests-1572.avif",
      "bytes": 32780
     },
     {
      "file": "zorro-tests-1572.webp",
      "bytes": 47004
+    },
+    {
+     "file": "zorro-tests-2250.avif",
+     "bytes": 51305
+    },
+    {
+     "file": "zorro-tests-2250.webp",
+     "bytes": 72398
     }
    ]
   },
@@ -978,6 +1086,7 @@
    "h": 440,
    "widths": [
     387,
+    557,
     774,
     1161
    ],
@@ -989,6 +1098,14 @@
     {
      "file": "zorro-empty-suite-387.webp",
      "bytes": 4664
+    },
+    {
+     "file": "zorro-empty-suite-557.avif",
+     "bytes": 5953
+    },
+    {
+     "file": "zorro-empty-suite-557.webp",
+     "bytes": 7272
     },
     {
      "file": "zorro-empty-suite-774.avif",
@@ -1013,6 +1130,7 @@
    "h": 440,
    "widths": [
     387,
+    557,
     774,
     1161
    ],
@@ -1024,6 +1142,14 @@
     {
      "file": "zorro-selected-tests-387.webp",
      "bytes": 8562
+    },
+    {
+     "file": "zorro-selected-tests-557.avif",
+     "bytes": 11319
+    },
+    {
+     "file": "zorro-selected-tests-557.webp",
+     "bytes": 14074
     },
     {
      "file": "zorro-selected-tests-774.avif",
@@ -1048,6 +1174,7 @@
    "h": 440,
    "widths": [
     387,
+    557,
     774,
     1161
    ],
@@ -1059,6 +1186,14 @@
     {
      "file": "zorro-filters-387.webp",
      "bytes": 5322
+    },
+    {
+     "file": "zorro-filters-557.avif",
+     "bytes": 6007
+    },
+    {
+     "file": "zorro-filters-557.webp",
+     "bytes": 8134
     },
     {
      "file": "zorro-filters-774.avif",
@@ -1083,6 +1218,7 @@
    "h": 440,
    "widths": [
     387,
+    557,
     774,
     1161
    ],
@@ -1094,6 +1230,14 @@
     {
      "file": "zorro-test-menu-387.webp",
      "bytes": 5366
+    },
+    {
+     "file": "zorro-test-menu-557.avif",
+     "bytes": 6489
+    },
+    {
+     "file": "zorro-test-menu-557.webp",
+     "bytes": 8350
     },
     {
      "file": "zorro-test-menu-774.avif",
@@ -1119,7 +1263,9 @@
    "widths": [
     393,
     786,
-    1572
+    1125,
+    1572,
+    2250
    ],
    "files": [
     {
@@ -1139,12 +1285,28 @@
      "bytes": 8854
     },
     {
+     "file": "zorro-composer-1125.avif",
+     "bytes": 12704
+    },
+    {
+     "file": "zorro-composer-1125.webp",
+     "bytes": 15812
+    },
+    {
      "file": "zorro-composer-1572.avif",
      "bytes": 20404
     },
     {
      "file": "zorro-composer-1572.webp",
      "bytes": 27442
+    },
+    {
+     "file": "zorro-composer-2250.avif",
+     "bytes": 30399
+    },
+    {
+     "file": "zorro-composer-2250.webp",
+     "bytes": 43320
     }
    ]
   },
@@ -1153,6 +1315,7 @@
    "h": 440,
    "widths": [
     387,
+    557,
     774,
     1161
    ],
@@ -1164,6 +1327,14 @@
     {
      "file": "zorro-bug-bash-examples-387.webp",
      "bytes": 3072
+    },
+    {
+     "file": "zorro-bug-bash-examples-557.avif",
+     "bytes": 3406
+    },
+    {
+     "file": "zorro-bug-bash-examples-557.webp",
+     "bytes": 5312
     },
     {
      "file": "zorro-bug-bash-examples-774.avif",
@@ -1188,6 +1359,7 @@
    "h": 440,
    "widths": [
     387,
+    557,
     774,
     1161
    ],
@@ -1199,6 +1371,14 @@
     {
      "file": "zorro-login-prompt-387.webp",
      "bytes": 6004
+    },
+    {
+     "file": "zorro-login-prompt-557.avif",
+     "bytes": 6567
+    },
+    {
+     "file": "zorro-login-prompt-557.webp",
+     "bytes": 9456
     },
     {
      "file": "zorro-login-prompt-774.avif",
@@ -1223,6 +1403,7 @@
    "h": 440,
    "widths": [
     387,
+    557,
     774,
     1161
    ],
@@ -1234,6 +1415,14 @@
     {
      "file": "zorro-run-activity-387.webp",
      "bytes": 9076
+    },
+    {
+     "file": "zorro-run-activity-557.avif",
+     "bytes": 11924
+    },
+    {
+     "file": "zorro-run-activity-557.webp",
+     "bytes": 14466
     },
     {
      "file": "zorro-run-activity-774.avif",
@@ -1258,6 +1447,7 @@
    "h": 440,
    "widths": [
     387,
+    557,
     774,
     1161
    ],
@@ -1269,6 +1459,14 @@
     {
      "file": "zorro-run-steps-387.webp",
      "bytes": 15718
+    },
+    {
+     "file": "zorro-run-steps-557.avif",
+     "bytes": 20240
+    },
+    {
+     "file": "zorro-run-steps-557.webp",
+     "bytes": 25826
     },
     {
      "file": "zorro-run-steps-774.avif",
@@ -1294,7 +1492,9 @@
    "widths": [
     393,
     786,
-    1572
+    1125,
+    1572,
+    2250
    ],
    "files": [
     {
@@ -1314,12 +1514,28 @@
      "bytes": 22284
     },
     {
+     "file": "vertera-hero-1125.avif",
+     "bytes": 26130
+    },
+    {
+     "file": "vertera-hero-1125.webp",
+     "bytes": 35700
+    },
+    {
      "file": "vertera-hero-1572.avif",
      "bytes": 38011
     },
     {
      "file": "vertera-hero-1572.webp",
      "bytes": 53632
+    },
+    {
+     "file": "vertera-hero-2250.avif",
+     "bytes": 58514
+    },
+    {
+     "file": "vertera-hero-2250.webp",
+     "bytes": 83138
     }
    ]
   }

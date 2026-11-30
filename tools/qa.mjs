@@ -30,7 +30,7 @@ const check = async (frame, label) => frame.evaluate(async label => {
   const bottomBleed = Math.round(Math.max(...pols.map(r => r.bottom)) + scrollY - document.documentElement.scrollHeight);
   return `${label}: ${issues.length ? issues.join(' | ') : 'OK'}  (polaroid gap ${Math.round(vis)}px, bleed ${bottomBleed}px)`;
 }, label);
-const checkCaseStudies = async frame => {
+const checkCaseStudies = async (frame, expectedWidth) => {
   await frame.evaluate(() => {
     if (performance.getEntriesByType('resource').some(entry => entry.name.includes('/media/case-studies/'))) {
       throw new Error('Case-study images loaded before opening a sheet');
@@ -42,19 +42,26 @@ const checkCaseStudies = async frame => {
     await frame.focus(link);
     await p.keyboard.press('Enter');
     await frame.waitForSelector(`${selector}[open]`);
-    await frame.evaluate(async selector => {
+    await frame.evaluate(async (selector, expectedWidth) => {
       const sheet = document.querySelector(selector);
       const body = sheet.querySelector('.sheet-body');
       const close = sheet.querySelector('.close');
       if (document.activeElement !== close) throw new Error(`${selector} did not focus its close button`);
       if (body.scrollWidth > body.clientWidth + 1) throw new Error(`${selector} overflows horizontally`);
+      const sheetWidth = sheet.getBoundingClientRect().width;
+      if (Math.abs(sheetWidth - expectedWidth) > 1) throw new Error(`${selector} is ${sheetWidth}px wide, expected ${expectedWidth}px`);
+      const hero = body.querySelector('.case-media');
+      const facts = body.querySelector('.facts');
+      if (Math.abs(hero.getBoundingClientRect().width - facts.getBoundingClientRect().width) > 1) {
+        throw new Error(`${selector} hero and facts do not share the content width`);
+      }
       for (const img of body.querySelectorAll('img')) {
         if (!(img.width > 0 && img.height > 0)) throw new Error(`${img.src} lacks a rendered slot`);
         img.scrollIntoView({ block: 'center' });
         await img.decode();
         if (!img.currentSrc.endsWith('.avif')) throw new Error(`Unexpected image format for ${img.currentSrc}`);
       }
-    }, selector);
+    }, selector, expectedWidth);
     await p.keyboard.press('Escape');
     await frame.waitForFunction((selector, link) => !document.querySelector(selector).open &&
       document.activeElement === document.querySelector(link), {}, selector, link);
@@ -71,14 +78,15 @@ for (const w of [1600, 1440, 1024, 800]) {
   await p.setViewport({ width: w, height: 900 });
   await p.goto('http://127.0.0.1:4186/v2/', { waitUntil: 'networkidle0' });
   console.log(await check(p.mainFrame(), w + 'px'));
-  if (w === 1024) {
-    await checkCaseStudies(p.mainFrame());
-    console.log('1024px case studies: OK');
+  const sheetWidth = { 1600: 1173, 1440: 1173, 1024: 834, 800: 752 }[w];
+  if (sheetWidth) {
+    await checkCaseStudies(p.mainFrame(), sheetWidth);
+    console.log(`${w}px case studies: OK (${sheetWidth}px sheet)`);
   }
 }
 await p.setViewport({ width: 500, height: 900 }); await p.goto('http://127.0.0.1:4186/notes/phone-frame.html', { waitUntil: 'networkidle0' }); await new Promise(r => setTimeout(r, 800));
 console.log(await check(p.frames()[1], '390px phone'));
-await checkCaseStudies(p.frames()[1]);
+await checkCaseStudies(p.frames()[1], 390);
 console.log('390px case studies: OK');
 await p.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 }); await p.goto('http://127.0.0.1:4186/v2/', { waitUntil: 'networkidle0' });
 await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 300) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } document.querySelector('.note-paper').scrollIntoView({ block: 'center' }); }); await new Promise(r => setTimeout(r, 600));

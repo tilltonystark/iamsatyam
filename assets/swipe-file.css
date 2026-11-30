@@ -18,14 +18,12 @@
 .swipe-body { gap: 0; }
 
 /* Filter chips */
-/* The chips stay pinned under the title while the grid scrolls: same glass as the sheet header, edge to edge,
-   and they carry the 16px gap to the grid so tiles never show through it. */
+/* The chips stay pinned under the title. The opaque bar also covers the gap above the grid. */
 .swipe-filters {
   position: sticky; top: 0; z-index: 1;
   display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap-inline);
   margin-inline: calc(-1 * var(--px-24)); padding: 0 var(--px-24) var(--gap-group);
-  background: var(--bg-glass);
-  backdrop-filter: blur(var(--blur-glass)); -webkit-backdrop-filter: blur(var(--blur-glass));
+  background: var(--bg-page);
 }
 .swipe-chip {
   padding: var(--pad-chip); border-radius: var(--radius-pill);
@@ -61,7 +59,7 @@
   inline-size: var(--size-focus-marker); block-size: var(--size-focus-marker); background: var(--bg-action); z-index: 2; pointer-events: none;
 }
 .swipe-media picture, .swipe-media img { display: block; width: 100%; height: auto; }
-.swipe-caption { display: flex; flex-direction: column; gap: var(--gap-hair); font: var(--type-body); letter-spacing: var(--track-body); }
+.swipe-caption { display: flex; flex-direction: column; font: var(--type-body); letter-spacing: var(--track-body); }
 .swipe-caption .c-strong { font-weight: var(--weight-emphasis); }
 .swipe-caption p { margin: 0; }
 

@@ -102,7 +102,7 @@ Every page starts with the head in `notes/layout.html`: `width=device-width, ini
 
 ## Images
 
-Swipe file: `npm run swipe` (tools/swipe-file.mjs) builds its images (4× Figma exports → AVIF/WebP 400–1600w, screen profile) and motions, and writes the grid into `v2/index.html`. Edit captions and filters there, not in the HTML.
+Swipe file: `npm run swipe` (tools/swipe-file.mjs) builds its images (4× Figma exports → AVIF/WebP 400–1600w, screen profile) and motions, and writes the grid into `index.html`. Edit captions and filters there, not in the HTML.
 
 Tested on our own screenshots (2026-11-30): a 588KB Jumbo phone PNG becomes 23KB as AVIF and 42KB as WebP; a 103KB Zorro desktop PNG becomes 30KB AVIF, 28KB near-lossless WebP. At 2× zoom, small UI text is indistinguishable from the PNG.
 

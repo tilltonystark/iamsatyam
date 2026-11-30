@@ -1,0 +1,55 @@
+# Working on this site (read first)
+
+Satyam's personal website: plain HTML, CSS and JS, no framework, no build step for pages. Satyam is a designer, not a developer: run git, installs and terminal steps yourself and explain in plain words.
+
+## Where things stand (update this section at the end of every task)
+
+**v2 is being built on branch `personal-website-v2`.** `main` is the live v1 site at iamsatyam.com. Last updated 2026-11-30.
+
+| Area | Status | Files |
+|---|---|---|
+| Design system (tokens, rules, Figma style guide) | ✅ Done | `assets/tokens.css`, `DESIGN.md`, `notes/design-system.html` |
+| Layout and grid | ✅ Done | `assets/base.css`, `assets/layout.css`, `notes/layout.html` |
+| Sidebar: greeting + local time, visitor count, nav with sliding dot | ✅ Done | `assets/rail.js`, `worker.js` |
+| Homepage, all sections with real images | ✅ Done, **copy is still Figma placeholder** | `v2/index.html`, `assets/home.css`, `assets/motion.js` |
+| Image pipeline | ✅ Done | `tools/images.mjs`, `media-src/`, `assets/media/` |
+| Case studies in sheets (Jumbo, Zorro, Vertera) | ⬜ **Next.** Project rows on the homepage aren't clickable until these exist | Figma 284:70529, 302:94878, 284:76114 |
+| Swipe file sheet (filter chips + 4-column grid) | ⬜ After that. The sidebar card opens an empty placeholder sheet | Figma 302:77062 |
+| Launch: v2 at `/` on iamsatyam.com | ⬜ Only when Satyam approves | |
+
+**Waiting on Satyam:** real copy for every section; the video for the hidden sidebar video card (`.card-video`, has `hidden`); confirm the "W" logo is Workers and the last logo is Zorro (alt text is a guess); a Figma Hand font file if he wants it instead of Shantell Sans.
+
+## Run, preview, deploy
+
+- Local: `python3 -m http.server 4186 --bind 127.0.0.1`, open `http://127.0.0.1:4186/v2/`. The visitor count needs the worker: `npx wrangler dev` (port 8787) instead.
+- **Preview deploy (safe):** `npx wrangler deploy -c wrangler.preview.jsonc` → https://iamsatyam-v2.tilltonystark.workers.dev/v2/ . Separate worker, own visitor counter; the live site is not touched.
+- **Never** run `npx wrangler deploy` with the default `wrangler.jsonc` until Satyam says v2 launches: it replaces iamsatyam.com. Nothing deploys automatically from GitHub; deploys are manual.
+- After each piece of work: commit on `personal-website-v2`, push, deploy the preview, and give Satyam the preview link. Never commit to `main`.
+- Files not uploaded to the site are listed in `.assetsignore` (notes/, *.md, media-src, tools, worker.js…).
+
+## Sources of truth
+
+- **Visuals:** Figma file `hVUid9pIthrz9vsftyDJtQ`, section "Website" (node 284:70528). Visuals are final; text is placeholder. Homepage = Moodboard frame 284:30231 (drawn at 1024 wide).
+- **Tokens:** Figma page "Design system v2" (collection "Website v2", text styles `v2/…`, effect styles `v2/shadow-…`) mirrors `assets/tokens.css`. Change a token in both places.
+- **Rules:** `DESIGN.md` (colours, type, spacing, layout, motion, images). Character motion rules: `notes/animation.md` (v1).
+- Progress log: `notes/v2.md`.
+
+## Hard rules
+
+- Style only with semantic tokens from `assets/tokens.css`. No raw colours, sizes, shadows or durations in page CSS. Load order: tokens → base → layout → page CSS.
+- 4 text colours (strong, body, muted, faint), 4 type styles (title, heading, body, label). Two families only: Inter + the handwritten face (`--font-hand`, Shantell Sans standing in for Figma Hand). No serif. Light theme only.
+- Layout: 12 columns, 12px gutter, 24px margin, fluid up to 1440 max. Sidebar cols 1–3 (sticky, full height, cards bottom-aligned above the nav, nav 24px from left and bottom), col 4 empty, content cols 5–12 as a `subgrid`. Normal flow only (grid/flex); absolute positioning only for decorations inside a card.
+- Don't add visible explanatory or decorative text the design doesn't have.
+- Motion: v1's blur-in reveal and image-resolve stay; every animation has a `prefers-reduced-motion` path; animate transform/opacity/small blur only.
+- Images: export from Figma at 3× into `media-src/<page>/`, add an entry in `tools/images.mjs` (slot size, crop, profile), run `npm run images`, use `<picture>` with AVIF then WebP, `srcset` w-descriptors, real `width`/`height`, lazy below the fold. Copy SVGs to `assets/media/<page>/` as they are.
+- Verify in a real browser before saying done (headless Chrome via puppeteer-core works). Compare against Figma: measure positions and look at screenshots.
+
+## Gotchas already hit (don't repeat)
+
+- Headless Chrome windows can't be narrower than 500px: test phones by loading the page in a 390px `<iframe>`. Headless `--virtual-time-budget` never fires scroll events; drive real scrolling with puppeteer.
+- The reset `svg { display: block }` overrides the `hidden` attribute, hence `[hidden] { display: none !important }` in base.css. SVG elements have no `.hidden` property: use `toggleAttribute('hidden')`.
+- The list reset is wrapped in `:where()` so component padding on `<ul>/<ol>` wins.
+- Children of a `subgrid` wrapper must span `1 / -1` or they collapse into one 70px column.
+- Figma exports: layers using "linear burn" turn black on a transparent background (export with the card colour). Check for hidden fills: the pin layer's hidden fill was a grey box; use the visible fill's raw image. Node SVG exports can include canvas junk; prefer the clean `svgAssets` from `get_design_context`.
+- Figma "luminosity" blends: do them in CSS (`mix-blend-mode: luminosity` + opacity), not baked into the image.
+- Flex items with a fixed tiny width (the 2px dots) need `flex: none` or they shrink to 0.

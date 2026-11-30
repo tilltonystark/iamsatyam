@@ -77,16 +77,13 @@
 .project-media .phones { --phone-w: min(95px, 25cqi); }
 .project-text { color: var(--text-muted); }
 .project-text em { color: var(--text-strong); }
-.project-link { color: inherit; }
-.project-link:focus-visible { outline: none; }
-.project-link:focus-visible .project-media { outline: 2px solid var(--text-strong); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
-  .project-media { transition: box-shadow var(--dur-hover) ease; }
-  .feature:hover .project-media { box-shadow: inset 0 0 0 1px var(--border-default); }
+  .project-link { transition: box-shadow var(--dur-hover) ease; }
+  .project-link:hover { box-shadow: inset 0 0 0 1px var(--border-default); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .project-link .project-media { transition: scale var(--dur-press) var(--ease-enter), box-shadow var(--dur-hover) ease; }
-  .project-link:active .project-media { scale: var(--press-scale); }
+  .project-link { transition: scale var(--dur-press) var(--ease-enter), box-shadow var(--dur-hover) ease; }
+  .project-link:active { scale: var(--press-scale); }
 }
 
 /* ── Design process ── */

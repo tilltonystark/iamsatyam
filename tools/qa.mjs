@@ -39,6 +39,9 @@ const checkCaseStudies = async (frame, expectedWidth) => {
   for (const project of ['jumbo', 'zorro', 'vertera']) {
     const selector = `#case-${project}`;
     const link = `[data-case-study="case-${project}"]`;
+    const description = `.feature:has(${link}) .project-text`;
+    await frame.click(description);
+    if (await frame.$(`${selector}[open]`)) throw new Error(`${selector} opened from its description`);
     await frame.focus(link);
     await p.keyboard.press('Enter');
     await frame.waitForSelector(`${selector}[open]`);

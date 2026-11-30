@@ -48,12 +48,25 @@ html { overscroll-behavior-y: none; }
 .rail-meta, .meta-row { display: flex; align-items: center; gap: var(--gap-inline); min-height: 20px; white-space: nowrap; }
 .rail-meta .sep, .meta-row .sep { flex: none; width: var(--gap-hair); height: var(--gap-hair); border-radius: var(--radius-pill); background: currentColor; opacity: .75; }
 .rail-meta svg, .meta-row svg { flex: none; }
-.rail-stack { display: flex; flex-direction: column; gap: var(--gap-list); margin-top: auto; padding-top: var(--gap-end); } /* cards sit at the bottom, just above the nav */
+.rail-stack { display: flex; flex-direction: column; gap: var(--gap-list); margin-top: auto; padding-top: var(--gap-list); } /* cards sit at the bottom of the sidebar, 24px from the edge */
 
-/* Nav: pinned to the bottom-left of the sidebar. A small square marks the active item and
+/* Nav: at the top of the sidebar, under the meta row. A small square marks the active item and
    slides to whichever item becomes active. Muted → body on hover → strong when active. */
 .rail-nav { position: relative; padding-top: var(--gap-list); }
-.rail-nav ul { display: flex; flex-direction: column; gap: var(--px-6); }
+.rail-nav ul { display: flex; flex-direction: column; gap: var(--gap-stack); }
+
+/* Book a call: the one filled button in the sidebar, 16px under the nav. */
+.rail-cta {
+  align-self: flex-start; margin-top: var(--gap-group);
+  padding: var(--pad-chip); border-radius: var(--radius-pill);
+  background: var(--bg-action); color: var(--text-on-action);
+  transition: background-color var(--dur-hover) ease;
+}
+@media (hover: hover) and (pointer: fine) { .rail-cta:hover { background: var(--bg-inverse); } }
+@media (prefers-reduced-motion: no-preference) {
+  .rail-cta { transition: background-color var(--dur-hover) ease, scale var(--dur-press) var(--ease-enter); }
+  .rail-cta:active { scale: var(--press-scale); }
+}
 .rail-nav .t-label { font-size: var(--size-nav); letter-spacing: var(--track-nav); text-transform: none; }
 .rail-nav a { display: inline-block; color: var(--text-muted); font-weight: var(--weight-nav); transition: color var(--dur-hover) ease; }
 .rail-nav a[aria-current] { color: var(--text-strong); font-weight: var(--weight-strong); letter-spacing: var(--track-nav); }
@@ -111,6 +124,7 @@ html { overscroll-behavior-y: none; }
   .rail-stack { margin-top: 0; padding-top: var(--gap-section); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-stack); }
   .rail-nav { margin-top: 0; padding-top: var(--gap-group); }
   .rail-nav ul { flex-direction: row; flex-wrap: wrap; column-gap: var(--gap-group); row-gap: var(--px-6); }
+  .rail-stack { padding-top: var(--gap-list); }
   .content { grid-column: 1 / -1; padding-top: var(--gap-section); }
   .feature > .feature-media, .feature > .feature-text,
   .feature.is-flipped > .feature-media, .feature.is-flipped > .feature-text { grid-column: 1 / -1; grid-row: auto; }

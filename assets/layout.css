@@ -53,12 +53,13 @@ html { overscroll-behavior-y: none; }
 /* Nav: at the top of the sidebar, under the meta row. A small square marks the active item and
    slides to whichever item becomes active. Muted → body on hover → strong when active. */
 .rail-nav { position: relative; padding-top: var(--gap-list); }
-.rail-nav ul { display: flex; flex-direction: column; gap: var(--gap-stack); }
+.rail-nav ul { display: flex; flex-direction: column; gap: var(--gap-inline); }
 
 /* Book a call: the one filled button in the sidebar, 16px under the nav. */
 .rail-cta {
   align-self: flex-start; margin-top: var(--gap-group);
   padding: var(--pad-chip); border-radius: var(--radius-pill);
+  font-size: var(--size-nav);
   background: var(--bg-action); color: var(--text-on-action);
   transition: background-color var(--dur-hover) ease;
 }
@@ -69,7 +70,7 @@ html { overscroll-behavior-y: none; }
 }
 .rail-nav .t-label { font-size: var(--size-nav); letter-spacing: var(--track-nav); text-transform: none; }
 .rail-nav a { display: inline-block; color: var(--text-muted); font-weight: var(--weight-nav); transition: color var(--dur-hover) ease; }
-.rail-nav a[aria-current] { color: var(--text-strong); font-weight: var(--weight-strong); letter-spacing: var(--track-nav); }
+.rail-nav a[aria-current] { color: var(--text-strong); font-weight: var(--weight-nav-active); letter-spacing: var(--track-nav); }
 @media (hover: hover) and (pointer: fine) {
   .rail-nav a:hover { color: var(--text-body); }
   .rail-nav a[aria-current]:hover { color: var(--text-strong); }
@@ -123,7 +124,7 @@ html { overscroll-behavior-y: none; }
   .rail { grid-column: 1 / -1; position: static; height: auto; overflow: visible; padding-bottom: 0; }
   .rail-stack { margin-top: 0; padding-top: var(--gap-section); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-stack); }
   .rail-nav { margin-top: 0; padding-top: var(--gap-group); }
-  .rail-nav ul { flex-direction: row; flex-wrap: wrap; column-gap: var(--gap-group); row-gap: var(--px-6); }
+  .rail-nav ul { flex-direction: row; flex-wrap: wrap; }
   .rail-stack { padding-top: var(--gap-list); }
   .rail-cta { margin-top: var(--gap-group); }
   .content { grid-column: 1 / -1; padding-top: var(--gap-section); }

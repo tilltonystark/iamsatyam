@@ -108,6 +108,7 @@
   --weight-strong: var(--weight-semibold);
   --size-nav: var(--size-13);
   --weight-nav: 425;
+  --weight-nav-active: 465;
 
   /* SPACE */
   --gap-hair: var(--px-2);      /* title + subtitle pairs */

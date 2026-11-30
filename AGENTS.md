@@ -11,6 +11,7 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 | Design system (tokens, rules, Figma style guide) | ✅ Done | `assets/tokens.css`, `DESIGN.md`, `notes/design-system.html` |
 | Layout and grid | ✅ Done | `assets/base.css`, `assets/layout.css`, `notes/layout.html` |
 | Sidebar: greeting + local time, visitor count, nav with sliding dot | Nav uses 13px Inter with sentence case and -0.16px tracking, weight 425 by default and 600 when selected. | `assets/rail.js`, `assets/layout.css`, `worker.js`, `assets/tokens.css` |
+| Sidebar order (2026-11-30) | Top: meta row → nav (12px between items) → **Book a call** pill (cal.com/satyam-vizually/portfolio, new tab) 16px under the nav. Bottom: swipe file card, 24px from the edge, max 276×209, label top-left with the arrow top-right. | `v2/index.html`, `assets/layout.css`, `assets/home.css` |
 | Click feedback | Quiet synthesized click on control activation and sheet dismissal. | `assets/click-sound.js` |
 | Homepage, all sections with real images | ✅ Done, **copy is still Figma placeholder** | `v2/index.html`, `assets/home.css`, `assets/motion.js` |
 | Homepage project covers | Jumbo and Vertera match Zorro’s rendered cover height at each viewport | `v2/index.html`, `assets/home.css` |
@@ -44,7 +45,7 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 
 - Style only with semantic tokens from `assets/tokens.css`. No raw colours, sizes, shadows or durations in page CSS. Load order: tokens → base → layout → page CSS.
 - 4 text colours (strong, body, muted, faint), 4 type styles (title, heading, body, label). Two families only: Inter + the handwritten face (`--font-hand`, Shantell Sans standing in for Figma Hand). No serif. Light theme only.
-- Layout: 12 columns, 12px gutter, 24px margin, fluid up to 1440 max. Sidebar cols 1–3 (sticky, full height, cards bottom-aligned above the nav, nav 24px from left and bottom), col 4 empty, content cols 5–12 as a `subgrid`. Normal flow only (grid/flex); absolute positioning only for decorations inside a card.
+- Layout: 12 columns, 12px gutter, 24px margin, fluid up to 1440 max. Sidebar cols 1–3 (sticky, full height; meta row, nav and Book a call at the top; cards bottom-aligned 24px from the bottom), col 4 empty, content cols 5–12 as a `subgrid`. Normal flow only (grid/flex); absolute positioning only for decorations inside a card.
 - Don't add visible explanatory or decorative text the design doesn't have.
 - Motion: v1's blur-in reveal and image-resolve stay; every animation has a `prefers-reduced-motion` path; animate transform/opacity/small blur only.
 - Images: export from Figma at 3× into `media-src/<page>/`, add an entry in `tools/images.mjs` (slot size, crop, profile), run `npm run images`, use `<picture>` with AVIF then WebP, `srcset` w-descriptors, real `width`/`height`, lazy below the fold. Copy SVGs to `assets/media/<page>/` as they are.

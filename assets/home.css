@@ -32,14 +32,15 @@
 .card-video { border-radius: var(--radius-small); aspect-ratio: 235 / 156; }
 .card-swipe {
   display: grid; border-radius: var(--radius-small);
+  width: min(100%, var(--size-swipe-card)); /* fills the sidebar up to 276px, then stays that size */
   text-align: left;
 }
 .card-swipe > * { grid-area: 1 / 1; }
 .card-swipe > picture img { height: auto; }
 .card-swipe .label {
-  justify-self: end; align-self: start;
-  margin: calc(var(--gap-inline) + var(--gap-hair)) calc(var(--gap-stack) + var(--gap-hair));
-  display: inline-flex; align-items: center; gap: var(--gap-inline);
+  justify-self: stretch; align-self: start;
+  margin: calc(var(--gap-stack) + var(--gap-hair)) var(--gap-group); /* label top-left, arrow top-right */
+  display: flex; align-items: center; justify-content: space-between; gap: var(--gap-inline);
   color: var(--text-muted); transition: color var(--dur-hover) ease;
   position: relative; z-index: 1;
 }

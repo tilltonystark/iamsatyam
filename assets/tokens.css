@@ -153,6 +153,7 @@
   --sheet-inset: var(--px-24);  /* space around a sheet on desktop */
   --size-dismiss: var(--px-32);
   --size-dismiss-hit-area: 44px;
+  --size-swipe-card: 276px;     /* sidebar swipe file card stops growing here (wide screens) */
   --size-focus-marker: var(--px-8);
   --measure: 65ch;              /* longest readable line */
 

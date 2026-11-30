@@ -69,7 +69,7 @@ Read from the Figma layout grid: 12 columns, 12px gutter, 24px margin at 1024, r
 - The content column is a `subgrid`, so blocks snap to the page columns: project media spans 5, its text spans 3 (`.feature`, `.is-flipped`, `.is-wide`).
 - Case studies open in a native `<dialog class="sheet">`. They match the 834px Figma sheet at a 1024px viewport and grow proportionally to about 1173px at the 1440px site cap. Media and fact columns fill the available grid, while prose keeps the site's reading measure. The swipe file uses the `.is-wide` sheet. On phones, sheets open from the bottom.
 - Sidebar: sticky at full height; the meta row (greeting, the visitor's local time, visitor count) at the top, the nav pinned 24px from the left and bottom. Under 660px tall, `.rail-optional` (the video card) steps aside so the nav never leaves the screen.
-- Nav uses sentence case and the standard 13px Inter size. Links use weight 425 and muted ink by default, body ink on hover, and weight 600 with strong ink when active.
+- Nav uses sentence case, the standard 13px Inter size, and body tracking. Links use weight 425 and muted ink by default, body ink on hover, and weight 600 with strong ink when active.
 - Visitor count: `worker.js` (Cloudflare Durable Object) counts each browser once and adds 800. `assets/rail.js` hides the count if the API is unreachable.
 - The page ends where the content ends: `.page` clips anything hanging past the bottom (the polaroids run ~20px off, as in Figma) and the page doesn't bounce past its ends. The hairline page edges are fixed to the screen, so they never break while scrolling.
 - Check against Figma: add `?grid` to any page URL, or press Shift+G, to overlay the grid.

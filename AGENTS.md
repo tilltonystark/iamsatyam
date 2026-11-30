@@ -10,7 +10,7 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 |---|---|---|
 | Design system (tokens, rules, Figma style guide) | ✅ Done | `assets/tokens.css`, `DESIGN.md`, `notes/design-system.html` |
 | Layout and grid | ✅ Done | `assets/base.css`, `assets/layout.css`, `notes/layout.html` |
-| Sidebar: greeting + local time, visitor count, nav with sliding dot | Nav uses sentence-case 13px Inter, weight 425 by default and 600 when selected. | `assets/rail.js`, `assets/layout.css`, `worker.js` |
+| Sidebar: greeting + local time, visitor count, nav with sliding dot | Nav uses 13px Inter with sentence case and body tracking, weight 425 by default and 600 when selected. | `assets/rail.js`, `assets/layout.css`, `worker.js` |
 | Click feedback | Quiet synthesized click on control activation and sheet dismissal. | `assets/click-sound.js` |
 | Homepage, all sections with real images | ✅ Done, **copy is still Figma placeholder** | `v2/index.html`, `assets/home.css`, `assets/motion.js` |
 | Homepage project covers | Jumbo and Vertera match Zorro’s rendered cover height at each viewport | `v2/index.html`, `assets/home.css` |

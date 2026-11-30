@@ -59,7 +59,7 @@ Read from the Figma layout grid: 12 columns, 12px gutter, 24px margin at 1024, r
 
 | Width | Sidebar | Content | Grid |
 |---|---|---|---|
-| ≥ 900 | cols 1–3, sticky | cols 5–12 (col 4 is air) | 12 col, 1024 max, centred |
+| ≥ 900 | cols 1–3, sticky | cols 5–12 (col 4 is air) | 12 col, fluid up to 1440, centred (Figma is drawn at 1024) |
 | 720–899 | cols 1–4, sticky | cols 5–12 | 12 col |
 | < 720 | page header, not sticky | full width | 4 col, 16 margin |
 
@@ -70,6 +70,7 @@ Read from the Figma layout grid: 12 columns, 12px gutter, 24px margin at 1024, r
 - Sidebar: sticky at full height; the meta row (greeting, the visitor's local time, visitor count) at the top, the nav pinned 24px from the left and bottom. Under 660px tall, `.rail-optional` (the video card) steps aside so the nav never leaves the screen.
 - Nav colours: muted, body on hover, strong when active. The colour change gives the hover feedback with no layout shift, which a weight change would cause.
 - Visitor count: `worker.js` (Cloudflare Durable Object) counts each browser once and adds 800. `assets/rail.js` hides the count if the API is unreachable.
+- The page ends where the content ends: `.page` clips anything hanging past the bottom (the polaroids run ~20px off, as in Figma) and the page doesn't bounce past its ends. The hairline page edges are fixed to the screen, so they never break while scrolling.
 - Check against Figma: add `?grid` to any page URL, or press Shift+G, to overlay the grid.
 
 ## Page head and rendering

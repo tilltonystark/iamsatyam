@@ -530,24 +530,24 @@
    "h": 499,
    "widths": [
     647,
-    1294
+    1152
    ],
    "files": [
     {
      "file": "note-paper-647.avif",
-     "bytes": 16098
+     "bytes": 16868
     },
     {
      "file": "note-paper-647.webp",
-     "bytes": 22870
+     "bytes": 23072
     },
     {
-     "file": "note-paper-1294.avif",
-     "bytes": 38114
+     "file": "note-paper-1152.avif",
+     "bytes": 35551
     },
     {
-     "file": "note-paper-1294.webp",
-     "bytes": 63276
+     "file": "note-paper-1152.webp",
+     "bytes": 55398
     }
    ]
   },
@@ -562,27 +562,27 @@
    "files": [
     {
      "file": "note-pin-50.avif",
-     "bytes": 826
+     "bytes": 1392
     },
     {
      "file": "note-pin-50.webp",
-     "bytes": 1044
+     "bytes": 1798
     },
     {
      "file": "note-pin-100.avif",
-     "bytes": 1157
+     "bytes": 2402
     },
     {
      "file": "note-pin-100.webp",
-     "bytes": 2840
+     "bytes": 3338
     },
     {
      "file": "note-pin-150.avif",
-     "bytes": 1506
+     "bytes": 3506
     },
     {
      "file": "note-pin-150.webp",
-     "bytes": 5006
+     "bytes": 6084
     }
    ]
   },

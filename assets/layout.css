@@ -18,10 +18,19 @@
   padding-inline: max(var(--grid-margin), env(safe-area-inset-left)) max(var(--grid-margin), env(safe-area-inset-right));
   position: relative;
 }
-/* Wider screens: the page sits on the canvas with hairline edges, like the Figma frame. */
-@media (min-width: 1072px) {
-  .page { box-shadow: -1px 0 0 var(--border-subtle), 1px 0 0 var(--border-subtle); }
+/* Wider screens: the page sits on the canvas with hairline edges, like the Figma frame.
+   The lines are fixed to the screen, so they never end or detach while the page scrolls. */
+@media (min-width: 1488px) {
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    width: min(100%, var(--page-max)); margin-inline: auto;
+    box-shadow: -1px 0 0 var(--border-subtle), 1px 0 0 var(--border-subtle);
+  }
 }
+/* The page ends where the content ends: anything hanging past the bottom (the polaroids) is cut,
+   and the page doesn't rubber-band past its ends. */
+html { overscroll-behavior-y: none; }
+.page { overflow-y: clip; overflow-x: visible; }
 
 /* ── Sidebar (rail) ── */
 .rail {
@@ -121,7 +130,7 @@
   overscroll-behavior: contain;
   outline: none; /* focus goes to the close button, not the sheet edge */
 }
-.sheet.is-wide { width: min(var(--page-max), 100% - 2 * var(--sheet-inset)); }
+.sheet.is-wide { width: min(var(--sheet-wide-max), 100% - 2 * var(--sheet-inset)); }
 .sheet[open] { display: flex; flex-direction: column; }
 .sheet::backdrop { background: var(--bg-overlay); backdrop-filter: blur(var(--blur-overlay)); -webkit-backdrop-filter: blur(var(--blur-overlay)); }
 html:has(.sheet[open]) { overflow: hidden; }

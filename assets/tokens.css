@@ -78,6 +78,7 @@
   --bg-glass: rgb(245 245 245 / .93); /* sticky header inside a case study (with --blur-glass) */
   --blur-overlay: 2px;
   --blur-glass: 30px;
+  --texture-opacity: .64;       /* paper texture, blended with luminosity (Figma) */
 
   /* BORDERS: alpha, so they recede on any grey */
   --border-subtle: var(--black-a5);  /* card edges, frames */
@@ -137,11 +138,12 @@
 
   /* LAYOUT, read from the Figma layout grid: 12 columns, 12 gutter, 24 margin, at 1024.
      Sidebar = columns 1–3, column 4 is air, content = columns 5–12 (subgrid of 8). */
-  --page-max: 1024px;
+  --page-max: 1440px;           /* Figma is drawn at 1024; the grid stays fluid up to 1440 */
   --grid-columns: 12;
   --grid-gutter: var(--px-12);
   --grid-margin: var(--px-24);
-  --sheet-max: 834px;           /* case study and swipe file sheets */
+  --sheet-max: 834px;           /* case study sheet */
+  --sheet-wide-max: 1024px;     /* swipe file sheet */
   --sheet-inset: var(--px-24);  /* space around a sheet on desktop */
   --measure: 65ch;              /* longest readable line */
 

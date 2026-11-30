@@ -60,7 +60,7 @@
 .about-text .hello { color: var(--text-strong); }
 .about-text p { color: var(--text-muted); text-wrap: pretty; }
 .about-text p em { font-weight: var(--weight-regular); color: var(--text-body); }
-.about-badge { position: absolute; top: 0; left: 432px; width: 169px; pointer-events: none; }
+.about-badge { position: absolute; top: 0; right: 46px; width: 169px; pointer-events: none; } /* hangs from the top edge, 46px in from the right (Figma) */
 .about-divider { position: absolute; left: 0; top: 222px; width: 317px; pointer-events: none; }
 .worked-for { display: flex; flex-direction: column; gap: var(--gap-inline); position: relative; z-index: 1; }
 .worked-for .t-label { color: var(--text-faint); }
@@ -87,19 +87,20 @@
 .process-head .kicker { font-family: var(--font-hand); font-size: var(--size-11); line-height: 16px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
 .process-head .note { position: absolute; right: var(--gap-group); bottom: var(--gap-stack); color: var(--text-faint); }
 .process-board {
-  position: relative;
-  display: flex; justify-content: center; align-items: flex-start; gap: var(--gap-section);
+  display: flex; justify-content: center;
   padding: 44px var(--gap-group) var(--gap-section);
   border-radius: var(--radius-card);
   background: var(--bg-page);
   box-shadow: 0 0 1px var(--border-strong);
 }
+.process-row { position: relative; }   /* the arrows and doodle are placed against the row of steps (Figma) */
+.steps { display: flex; align-items: flex-start; gap: var(--gap-section); }
 .step { display: flex; flex-direction: column; align-items: center; gap: var(--gap-inline); width: 86px; flex: none; position: relative; z-index: 1; }
 .step img { height: 42px; width: auto; }
 .step span { font-family: var(--font-hand); color: var(--text-muted); white-space: nowrap; }
-.process-arrows { position: absolute; left: 133px; top: 29px; width: 393px; pointer-events: none; }
-.process-smiley { position: absolute; left: 615px; top: 7px; width: 30px; pointer-events: none; }
-.process-arrow-smiley { position: absolute; left: 568px; top: 11px; width: 44px; rotate: -29.46deg; pointer-events: none; }
+.process-arrows { position: absolute; left: 88.5px; top: -15px; width: 393px; pointer-events: none; }
+.process-smiley { position: absolute; left: 570.5px; top: -37px; width: 30px; pointer-events: none; }
+.process-arrow-smiley { position: absolute; left: 523.5px; top: -33px; width: 44px; rotate: -29.46deg; pointer-events: none; }
 
 /* ── "Just a designer" note ── */
 .note { position: relative; margin-top: var(--gap-list); }
@@ -107,16 +108,19 @@
   position: relative; overflow: hidden;
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
-  background: var(--bg-sunken);
+  background: var(--bg-surface);
+  isolation: isolate;
 }
 .note-paper > picture { position: absolute; inset: 0; }
-.note-paper > picture img { width: 100%; height: 100%; object-fit: cover; }
+.note-paper > picture img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: luminosity; opacity: var(--texture-opacity); } /* exactly Figma's layer settings */
+.note-paper > picture img.loading-blur.is-loaded { opacity: var(--texture-opacity); }
 .note-body { position: relative; display: flex; flex-direction: column; gap: var(--gap-stack); padding: 28px var(--gap-section) var(--gap-section); color: var(--text-body); }
 .note-body .copy { display: flex; flex-direction: column; gap: var(--gap-group); max-width: none; }
 .note-pin { position: absolute; left: 50%; top: -25px; width: 50px; translate: -50% 0; z-index: 1; pointer-events: none; }
 
 /* ── Off-the-clock photos (polaroids) ── */
-.photos { display: flex; justify-content: center; align-items: flex-end; padding-top: var(--gap-group); }
+.photos { display: flex; justify-content: center; align-items: flex-end; margin-bottom: -20px; } /* the last ~20px of each polaroid runs off the page bottom (Figma) */
+.content:has(> #other .photos) { padding-bottom: 0; }
 .polaroid {
   flex: none; margin-inline-end: -10px;
   display: flex; flex-direction: column; align-items: center; gap: var(--gap-tight);
@@ -131,17 +135,19 @@
 
 /* ── Smaller screens ── */
 @media (max-width: 899px) {
-  .about-badge { left: auto; right: -24px; }
+  .about-badge { right: -24px; }
   .about-text { max-width: 60%; }
-  .process-board { gap: var(--gap-group); }
+  .steps { gap: var(--gap-group); }
   .process-arrows, .process-smiley, .process-arrow-smiley { display: none; }
   .photos { overflow-x: clip; }
 }
 @media (max-width: 719px) {
   .about { min-height: 0; }
-  .about-badge { position: relative; left: auto; right: auto; top: auto; align-self: center; margin-block: calc(-1 * var(--gap-section)) 0; order: -1; }
+  .about-badge { position: relative; right: auto; top: auto; align-self: center; margin-block: calc(-1 * var(--gap-section)) 0; order: -1; }
   .about-text { max-width: none; }
-  .process-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-section) var(--gap-stack); padding-top: var(--gap-section); }
+  .process-board { padding-top: var(--gap-section); }
+  .process-row { width: 100%; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-section) var(--gap-stack); }
   .step { width: auto; }
   .process-head .note { position: static; }
   .photos { flex-wrap: wrap; justify-content: center; row-gap: var(--gap-group); }

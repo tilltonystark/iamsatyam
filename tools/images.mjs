@@ -36,10 +36,10 @@ const HOME = [
   { name: 'process-sketch', src: 'home/process-sketch@3x.png', slot: [88, 43], profile: 'flat' },
   { name: 'process-create', src: 'home/process-create@3x.png', slot: [67, 42], profile: 'flat' },
   { name: 'process-review', src: 'home/process-review@3x.png', slot: [67, 42], profile: 'flat' },
-  // Paper: Figma lays the texture over #f5f5f5 with "luminosity" at 64%. Luminosity over a grey keeps
-  // only the texture's brightness, so: greyscale texture at 64% over #f5f5f5, baked in.
-  { name: 'note-paper', src: 'home/note-texture.png', slot: [647, 499], profile: 'photo', max: 2, crop: { x: 0, y: 0, w: 1, h: .4321 }, paper: { bg: '#f5f5f5', opacity: .64 } },
-  { name: 'note-pin', src: 'home/note-pin@3x.png', slot: [50, 38], profile: 'flat' },
+  // Paper texture: shipped as-is; the page blends it like Figma does (luminosity, 64%) in home.css.
+  { name: 'note-paper', src: 'home/note-texture.png', slot: [647, 499], profile: 'photo', crop: { x: 0, y: 0, w: 1, h: .4321 } },
+  // Pin: the transparent source, cropped the way Figma crops it.
+  { name: 'note-pin', src: 'home/note-pin.png', slot: [50, 38], profile: 'flat', crop: { x: .2953, y: .3017, w: .4093, h: .3130 } },
   { name: 'photo-calisthenics', src: 'home/photo-calisthenics.png', slot: [158, 184], profile: 'photo', crop: { x: .0012, y: 0, w: .9976, h: 1 } },
   { name: 'photo-reading', src: 'home/photo-reading.png', slot: [200, 233], profile: 'photo', crop: { x: .0016, y: .0227, w: .9696, h: .8483 } },
   { name: 'photo-writing', src: 'home/photo-writing.png', slot: [136, 159], profile: 'photo', crop: { x: .1247, y: 0, w: .5755, h: .9491 } },

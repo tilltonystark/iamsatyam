@@ -16,8 +16,8 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 | Default desktop cursor | 22px up-left Phosphor arrow with a tip-aligned hotspot, also used on links and buttons | `assets/base.css`, `assets/icons/navigation-cursor.svg` |
 | Image pipeline | ✅ Done | `tools/images.mjs`, `media-src/`, `assets/media/` |
 | Swipe file card and photo spacing | Shorter Figma card with updated book artwork. Section spacing above the polaroids. | `v2/index.html`, `assets/home.css` |
-| Case studies in sheets (Jumbo, Zorro, Vertera) | ⬜ **Next.** Project rows on the homepage aren't clickable until these exist | Figma 284:70529, 302:94878, 284:76114 |
-| Swipe file sheet (filter chips + 4-column grid) | ⬜ After that. The sidebar card opens an empty placeholder sheet | Figma 302:77062 |
+| Case studies in sheets (Jumbo, Zorro, Vertera) | UI built. The homepage opens all three sheets. Vertera has the hero and facts shown in Figma. Copy is still Figma placeholder. | `v2/index.html`, `assets/case-studies.css`, `assets/case-studies.js`. Figma 284:70529, 302:94878, 284:76114 |
+| Swipe file sheet (filter chips + 4-column grid) | ⬜ Next. The sidebar card opens an empty placeholder sheet | Figma 302:77062 |
 | Launch: v2 at `/` on iamsatyam.com | ⬜ Only when Satyam approves | |
 
 **Waiting on Satyam:** real copy for every section; the video for the hidden sidebar video card (`.card-video`, has `hidden`); the final "Worked for" logos (W = Workers is confirmed; Satyam will update the others, and the last one's alt text "Zorro" is a guess); a Figma Hand font file if he wants it instead of Shantell Sans.

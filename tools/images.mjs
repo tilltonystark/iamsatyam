@@ -46,6 +46,32 @@ const HOME = [
   { name: 'photo-running', src: 'home/photo-running.png', slot: [165, 191], profile: 'photo', crop: { x: .2065, y: .2409, w: .5655, h: .4948 } },
 ];
 
+const CASE_STUDIES = [
+  ['jumbo-hero', 786],
+  ['jumbo-ludo', 786],
+  ['jumbo-next-tournament', 387],
+  ['jumbo-seat-pool', 387],
+  ['jumbo-wallet', 786],
+  ['zorro-hero', 786],
+  ['zorro-tests', 786],
+  ['zorro-empty-suite', 387],
+  ['zorro-selected-tests', 387],
+  ['zorro-filters', 387],
+  ['zorro-test-menu', 387],
+  ['zorro-composer', 786],
+  ['zorro-bug-bash-examples', 387],
+  ['zorro-login-prompt', 387],
+  ['zorro-run-activity', 387],
+  ['zorro-run-steps', 387],
+  ['vertera-hero', 786],
+].map(([name, width]) => ({
+  name,
+  src: `case-studies/${name}@3x.png`,
+  slot: [width, 440],
+  profile: 'screen',
+  widths: width === 786 ? [393, 786, 1572] : undefined,
+}));
+
 async function build(entry, group) {
   const input = path.join(SRC, entry.src);
   const meta = await sharp(input).metadata();
@@ -71,10 +97,10 @@ async function build(entry, group) {
   const mm = await sharp(master).metadata();
 
   const [sw, sh] = entry.slot;
-  const maxD = entry.max || 3;
   const widths = [];
-  for (let d = 1; d <= maxD; d++) {
-    const w = Math.min(sw * d, mm.width);
+  const requestedWidths = entry.widths || Array.from({ length: entry.max || 3 }, (_, i) => sw * (i + 1));
+  for (const requestedWidth of requestedWidths) {
+    const w = Math.min(requestedWidth, mm.width);
     if (!widths.includes(w)) widths.push(w);
   }
   const p = PROFILES[entry.profile];
@@ -93,7 +119,7 @@ async function build(entry, group) {
 }
 
 const manifest = {};
-for (const [group, list] of Object.entries({ home: HOME })) {
+for (const [group, list] of Object.entries({ home: HOME, 'case-studies': CASE_STUDIES })) {
   await fs.mkdir(path.join(OUT, group), { recursive: true });
   manifest[group] = {};
   for (const e of list) {

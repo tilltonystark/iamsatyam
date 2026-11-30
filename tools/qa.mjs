@@ -20,7 +20,7 @@ const check = async (frame, label) => frame.evaluate(async label => {
   const pols = [...document.querySelectorAll('.polaroid')].map(e => e.getBoundingClientRect());
   const vis = Math.min(...pols.map(r => r.top)) - document.querySelector('.note-paper').getBoundingClientRect().bottom;
   if (vis < 16) issues.push(`polaroids only ${Math.round(vis)}px under the note`);
-  const broken = [...document.images].filter(i => !i.closest('[hidden]') && (!i.complete || !i.naturalWidth)).map(i => i.src.split('/').pop());
+  const broken = [...document.images].filter(i => !i.closest('[hidden], dialog:not([open])') && (!i.complete || !i.naturalWidth)).map(i => i.src.split('/').pop());
   if (broken.length) issues.push('images not loaded: ' + broken.join(', '));
   // text clipped: any text element wider than its scroll box
   const clipped = [...document.querySelectorAll('p, h1, h2, span, figcaption, a, li')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== 'visible').map(e => e.className || e.tagName);
@@ -30,9 +30,56 @@ const check = async (frame, label) => frame.evaluate(async label => {
   const bottomBleed = Math.round(Math.max(...pols.map(r => r.bottom)) + scrollY - document.documentElement.scrollHeight);
   return `${label}: ${issues.length ? issues.join(' | ') : 'OK'}  (polaroid gap ${Math.round(vis)}px, bleed ${bottomBleed}px)`;
 }, label);
-for (const w of [1600, 1440, 1024, 800]) { await p.setViewport({ width: w, height: 900 }); await p.goto('http://127.0.0.1:4186/v2/', { waitUntil: 'networkidle0' }); console.log(await check(p.mainFrame(), w + 'px')); }
+const checkCaseStudies = async frame => {
+  await frame.evaluate(() => {
+    if (performance.getEntriesByType('resource').some(entry => entry.name.includes('/media/case-studies/'))) {
+      throw new Error('Case-study images loaded before opening a sheet');
+    }
+  });
+  for (const project of ['jumbo', 'zorro', 'vertera']) {
+    const selector = `#case-${project}`;
+    const link = `[data-case-study="case-${project}"]`;
+    await frame.focus(link);
+    await p.keyboard.press('Enter');
+    await frame.waitForSelector(`${selector}[open]`);
+    await frame.evaluate(async selector => {
+      const sheet = document.querySelector(selector);
+      const body = sheet.querySelector('.sheet-body');
+      const close = sheet.querySelector('.close');
+      if (document.activeElement !== close) throw new Error(`${selector} did not focus its close button`);
+      if (body.scrollWidth > body.clientWidth + 1) throw new Error(`${selector} overflows horizontally`);
+      for (const img of body.querySelectorAll('img')) {
+        if (!(img.width > 0 && img.height > 0)) throw new Error(`${img.src} lacks a rendered slot`);
+        img.scrollIntoView({ block: 'center' });
+        await img.decode();
+        if (!img.currentSrc.endsWith('.avif')) throw new Error(`Unexpected image format for ${img.currentSrc}`);
+      }
+    }, selector);
+    await p.keyboard.press('Escape');
+    await frame.waitForFunction((selector, link) => !document.querySelector(selector).open &&
+      document.activeElement === document.querySelector(link), {}, selector, link);
+    await frame.click(link);
+    await frame.waitForFunction(selector => {
+      const sheet = document.querySelector(selector);
+      return sheet.open && sheet.querySelector('.sheet-body').scrollTop === 0;
+    }, {}, selector);
+    await frame.click(`${selector} .close`);
+    await frame.waitForFunction(selector => !document.querySelector(selector).open, {}, selector);
+  }
+};
+for (const w of [1600, 1440, 1024, 800]) {
+  await p.setViewport({ width: w, height: 900 });
+  await p.goto('http://127.0.0.1:4186/v2/', { waitUntil: 'networkidle0' });
+  console.log(await check(p.mainFrame(), w + 'px'));
+  if (w === 1024) {
+    await checkCaseStudies(p.mainFrame());
+    console.log('1024px case studies: OK');
+  }
+}
 await p.setViewport({ width: 500, height: 900 }); await p.goto('http://127.0.0.1:4186/notes/phone-frame.html', { waitUntil: 'networkidle0' }); await new Promise(r => setTimeout(r, 800));
 console.log(await check(p.frames()[1], '390px phone'));
+await checkCaseStudies(p.frames()[1]);
+console.log('390px case studies: OK');
 await p.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 }); await p.goto('http://127.0.0.1:4186/v2/', { waitUntil: 'networkidle0' });
 await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 300) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } document.querySelector('.note-paper').scrollIntoView({ block: 'center' }); }); await new Promise(r => setTimeout(r, 600));
 await p.screenshot({ path: S + '/qa-1440.png' });

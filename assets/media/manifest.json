@@ -726,5 +726,602 @@
     }
    ]
   }
+ },
+ "case-studies": {
+  "jumbo-hero": {
+   "w": 786,
+   "h": 440,
+   "widths": [
+    393,
+    786,
+    1572
+   ],
+   "files": [
+    {
+     "file": "jumbo-hero-393.avif",
+     "bytes": 12517
+    },
+    {
+     "file": "jumbo-hero-393.webp",
+     "bytes": 13356
+    },
+    {
+     "file": "jumbo-hero-786.avif",
+     "bytes": 30655
+    },
+    {
+     "file": "jumbo-hero-786.webp",
+     "bytes": 34634
+    },
+    {
+     "file": "jumbo-hero-1572.avif",
+     "bytes": 68460
+    },
+    {
+     "file": "jumbo-hero-1572.webp",
+     "bytes": 84216
+    }
+   ]
+  },
+  "jumbo-ludo": {
+   "w": 786,
+   "h": 440,
+   "widths": [
+    393,
+    786,
+    1572
+   ],
+   "files": [
+    {
+     "file": "jumbo-ludo-393.avif",
+     "bytes": 11392
+    },
+    {
+     "file": "jumbo-ludo-393.webp",
+     "bytes": 12462
+    },
+    {
+     "file": "jumbo-ludo-786.avif",
+     "bytes": 28365
+    },
+    {
+     "file": "jumbo-ludo-786.webp",
+     "bytes": 34004
+    },
+    {
+     "file": "jumbo-ludo-1572.avif",
+     "bytes": 64038
+    },
+    {
+     "file": "jumbo-ludo-1572.webp",
+     "bytes": 82568
+    }
+   ]
+  },
+  "jumbo-next-tournament": {
+   "w": 387,
+   "h": 440,
+   "widths": [
+    387,
+    774,
+    1161
+   ],
+   "files": [
+    {
+     "file": "jumbo-next-tournament-387.avif",
+     "bytes": 7863
+    },
+    {
+     "file": "jumbo-next-tournament-387.webp",
+     "bytes": 9364
+    },
+    {
+     "file": "jumbo-next-tournament-774.avif",
+     "bytes": 15187
+    },
+    {
+     "file": "jumbo-next-tournament-774.webp",
+     "bytes": 20936
+    },
+    {
+     "file": "jumbo-next-tournament-1161.avif",
+     "bytes": 19160
+    },
+    {
+     "file": "jumbo-next-tournament-1161.webp",
+     "bytes": 32390
+    }
+   ]
+  },
+  "jumbo-seat-pool": {
+   "w": 387,
+   "h": 440,
+   "widths": [
+    387,
+    774,
+    1161
+   ],
+   "files": [
+    {
+     "file": "jumbo-seat-pool-387.avif",
+     "bytes": 11732
+    },
+    {
+     "file": "jumbo-seat-pool-387.webp",
+     "bytes": 14136
+    },
+    {
+     "file": "jumbo-seat-pool-774.avif",
+     "bytes": 24482
+    },
+    {
+     "file": "jumbo-seat-pool-774.webp",
+     "bytes": 35590
+    },
+    {
+     "file": "jumbo-seat-pool-1161.avif",
+     "bytes": 33000
+    },
+    {
+     "file": "jumbo-seat-pool-1161.webp",
+     "bytes": 58136
+    }
+   ]
+  },
+  "jumbo-wallet": {
+   "w": 786,
+   "h": 440,
+   "widths": [
+    393,
+    786,
+    1572
+   ],
+   "files": [
+    {
+     "file": "jumbo-wallet-393.avif",
+     "bytes": 9989
+    },
+    {
+     "file": "jumbo-wallet-393.webp",
+     "bytes": 12156
+    },
+    {
+     "file": "jumbo-wallet-786.avif",
+     "bytes": 25876
+    },
+    {
+     "file": "jumbo-wallet-786.webp",
+     "bytes": 31302
+    },
+    {
+     "file": "jumbo-wallet-1572.avif",
+     "bytes": 60776
+    },
+    {
+     "file": "jumbo-wallet-1572.webp",
+     "bytes": 79276
+    }
+   ]
+  },
+  "zorro-hero": {
+   "w": 786,
+   "h": 440,
+   "widths": [
+    393,
+    786,
+    1572
+   ],
+   "files": [
+    {
+     "file": "zorro-hero-393.avif",
+     "bytes": 3304
+    },
+    {
+     "file": "zorro-hero-393.webp",
+     "bytes": 3658
+    },
+    {
+     "file": "zorro-hero-786.avif",
+     "bytes": 9358
+    },
+    {
+     "file": "zorro-hero-786.webp",
+     "bytes": 11970
+    },
+    {
+     "file": "zorro-hero-1572.avif",
+     "bytes": 25886
+    },
+    {
+     "file": "zorro-hero-1572.webp",
+     "bytes": 35756
+    }
+   ]
+  },
+  "zorro-tests": {
+   "w": 786,
+   "h": 440,
+   "widths": [
+    393,
+    786,
+    1572
+   ],
+   "files": [
+    {
+     "file": "zorro-tests-393.avif",
+     "bytes": 5069
+    },
+    {
+     "file": "zorro-tests-393.webp",
+     "bytes": 6224
+    },
+    {
+     "file": "zorro-tests-786.avif",
+     "bytes": 13692
+    },
+    {
+     "file": "zorro-tests-786.webp",
+     "bytes": 18538
+    },
+    {
+     "file": "zorro-tests-1572.avif",
+     "bytes": 32780
+    },
+    {
+     "file": "zorro-tests-1572.webp",
+     "bytes": 47004
+    }
+   ]
+  },
+  "zorro-empty-suite": {
+   "w": 387,
+   "h": 440,
+   "widths": [
+    387,
+    774,
+    1161
+   ],
+   "files": [
+    {
+     "file": "zorro-empty-suite-387.avif",
+     "bytes": 3970
+    },
+    {
+     "file": "zorro-empty-suite-387.webp",
+     "bytes": 4664
+    },
+    {
+     "file": "zorro-empty-suite-774.avif",
+     "bytes": 8398
+    },
+    {
+     "file": "zorro-empty-suite-774.webp",
+     "bytes": 10994
+    },
+    {
+     "file": "zorro-empty-suite-1161.avif",
+     "bytes": 12222
+    },
+    {
+     "file": "zorro-empty-suite-1161.webp",
+     "bytes": 17456
+    }
+   ]
+  },
+  "zorro-selected-tests": {
+   "w": 387,
+   "h": 440,
+   "widths": [
+    387,
+    774,
+    1161
+   ],
+   "files": [
+    {
+     "file": "zorro-selected-tests-387.avif",
+     "bytes": 7602
+    },
+    {
+     "file": "zorro-selected-tests-387.webp",
+     "bytes": 8562
+    },
+    {
+     "file": "zorro-selected-tests-774.avif",
+     "bytes": 16042
+    },
+    {
+     "file": "zorro-selected-tests-774.webp",
+     "bytes": 19640
+    },
+    {
+     "file": "zorro-selected-tests-1161.avif",
+     "bytes": 16577
+    },
+    {
+     "file": "zorro-selected-tests-1161.webp",
+     "bytes": 30690
+    }
+   ]
+  },
+  "zorro-filters": {
+   "w": 387,
+   "h": 440,
+   "widths": [
+    387,
+    774,
+    1161
+   ],
+   "files": [
+    {
+     "file": "zorro-filters-387.avif",
+     "bytes": 4099
+    },
+    {
+     "file": "zorro-filters-387.webp",
+     "bytes": 5322
+    },
+    {
+     "file": "zorro-filters-774.avif",
+     "bytes": 8887
+    },
+    {
+     "file": "zorro-filters-774.webp",
+     "bytes": 11492
+    },
+    {
+     "file": "zorro-filters-1161.avif",
+     "bytes": 12232
+    },
+    {
+     "file": "zorro-filters-1161.webp",
+     "bytes": 18182
+    }
+   ]
+  },
+  "zorro-test-menu": {
+   "w": 387,
+   "h": 440,
+   "widths": [
+    387,
+    774,
+    1161
+   ],
+   "files": [
+    {
+     "file": "zorro-test-menu-387.avif",
+     "bytes": 4585
+    },
+    {
+     "file": "zorro-test-menu-387.webp",
+     "bytes": 5366
+    },
+    {
+     "file": "zorro-test-menu-774.avif",
+     "bytes": 8799
+    },
+    {
+     "file": "zorro-test-menu-774.webp",
+     "bytes": 11876
+    },
+    {
+     "file": "zorro-test-menu-1161.avif",
+     "bytes": 12366
+    },
+    {
+     "file": "zorro-test-menu-1161.webp",
+     "bytes": 19234
+    }
+   ]
+  },
+  "zorro-composer": {
+   "w": 786,
+   "h": 440,
+   "widths": [
+    393,
+    786,
+    1572
+   ],
+   "files": [
+    {
+     "file": "zorro-composer-393.avif",
+     "bytes": 2511
+    },
+    {
+     "file": "zorro-composer-393.webp",
+     "bytes": 2890
+    },
+    {
+     "file": "zorro-composer-786.avif",
+     "bytes": 6936
+    },
+    {
+     "file": "zorro-composer-786.webp",
+     "bytes": 8854
+    },
+    {
+     "file": "zorro-composer-1572.avif",
+     "bytes": 20404
+    },
+    {
+     "file": "zorro-composer-1572.webp",
+     "bytes": 27442
+    }
+   ]
+  },
+  "zorro-bug-bash-examples": {
+   "w": 387,
+   "h": 440,
+   "widths": [
+    387,
+    774,
+    1161
+   ],
+   "files": [
+    {
+     "file": "zorro-bug-bash-examples-387.avif",
+     "bytes": 2318
+    },
+    {
+     "file": "zorro-bug-bash-examples-387.webp",
+     "bytes": 3072
+    },
+    {
+     "file": "zorro-bug-bash-examples-774.avif",
+     "bytes": 4796
+    },
+    {
+     "file": "zorro-bug-bash-examples-774.webp",
+     "bytes": 8312
+    },
+    {
+     "file": "zorro-bug-bash-examples-1161.avif",
+     "bytes": 6794
+    },
+    {
+     "file": "zorro-bug-bash-examples-1161.webp",
+     "bytes": 14086
+    }
+   ]
+  },
+  "zorro-login-prompt": {
+   "w": 387,
+   "h": 440,
+   "widths": [
+    387,
+    774,
+    1161
+   ],
+   "files": [
+    {
+     "file": "zorro-login-prompt-387.avif",
+     "bytes": 4358
+    },
+    {
+     "file": "zorro-login-prompt-387.webp",
+     "bytes": 6004
+    },
+    {
+     "file": "zorro-login-prompt-774.avif",
+     "bytes": 9600
+    },
+    {
+     "file": "zorro-login-prompt-774.webp",
+     "bytes": 13792
+    },
+    {
+     "file": "zorro-login-prompt-1161.avif",
+     "bytes": 15713
+    },
+    {
+     "file": "zorro-login-prompt-1161.webp",
+     "bytes": 22806
+    }
+   ]
+  },
+  "zorro-run-activity": {
+   "w": 387,
+   "h": 440,
+   "widths": [
+    387,
+    774,
+    1161
+   ],
+   "files": [
+    {
+     "file": "zorro-run-activity-387.avif",
+     "bytes": 7870
+    },
+    {
+     "file": "zorro-run-activity-387.webp",
+     "bytes": 9076
+    },
+    {
+     "file": "zorro-run-activity-774.avif",
+     "bytes": 17053
+    },
+    {
+     "file": "zorro-run-activity-774.webp",
+     "bytes": 21710
+    },
+    {
+     "file": "zorro-run-activity-1161.avif",
+     "bytes": 24422
+    },
+    {
+     "file": "zorro-run-activity-1161.webp",
+     "bytes": 33984
+    }
+   ]
+  },
+  "zorro-run-steps": {
+   "w": 387,
+   "h": 440,
+   "widths": [
+    387,
+    774,
+    1161
+   ],
+   "files": [
+    {
+     "file": "zorro-run-steps-387.avif",
+     "bytes": 12880
+    },
+    {
+     "file": "zorro-run-steps-387.webp",
+     "bytes": 15718
+    },
+    {
+     "file": "zorro-run-steps-774.avif",
+     "bytes": 28537
+    },
+    {
+     "file": "zorro-run-steps-774.webp",
+     "bytes": 37094
+    },
+    {
+     "file": "zorro-run-steps-1161.avif",
+     "bytes": 40961
+    },
+    {
+     "file": "zorro-run-steps-1161.webp",
+     "bytes": 57498
+    }
+   ]
+  },
+  "vertera-hero": {
+   "w": 786,
+   "h": 440,
+   "widths": [
+    393,
+    786,
+    1572
+   ],
+   "files": [
+    {
+     "file": "vertera-hero-393.avif",
+     "bytes": 6828
+    },
+    {
+     "file": "vertera-hero-393.webp",
+     "bytes": 8264
+    },
+    {
+     "file": "vertera-hero-786.avif",
+     "bytes": 16598
+    },
+    {
+     "file": "vertera-hero-786.webp",
+     "bytes": 22284
+    },
+    {
+     "file": "vertera-hero-1572.avif",
+     "bytes": 38011
+    },
+    {
+     "file": "vertera-hero-1572.webp",
+     "bytes": 53632
+    }
+   ]
+  }
  }
 }

@@ -7,27 +7,6 @@
 .media { display: block; position: relative; overflow: hidden; background: var(--bg-surface); }
 .media img { width: 100%; height: 100%; object-fit: cover; }
 
-/* Phones: bezel, corner and shadow from tokens; width set per row so three always fit. */
-.phones { display: flex; justify-content: center; align-items: center; gap: var(--gap-stack); }
-.phone {
-  flex: none;
-  width: var(--phone-w);
-  aspect-ratio: 94.5 / 202;
-  border: var(--bezel) solid var(--bg-device);
-  border-radius: var(--radius-device);
-  background: var(--bg-device);
-  box-shadow: var(--shadow-device-sm);
-  overflow: hidden;
-}
-.phone picture, .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: calc(var(--radius-device) - var(--bezel)); }
-
-/* Browser window (Zorro) */
-.browser { width: 84%; background: var(--bg-raised); border-radius: var(--radius-tile); box-shadow: 0 0 0 .5px var(--border-subtle); overflow: hidden; }
-.browser-bar { display: flex; align-items: center; gap: var(--gap-tight); height: 14px; padding-inline: var(--gap-inline); background: var(--bg-surface); }
-.browser-bar i { width: 4px; height: 4px; border-radius: var(--radius-pill); background: var(--border-strong); }
-.browser-bar b { height: 7px; width: 45%; margin-inline: auto; border-radius: var(--radius-tile); background: var(--bg-sunken); }
-.browser img { aspect-ratio: 335 / 209; }
-
 /* ── Sidebar cards ── */
 .card-video { border-radius: var(--radius-small); aspect-ratio: 235 / 156; }
 .card-swipe {
@@ -81,8 +60,8 @@
 
 .project-media { display: grid; place-items: center; border-radius: var(--radius-card); box-shadow: inset 0 0 0 1px var(--border-subtle); padding-block: var(--gap-section); container-type: inline-size; }
 .project-media.is-wide { border-radius: var(--radius-large); }
-.project-media.has-shared-height { block-size: var(--project-cover-height); padding-block: 0; }
-.project-media .phones { --phone-w: min(95px, 25cqi); }
+.project-media.has-cover { padding: 0; border-radius: var(--radius-card); background: none; box-shadow: none; } /* one composed Figma cover per case study, its own background and corners */
+.project-media.has-cover img { width: 100%; height: auto; }
 .project-text { color: var(--text-muted); }
 .project-text em { color: var(--text-strong); }
 @media (hover: hover) and (pointer: fine) {

@@ -14,7 +14,7 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 | Sidebar order (2026-11-30) | Top: meta row → nav (12px between items) → **Book a call** pill (cal.com/satyam-vizually/portfolio, new tab) 16px under the nav. Bottom: swipe file card, 24px from the edge, max 276×209, label top-left with the arrow top-right. | `v2/index.html`, `assets/layout.css`, `assets/home.css` |
 | Click feedback | Quiet synthesized click on control activation and sheet dismissal. | `assets/click-sound.js` |
 | Homepage, all sections with real images | ✅ Done, **copy is still Figma placeholder** | `v2/index.html`, `assets/home.css`, `assets/motion.js` |
-| Homepage project covers | Jumbo and Vertera match Zorro’s rendered cover height at each viewport | `v2/index.html`, `assets/home.css` |
+| Homepage project covers | One composed Figma image per case study (Figma "Cover", 385:57750), exported at 3×: Zorro and VerteraHealth 540×378, Jumbo 832×378 full width. The old phone/browser mock-ups and their images were removed. | `v2/index.html`, `assets/home.css`, `tools/images.mjs` (`cover-*`) |
 | Default desktop cursor | 18px up-left Phosphor arrow with a tip-aligned hotspot, also used on links and buttons | `assets/base.css`, `assets/icons/navigation-cursor.svg` |
 | Image pipeline | ✅ Done | `tools/images.mjs`, `media-src/`, `assets/media/` |
 | Swipe file card and homepage spacing | Shorter Figma card with updated book artwork. Homepage section gaps are 44px, with 32px from the bio to the first project and 24px between project rows. | `v2/index.html`, `assets/home.css` |
@@ -23,6 +23,8 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 | Keyboard focus | Underlines on text links, filled buttons, and a small marker on cards and case-study scroll regions. | `assets/base.css`, `assets/layout.css` |
 | Swipe file sheet (filter chips + 4-column grid) | 15px sentence-case title with -0.16px tracking. Layout built: centred title, greeting · time · visitors on the left of the header (same as the sidebar, hidden on phones), filter chips (All/App/Web/Dashboard/Graphic/Motion) pinned under the title while the grid scrolls, 4/3/2-column grid, tiles fill the column width and keep the media's height. 30 Figma images (exported at 4×, AVIF/WebP up to 1600px for the coming preview) and 8 Buildojo motions that autoplay once loaded. **Click-to-preview not built yet (Satyam will define it). Captions are placeholders.** | `tools/swipe-file.mjs` (`npm run swipe`), `assets/swipe-file.css`, `assets/swipe-file.js`, `media-src/swipe-file/`. Figma 302:77062 (layout), 322:21609 (media) |
 | Launch: v2 at `/` on iamsatyam.com | ⬜ Only when Satyam approves | |
+
+**Before launch (moving v2 to `/`):** drop `noindex`, change the title from "v2 preview", add the Open Graph/Twitter image tags from v1's `index.html`, point the case-study links at the right fallback pages, then deploy `wrangler.jsonc` only after Satyam says go.
 
 **Waiting on Satyam:** real copy for every section; the video for the hidden sidebar video card (`.card-video`, has `hidden`); the final "Worked for" logos (W = Workers is confirmed; Satyam will update the others, and the last one's alt text "Zorro" is a guess); a Figma Hand font file if he wants it instead of Shantell Sans; swipe file captions; the source files for the other motions (admission section, dojo crane, CTA sketch, Vizually services) since their JSON only holds keyframes, not the artwork; whether `morphogenesis-2k.mp4` (46MB) belongs in the swipe file.
 

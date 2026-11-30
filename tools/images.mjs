@@ -24,13 +24,11 @@ const HOME = [
   { name: 'video-card', src: 'home/video-card.png', slot: [235, 156], profile: 'photo', crop: { x: .0205, y: .002, w: .959, h: .99 }, tint: { r: 3, g: 26, b: 44, alpha: .16 } },
   { name: 'swipe-cover', src: 'home/swipe-cover@3x.png', slot: [235, 178], profile: 'flat' },
   { name: 'about-badge', src: 'home/about-badge@3x.png', slot: [169, 259], profile: 'flat' },
-  { name: 'zorro-paused-run', src: 'home/zorro-paused-run.png', slot: [335, 209], profile: 'flat' },
-  { name: 'jumbo-home', src: 'home/jumbo-home.png', slot: [88, 196], profile: 'screen' },
-  { name: 'jumbo-aviator', src: 'home/jumbo-aviator.png', slot: [88, 196], profile: 'screen' },
-  { name: 'jumbo-wallet', src: 'home/jumbo-wallet.png', slot: [88, 196], profile: 'screen' },
-  { name: 'vertera-home', src: 'home/vertera-home.png', slot: [91, 197], profile: 'screen', crop: { x: .0148, y: .0012, w: .9641, h: .4407 } },
-  { name: 'vertera-checkin', src: 'home/vertera-checkin.png', slot: [91, 197], profile: 'screen' },
-  { name: 'vertera-track', src: 'home/vertera-track.png', slot: [91, 197], profile: 'screen' },
+  // Case study covers (Figma "Cover", 385:57750): each cover is one composed frame, exported at 3×.
+  // The export carries a 3px shadow margin on every side; the crop trims it back to the frame.
+  { name: 'cover-jumbo', src: 'home/cover-jumbo@3x.png', slot: [832, 378], profile: 'screen', crop: { x: 3 / 2502, y: 3 / 1140, w: 2496 / 2502, h: 1134 / 1140 } },
+  { name: 'cover-zorro', src: 'home/cover-zorro@3x.png', slot: [540, 378], profile: 'screen', crop: { x: 3 / 1626, y: 3 / 1140, w: 1620 / 1626, h: 1134 / 1140 } },
+  { name: 'cover-vertera', src: 'home/cover-vertera@3x.png', slot: [540, 378], profile: 'screen', crop: { x: 3 / 1626, y: 3 / 1140, w: 1620 / 1626, h: 1134 / 1140 } },
   { name: 'process-problem', src: 'home/process-problem@3x.png', slot: [89, 42], profile: 'flat' },
   { name: 'process-research', src: 'home/process-research@3x.png', slot: [88, 42], profile: 'flat' },
   { name: 'process-sketch', src: 'home/process-sketch@3x.png', slot: [88, 43], profile: 'flat' },

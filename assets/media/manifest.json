@@ -105,248 +105,108 @@
     }
    ]
   },
-  "zorro-paused-run": {
-   "w": 335,
-   "h": 209,
+  "cover-jumbo": {
+   "w": 832,
+   "h": 378,
    "widths": [
-    335,
-    670,
-    1000
+    832,
+    1664,
+    2496
    ],
    "files": [
     {
-     "file": "zorro-paused-run-335.avif",
-     "bytes": 3097
+     "file": "cover-jumbo-832.avif",
+     "bytes": 25430
     },
     {
-     "file": "zorro-paused-run-335.webp",
-     "bytes": 5508
+     "file": "cover-jumbo-832.webp",
+     "bytes": 27942
     },
     {
-     "file": "zorro-paused-run-670.avif",
-     "bytes": 8654
+     "file": "cover-jumbo-1664.avif",
+     "bytes": 57620
     },
     {
-     "file": "zorro-paused-run-670.webp",
-     "bytes": 16034
+     "file": "cover-jumbo-1664.webp",
+     "bytes": 71160
     },
     {
-     "file": "zorro-paused-run-1000.avif",
-     "bytes": 13500
+     "file": "cover-jumbo-2496.avif",
+     "bytes": 85424
     },
     {
-     "file": "zorro-paused-run-1000.webp",
-     "bytes": 14466
+     "file": "cover-jumbo-2496.webp",
+     "bytes": 119000
     }
    ]
   },
-  "jumbo-home": {
-   "w": 88,
-   "h": 196,
+  "cover-zorro": {
+   "w": 540,
+   "h": 378,
    "widths": [
-    88,
-    176,
-    264
+    540,
+    1080,
+    1620
    ],
    "files": [
     {
-     "file": "jumbo-home-88.avif",
-     "bytes": 4500
+     "file": "cover-zorro-540.avif",
+     "bytes": 5576
     },
     {
-     "file": "jumbo-home-88.webp",
-     "bytes": 4496
+     "file": "cover-zorro-540.webp",
+     "bytes": 6820
     },
     {
-     "file": "jumbo-home-176.avif",
-     "bytes": 10765
+     "file": "cover-zorro-1080.avif",
+     "bytes": 15506
     },
     {
-     "file": "jumbo-home-176.webp",
-     "bytes": 11318
+     "file": "cover-zorro-1080.webp",
+     "bytes": 21064
     },
     {
-     "file": "jumbo-home-264.avif",
-     "bytes": 17725
+     "file": "cover-zorro-1620.avif",
+     "bytes": 22579
     },
     {
-     "file": "jumbo-home-264.webp",
-     "bytes": 19212
+     "file": "cover-zorro-1620.webp",
+     "bytes": 38822
     }
    ]
   },
-  "jumbo-aviator": {
-   "w": 88,
-   "h": 196,
+  "cover-vertera": {
+   "w": 540,
+   "h": 378,
    "widths": [
-    88,
-    176,
-    264
+    540,
+    1080,
+    1620
    ],
    "files": [
     {
-     "file": "jumbo-aviator-88.avif",
-     "bytes": 2819
+     "file": "cover-vertera-540.avif",
+     "bytes": 10592
     },
     {
-     "file": "jumbo-aviator-88.webp",
-     "bytes": 3000
+     "file": "cover-vertera-540.webp",
+     "bytes": 13910
     },
     {
-     "file": "jumbo-aviator-176.avif",
-     "bytes": 6219
+     "file": "cover-vertera-1080.avif",
+     "bytes": 24719
     },
     {
-     "file": "jumbo-aviator-176.webp",
-     "bytes": 7286
+     "file": "cover-vertera-1080.webp",
+     "bytes": 34394
     },
     {
-     "file": "jumbo-aviator-264.avif",
-     "bytes": 10299
+     "file": "cover-vertera-1620.avif",
+     "bytes": 36238
     },
     {
-     "file": "jumbo-aviator-264.webp",
-     "bytes": 12574
-    }
-   ]
-  },
-  "jumbo-wallet": {
-   "w": 88,
-   "h": 196,
-   "widths": [
-    88,
-    176,
-    264
-   ],
-   "files": [
-    {
-     "file": "jumbo-wallet-88.avif",
-     "bytes": 3526
-    },
-    {
-     "file": "jumbo-wallet-88.webp",
-     "bytes": 3842
-    },
-    {
-     "file": "jumbo-wallet-176.avif",
-     "bytes": 8716
-    },
-    {
-     "file": "jumbo-wallet-176.webp",
-     "bytes": 9902
-    },
-    {
-     "file": "jumbo-wallet-264.avif",
-     "bytes": 14180
-    },
-    {
-     "file": "jumbo-wallet-264.webp",
-     "bytes": 17104
-    }
-   ]
-  },
-  "vertera-home": {
-   "w": 91,
-   "h": 197,
-   "widths": [
-    91,
-    182,
-    273
-   ],
-   "files": [
-    {
-     "file": "vertera-home-91.avif",
-     "bytes": 2364
-    },
-    {
-     "file": "vertera-home-91.webp",
-     "bytes": 2566
-    },
-    {
-     "file": "vertera-home-182.avif",
-     "bytes": 6040
-    },
-    {
-     "file": "vertera-home-182.webp",
-     "bytes": 7190
-    },
-    {
-     "file": "vertera-home-273.avif",
-     "bytes": 10322
-    },
-    {
-     "file": "vertera-home-273.webp",
-     "bytes": 12364
-    }
-   ]
-  },
-  "vertera-checkin": {
-   "w": 91,
-   "h": 197,
-   "widths": [
-    91,
-    182,
-    273
-   ],
-   "files": [
-    {
-     "file": "vertera-checkin-91.avif",
-     "bytes": 2095
-    },
-    {
-     "file": "vertera-checkin-91.webp",
-     "bytes": 2290
-    },
-    {
-     "file": "vertera-checkin-182.avif",
-     "bytes": 5214
-    },
-    {
-     "file": "vertera-checkin-182.webp",
-     "bytes": 6312
-    },
-    {
-     "file": "vertera-checkin-273.avif",
-     "bytes": 8967
-    },
-    {
-     "file": "vertera-checkin-273.webp",
-     "bytes": 11102
-    }
-   ]
-  },
-  "vertera-track": {
-   "w": 91,
-   "h": 197,
-   "widths": [
-    91,
-    182,
-    273
-   ],
-   "files": [
-    {
-     "file": "vertera-track-91.avif",
-     "bytes": 2130
-    },
-    {
-     "file": "vertera-track-91.webp",
-     "bytes": 2426
-    },
-    {
-     "file": "vertera-track-182.avif",
-     "bytes": 5087
-    },
-    {
-     "file": "vertera-track-182.webp",
-     "bytes": 6632
-    },
-    {
-     "file": "vertera-track-273.avif",
-     "bytes": 8599
-    },
-    {
-     "file": "vertera-track-273.webp",
-     "bytes": 11332
+     "file": "cover-vertera-1620.webp",
+     "bytes": 57532
     }
    ]
   },

@@ -80,7 +80,7 @@
 /* ── Design process ── */
 .process { border-radius: var(--radius-card); background: var(--bg-sunken); box-shadow: 0 0 0 .5px var(--border-default); overflow: hidden; }
 .process-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--gap-hair) var(--gap-group); padding: var(--pad-card); }
-.process-head .kicker { flex-basis: 100%; }
+.process-head .kicker { flex-basis: 100%; max-width: none; } /* own line; the paragraph measure cap would let the title slide up beside it */
 .process-head h2 { flex: 1 1 auto; }
 .process-head .kicker { font-family: var(--font-hand); font-size: var(--size-11); line-height: 16px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
 .process-head .note { margin-inline-start: auto; color: var(--text-faint); } /* drops to its own line when the title needs the room */

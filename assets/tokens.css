@@ -124,12 +124,12 @@
   --pad-sheet: var(--px-20) var(--px-24); /* inside a case study or swipe file sheet */
 
   /* CORNERS: nested corners use outer minus padding */
-  --radius-tile: var(--r-4);    /* swipe tiles, modal media well */
+  --radius-tile: var(--r-4);    /* swipe tiles, modal media well, dismiss button */
   --radius-small: var(--r-6);   /* sidebar cards, app icons, the case study sheet */
   --radius-card: var(--r-8);    /* media cards, note cards */
   --radius-large: var(--r-12);  /* About card, full-width media card */
   --radius-device: var(--r-12); /* phone bezel */
-  --radius-pill: var(--r-full); /* chips, close button */
+  --radius-pill: var(--r-full); /* chips */
   --bezel: 3px;                 /* phone frame, homepage size */
   --bezel-lg: 7px;              /* phone frame, case study size */
 
@@ -150,7 +150,9 @@
   --sheet-max: 834px;           /* default sheet cap and case study reference at 1024px */
   --sheet-wide-max: 1024px;     /* swipe file sheet */
   --sheet-inset: var(--px-24);  /* space around a sheet on desktop */
-  --size-case-dismiss: var(--px-32);
+  --size-dismiss: var(--px-32);
+  --size-dismiss-hit-area: 44px;
+  --size-focus-marker: var(--px-8);
   --measure: 65ch;              /* longest readable line */
 
   /* MOTION: tokens per job. Every one has a reduced-motion path (DESIGN.md). */

@@ -36,10 +36,13 @@ const checkCaseStudies = async (frame, expectedWidth) => {
       throw new Error('Case-study images loaded before opening a sheet');
     }
   });
-  const hasInsetFocus = selector => {
+  const hasKeyboardFocus = (selector, indicator) => {
     const element = document.querySelector(selector);
     const style = getComputedStyle(element);
-    return document.activeElement === element && style.outlineStyle !== 'none' && style.outlineOffset === '-2px';
+    if (document.activeElement !== element || style.outlineStyle !== 'none') return false;
+    return indicator === 'marker'
+      ? getComputedStyle(element, '::before').content === '""'
+      : style.backgroundColor === 'rgb(35, 35, 35)' && style.color === 'rgb(255, 255, 255)';
   };
   for (const project of ['jumbo', 'zorro', 'vertera']) {
     const selector = `#case-${project}`;
@@ -50,7 +53,7 @@ const checkCaseStudies = async (frame, expectedWidth) => {
     await frame.focus(link);
     await p.keyboard.press('Enter');
     await frame.waitForSelector(`${selector}[open]`);
-    await frame.waitForFunction(hasInsetFocus, { timeout: 3000 }, `${selector} .close`);
+    await frame.waitForFunction(hasKeyboardFocus, { timeout: 3000 }, `${selector} .close`, 'fill');
     await frame.evaluate(async (selector, expectedWidth) => {
       const sheet = document.querySelector(selector);
       const body = sheet.querySelector('.sheet-body');
@@ -88,7 +91,7 @@ const checkCaseStudies = async (frame, expectedWidth) => {
     await p.keyboard.press('Escape');
     await frame.waitForFunction((selector, link) => !document.querySelector(selector).open &&
       document.activeElement === document.querySelector(link), {}, selector, link);
-    await frame.waitForFunction(hasInsetFocus, { timeout: 3000 }, link);
+    await frame.waitForFunction(hasKeyboardFocus, { timeout: 3000 }, link, 'marker');
     await frame.click(link);
     await frame.waitForFunction(selector => {
       const sheet = document.querySelector(selector);

@@ -14,11 +14,12 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 | Click feedback | Quiet synthesized click on control activation and sheet dismissal. | `assets/click-sound.js` |
 | Homepage, all sections with real images | ✅ Done, **copy is still Figma placeholder** | `v2/index.html`, `assets/home.css`, `assets/motion.js` |
 | Homepage project covers | Jumbo and Vertera match Zorro’s rendered cover height at each viewport | `v2/index.html`, `assets/home.css` |
-| Default desktop cursor | 22px up-left Phosphor arrow with a tip-aligned hotspot, also used on links and buttons | `assets/base.css`, `assets/icons/navigation-cursor.svg` |
+| Default desktop cursor | 18px up-left Phosphor arrow with a tip-aligned hotspot, also used on links and buttons | `assets/base.css`, `assets/icons/navigation-cursor.svg` |
 | Image pipeline | ✅ Done | `tools/images.mjs`, `media-src/`, `assets/media/` |
 | Swipe file card and homepage spacing | Shorter Figma card with updated book artwork. Homepage section gaps are 44px, with 32px from the bio to the first project and 24px between project rows. | `v2/index.html`, `assets/home.css` |
 | Case studies in sheets (Jumbo, Zorro, Vertera) | Each cover opens a sheet that grows from 834px at the Figma reference to about 1173px at the site cap. Titles scroll and the 32px dismiss control stays pinned. Copy is still Figma placeholder. | `v2/index.html`, `assets/case-studies.css`, `assets/case-studies.js`. Figma 284:70529, 302:94878, 284:76114 |
-| Keyboard focus | Inset outlines on v2 controls, covers, and scroll regions. Sidebar links use underlines. | `assets/base.css`, `assets/layout.css` |
+| Shared dismiss button | 32px with 4px corners, a 44px hit area, and a shared icon across v2 sheets. | `assets/layout.css`, `assets/icons/v2/dismiss.svg` |
+| Keyboard focus | Underlines on text links, filled buttons, and a small marker on cards and case-study scroll regions. | `assets/base.css`, `assets/layout.css` |
 | Swipe file sheet (filter chips + 4-column grid) | ⬜ Next. The sidebar card opens an empty placeholder sheet | Figma 302:77062 |
 | Launch: v2 at `/` on iamsatyam.com | ⬜ Only when Satyam approves | |
 

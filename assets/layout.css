@@ -56,7 +56,6 @@ html { overscroll-behavior-y: none; }
 .rail-nav ul { display: flex; flex-direction: column; gap: var(--px-6); }
 .rail-nav .t-label { font-size: var(--size-nav); letter-spacing: var(--track-body); text-transform: none; }
 .rail-nav a { display: inline-block; color: var(--text-muted); font-weight: var(--weight-nav); transition: color var(--dur-hover) ease; }
-.rail-nav a:focus-visible { outline: none; text-decoration: underline; }
 .rail-nav a[aria-current] { color: var(--text-strong); font-weight: var(--weight-strong); }
 @media (hover: hover) and (pointer: fine) {
   .rail-nav a:hover { color: var(--text-body); }
@@ -130,7 +129,6 @@ html { overscroll-behavior-y: none; }
   color: var(--text-body);
   overflow: hidden;
   overscroll-behavior: contain;
-  outline: none; /* focus goes to the close button, not the sheet edge */
 }
 .sheet.is-wide { width: min(var(--sheet-wide-max), 100% - 2 * var(--sheet-inset)); }
 .sheet[open] { display: flex; flex-direction: column; }
@@ -154,17 +152,43 @@ html:has(.sheet[open]) { overflow: hidden; }
   min-height: 0;
 }
 
-/* Close button: 28px circle, 44px hit area. */
+/* Shared dismiss control for native dialogs. */
 .close {
   position: relative; flex: none;
   display: grid; place-items: center;
-  width: 28px; height: 28px;
-  border-radius: var(--radius-pill);
+  inline-size: var(--size-dismiss);
+  block-size: var(--size-dismiss);
+  border-radius: var(--radius-tile);
   background: var(--bg-sunken);
-  box-shadow: var(--shadow-highlight);
-  color: var(--text-strong);
+  box-shadow: var(--shadow-highlight), var(--shadow-card);
+  color: var(--text-muted);
 }
-.close::after { content: ""; position: absolute; width: 44px; height: 44px; left: 50%; top: 50%; translate: -50% -50%; }
+.close::after {
+  content: "";
+  position: absolute;
+  inset: calc((var(--size-dismiss) - var(--size-dismiss-hit-area)) / 2);
+}
+
+.media:focus-visible::before,
+.case-sheet:has(.sheet-body:focus-visible)::before {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--gap-stack);
+  inset-inline-start: var(--gap-stack);
+  inline-size: var(--size-focus-marker);
+  block-size: var(--size-focus-marker);
+  background: var(--bg-action);
+  z-index: 2;
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .media:focus-visible::before,
+  .case-sheet:has(.sheet-body:focus-visible)::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
 
 /* Inside a sheet */
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-stack); }

@@ -74,7 +74,7 @@
 
       <section id="work" class="stack-list" aria-label="Case studies">
         <article class="feature" data-reveal>
-          <div class="feature-media media project-media">
+          <div class="feature-media media project-media" data-cover-reference>
             <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><b></b></div><picture><source type="image/avif" srcset="../assets/media/home/zorro-paused-run-335.avif 335w, ../assets/media/home/zorro-paused-run-670.avif 670w, ../assets/media/home/zorro-paused-run-1000.avif 1000w" sizes="(max-width: 719px) 84vw, 33vw"><source type="image/webp" srcset="../assets/media/home/zorro-paused-run-335.webp 335w, ../assets/media/home/zorro-paused-run-670.webp 670w, ../assets/media/home/zorro-paused-run-1000.webp 1000w" sizes="(max-width: 719px) 84vw, 33vw"><img src="../assets/media/home/zorro-paused-run-670.webp" width="335" height="209" alt="A Zorro test run paused at a login screen, with the activity panel asking for credentials" loading="lazy" decoding="async" data-resolve></picture></div>
           </div>
           <p class="feature-text project-text t-body"><em>Zorro</em> I designed Aviator from scratch, designed Plinko, owned the Ludo and cricket flows, and led two designers on the wallet.</p>
@@ -135,6 +135,16 @@
   </dialog>
 
   <script>
+    const zorroCover = document.querySelector('#work [data-cover-reference]');
+    const phoneCovers = document.querySelectorAll('#work .project-media:not([data-cover-reference])');
+    new ResizeObserver(([entry]) => {
+      const { blockSize } = entry.borderBoxSize[0];
+      for (const cover of phoneCovers) {
+        cover.style.setProperty('--project-cover-height', `${blockSize}px`);
+        cover.classList.add('has-shared-height');
+      }
+    }).observe(zorroCover, { box: 'border-box' });
+
     document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.open).showModal()));
     document.querySelectorAll('.sheet').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
   </script>

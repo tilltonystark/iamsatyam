@@ -71,6 +71,7 @@
 /* ── Project rows ── */
 .project-media { display: grid; place-items: center; border-radius: var(--radius-card); box-shadow: inset 0 0 0 1px var(--border-subtle); padding-block: var(--gap-section); container-type: inline-size; }
 .project-media.is-wide { border-radius: var(--radius-large); }
+.project-media.has-shared-height { block-size: var(--project-cover-height); padding-block: 0; }
 .project-media .phones { --phone-w: min(95px, 25cqi); }
 .project-text { color: var(--text-muted); }
 .project-text em { color: var(--text-strong); }

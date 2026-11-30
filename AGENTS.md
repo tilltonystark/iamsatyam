@@ -16,7 +16,7 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 | Homepage project covers | Jumbo and Vertera match Zorro’s rendered cover height at each viewport | `v2/index.html`, `assets/home.css` |
 | Default desktop cursor | 22px up-left Phosphor arrow with a tip-aligned hotspot, also used on links and buttons | `assets/base.css`, `assets/icons/navigation-cursor.svg` |
 | Image pipeline | ✅ Done | `tools/images.mjs`, `media-src/`, `assets/media/` |
-| Swipe file card and photo spacing | Shorter Figma card with updated book artwork. Section spacing above the polaroids. | `v2/index.html`, `assets/home.css` |
+| Swipe file card and homepage spacing | Shorter Figma card with updated book artwork. Homepage sections and the gap above the polaroids use 44px. | `v2/index.html`, `assets/home.css` |
 | Case studies in sheets (Jumbo, Zorro, Vertera) | Each cover opens a sheet that grows from 834px at the Figma reference to about 1173px at the site cap. Titles scroll and the 32px dismiss control stays pinned. Copy is still Figma placeholder. | `v2/index.html`, `assets/case-studies.css`, `assets/case-studies.js`. Figma 284:70529, 302:94878, 284:76114 |
 | Keyboard focus | Inset outlines on v2 controls, covers, and scroll regions. Sidebar links use underlines. | `assets/base.css`, `assets/layout.css` |
 | Swipe file sheet (filter chips + 4-column grid) | ⬜ Next. The sidebar card opens an empty placeholder sheet | Figma 302:77062 |

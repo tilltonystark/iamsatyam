@@ -50,7 +50,7 @@ Faint is #707070, not Figma's #8e8e8e, because #8e8e8e reads at 3.1:1 and fails 
 
 ## Spacing
 
-4px base. Pick by job, not by number: `--gap-stack` media to caption, `--gap-group` between paragraphs, `--gap-list` between projects, `--gap-chapter` (28) between case study chapters, `--gap-section` (32) between homepage blocks, `--gap-end` (64) page bottom.
+4px base. Use `--gap-stack` between media and captions, `--gap-group` between paragraphs, `--gap-list` between projects, `--gap-chapter` (28) between case study chapters, `--gap-section` (32) for generous spacing within sections, `--gap-home-section` (44) between homepage sections, and `--gap-end` (64) at the bottom of the page.
 Use `gap` on the parent, not margins on children, so nothing leaves a trailing space. The one exception is `.masonry`, because CSS columns have no row gap.
 
 ## Layout and grid (`assets/layout.css`)

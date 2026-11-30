@@ -1,6 +1,6 @@
 // Homepage QA. Run with the local server up (python3 -m http.server 4186 --bind 127.0.0.1): npm run qa
 // Checks at 1600 / 1440 / 1024 / 800 / 390 (phone): sideways overflow, sections overlapping, every gap between
-// sections against Figma, polaroid spacing and bottom bleed, images loaded, clipped text, nav dot position, JS errors.
+// sections, polaroid spacing and bottom bleed, images loaded, clipped text, nav dot position, JS errors.
 // Saves a 1440 screenshot to /tmp/qa-1440.png. Extend it when you add a section.
 import pp from 'puppeteer-core';
 const S = process.argv[2] || '/tmp';
@@ -15,11 +15,11 @@ const check = async (frame, label) => frame.evaluate(async label => {
   const blocks = ['.about', '#work .feature:nth-child(1)', '#work .feature:nth-child(2)', '#work .feature:nth-child(3)', '.process', '.note-paper', '.photos'].map(s => [s, document.querySelector(s).getBoundingClientRect()]);
   for (let i = 1; i < blocks.length; i++) if (blocks[i][1].top < blocks[i - 1][1].bottom - 0.5) issues.push(`overlap ${blocks[i - 1][0]} / ${blocks[i][0]}`);
   const R = s => document.querySelector(s).getBoundingClientRect();
-  const figma = { 'about→zorro': [R('.about').bottom, R('#work .feature:nth-child(1)').top, 32], 'zorro→jumbo': [R('#work .feature:nth-child(1)').bottom, R('#work .feature:nth-child(2)').top, 20], 'jumbo→vertera': [R('#work .feature:nth-child(2)').bottom, R('#work .feature:nth-child(3)').top, 20], 'vertera→process': [R('#work').bottom, R('.process').top, 32], 'process→note': [R('.process').bottom, R('.note-paper').top, 36] };
-  if (innerWidth >= 720) for (const [k, [a, z, want]] of Object.entries(figma)) if (Math.abs(z - a - want) > 1) issues.push(`${k} is ${Math.round(z - a)}px, Figma ${want}`);
+  const gaps = { 'about→zorro': [R('.about').bottom, R('#work .feature:nth-child(1)').top, 44], 'zorro→jumbo': [R('#work .feature:nth-child(1)').bottom, R('#work .feature:nth-child(2)').top, 20], 'jumbo→vertera': [R('#work .feature:nth-child(2)').bottom, R('#work .feature:nth-child(3)').top, 20], 'vertera→process': [R('#work').bottom, R('.process').top, 44], 'process→note': [R('.process').bottom, R('.note-paper').top, 44] };
+  for (const [k, [a, z, want]] of Object.entries(gaps)) if (Math.abs(z - a - want) > 1) issues.push(`${k} is ${Math.round(z - a)}px, expected ${want}px`);
   const pols = [...document.querySelectorAll('.polaroid')].map(e => e.getBoundingClientRect());
   const vis = Math.min(...pols.map(r => r.top)) - document.querySelector('.note-paper').getBoundingClientRect().bottom;
-  if (vis < 16) issues.push(`polaroids only ${Math.round(vis)}px under the note`);
+  if (Math.abs(vis - 44) > 2) issues.push(`polaroids are ${Math.round(vis)}px under the note, expected about 44px`);
   const broken = [...document.images].filter(i => !i.closest('[hidden], dialog:not([open])') && (!i.complete || !i.naturalWidth)).map(i => i.src.split('/').pop());
   if (broken.length) issues.push('images not loaded: ' + broken.join(', '));
   // text clipped: any text element wider than its scroll box

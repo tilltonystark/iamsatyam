@@ -1,6 +1,8 @@
 /* v2 homepage. Layout comes from layout.css; values from tokens.css only.
    Each block matches a Figma layer in "Website → Moodboard" (284:30231). */
 
+.content { row-gap: var(--gap-home-section); }
+
 /* ── Shared media pieces ── */
 .media { display: block; position: relative; overflow: hidden; background: var(--bg-surface); }
 .media img { width: 100%; height: 100%; object-fit: cover; }
@@ -90,7 +92,7 @@
 .process { border-radius: var(--radius-card); background: var(--bg-sunken); box-shadow: 0 0 0 .5px var(--border-default); overflow: hidden; }
 .process-head { position: relative; display: flex; flex-direction: column; gap: var(--gap-hair); padding: var(--pad-card); }
 .process-head .kicker { font-family: var(--font-hand); font-size: var(--size-11); line-height: 16px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
-.process-head .note { position: absolute; right: var(--gap-group); bottom: var(--gap-stack); color: var(--text-faint); }
+.process-head .note { position: absolute; right: var(--gap-group); bottom: var(--gap-stack); margin-top: var(--gap-tight); color: var(--text-faint); }
 .process-board {
   display: flex; justify-content: center;
   padding: 44px var(--gap-group) var(--gap-section);
@@ -108,7 +110,7 @@
 .process-arrow-smiley { position: absolute; left: 523.5px; top: -33px; width: 44px; rotate: -29.46deg; pointer-events: none; }
 
 /* ── "Just a designer" note ── */
-.note { position: relative; margin-top: var(--gap-tight); } /* 32 + 4 = Figma's 36 between the process card and the note; the pin hangs 11px below the card */
+#other > .note { position: relative; }
 .note-paper {
   position: relative; overflow: hidden;
   border-radius: var(--radius-card);
@@ -130,8 +132,8 @@
      with the real column width, so the gallery always spans the column like the note above it. */
   --u: calc(100cqi / 647);
   display: flex; justify-content: center; align-items: flex-end;
-  /* Bring the list gap up to the section gap and allow for the tilted corners. */
-  padding-top: calc(var(--gap-section) - var(--gap-list) + 10 * var(--u));
+  /* Keep the section gap visible after the tilted corners rise above the row. */
+  padding-top: calc(var(--gap-home-section) - var(--gap-list) + 8 * var(--u));
   margin-bottom: calc(-20 * var(--u));
 }
 #other { container-type: inline-size; } /* the last ~20px of each polaroid runs off the page bottom (Figma) */

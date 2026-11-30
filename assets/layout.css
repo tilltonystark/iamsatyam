@@ -45,7 +45,7 @@ html { overscroll-behavior-y: none; }
   flex-direction: column;
   padding-block: var(--pad-page); /* nav ends 24px from the bottom, like the top */
 }
-.rail-meta, .meta-row { display: flex; align-items: center; gap: var(--gap-inline); min-height: 20px; white-space: nowrap; }
+.rail-meta, .meta-row { display: flex; align-items: center; gap: var(--gap-inline); min-height: 20px; white-space: nowrap; font-size: var(--size-nav); } /* the whole sidebar top (meta, nav, Book a call) is 13px */
 .rail-meta .sep, .meta-row .sep { flex: none; width: var(--gap-hair); height: var(--gap-hair); border-radius: var(--radius-pill); background: currentColor; opacity: .75; }
 .rail-meta svg, .meta-row svg { flex: none; }
 .rail-stack { display: flex; flex-direction: column; gap: var(--gap-list); margin-top: auto; padding-top: var(--gap-list); } /* cards sit at the bottom of the sidebar, 24px from the edge */

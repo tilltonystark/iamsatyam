@@ -1,136 +1,506 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <script src="assets/theme.js"></script>
-    <meta name="theme-color" content="#ffffff">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Satyam Gopal · Product designer</title>
-  <meta name="description" content="Product designer with a computer science background. Case studies on Jumbo, Zorro and Vertera Health, and a playground of interface work.">
-  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="assets/icons/favicon-64.png" sizes="64x64" type="image/png">
-  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<head>
+  <!-- Homepage (v2, live since 2026-11-30). Layout: assets/layout.css · Look: assets/home.css · Images: npm run images -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f7">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+  <title>Satyam Gopal · Designer</title>
+  <link rel="canonical" href="https://iamsatyam.com/">
+  <meta name="description" content="I’m Satyam, a designer who likes to understand problems, solve them, and share some joy along the way.">
+  <link rel="icon" href="assets/icons/v2/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/icons/v2/favicon-64.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/v2/apple-touch-icon.png">
+  <!-- Link preview. Absolute URLs point at iamsatyam.com, so they resolve once v2 is live there. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Satyam Gopal">
-  <meta property="og:title" content="Satyam Gopal, product designer">
-  <meta property="og:description" content="Product designer with a computer science background. Case studies on Jumbo, Zorro and Vertera Health, and a playground of interface work.">
+  <meta property="og:title" content="I’m Satyam. I am a designer">
+  <meta property="og:description" content="I’m Satyam, a designer who likes to understand problems, solve them, and share some joy along the way.">
   <meta property="og:url" content="https://iamsatyam.com/">
-  <meta property="og:image" content="https://iamsatyam.com/assets/og/home.png">
+  <meta property="og:image" content="https://iamsatyam.com/assets/og/v2-home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Satyam Gopal, product designer">
+  <meta property="og:image:alt" content="Satyam Gopal’s ID badge next to the words “I’m Satyam, I am a designer” and a collage of his work">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@satyamvizually">
-    <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/site.css">
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <!-- Words for the work list and testimonials come from content/projects.json and content/testimonials.json. -->
-  <body>
-    <a class="skip" href="#home">Skip to content</a>
-    <aside class="figure">
-      <button class="pose" type="button" aria-label="Illustration of Satyam. Press to say hi.">
-        <img class="layer on" src="assets/satyam.png" alt="" width="1024" height="1536">
-        <img class="layer" alt="" width="1024" height="1536">
-        <svg class="eyes" viewBox="0 0 1024 1536" aria-hidden="true">
-          <ellipse class="cover" cx="478.5" cy="226.8" rx="9" ry="5.2"/>
-          <ellipse class="cover" cx="546" cy="210.6" rx="9.6" ry="5.4"/>
-          <g class="pupils"><circle cx="472.5" cy="224.4" r="6.6"/><circle cx="540" cy="208.6" r="6.6"/></g>
-        </svg>
-        <span class="bubble" aria-hidden="true"></span>
-      </button>
+  <meta name="twitter:image" content="https://iamsatyam.com/assets/og/v2-home.jpg">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/shantell-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/layout.css">
+  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/case-studies.css">
+  <link rel="stylesheet" href="assets/swipe-file.css">
+  <script src="assets/grid-overlay.js" defer></script>
+  <script src="assets/rail.js" type="module"></script>
+  <script src="assets/motion.js" type="module"></script>
+  <script src="assets/case-studies.js" type="module"></script>
+  <script src="assets/swipe-file.js" type="module"></script>
+  <script src="assets/click-sound.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="page">
+    <aside class="rail" aria-label="Site">
+      <p class="rail-meta t-body c-faint">
+        <svg data-icon="night" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.98145 4.02441C5.36478 4.85586 5 5.88532 5 7C5 9.76142 7.23858 12 10 12C10.5263 12 11.0333 11.9174 11.5098 11.7666C10.6459 13.6729 8.72905 15 6.5 15C3.46243 15 1 12.5376 1 9.5C1 6.63732 3.18708 4.28574 5.98145 4.02441Z"/><path d="M11.5 1C11.8437 1.00005 12.1444 1.23198 12.2314 1.56445L12.6709 3.24707C12.6814 3.28723 12.7118 3.3175 12.752 3.32788L14.4355 3.76855C14.768 3.85562 15 4.15634 15 4.5C15 4.84366 14.768 5.14438 14.4355 5.23145L12.7529 5.67188C12.7123 5.68249 12.6815 5.71232 12.6709 5.75293L12.2314 7.43555C12.1444 7.76802 11.8437 7.99995 11.5 8C11.1564 8 10.8557 7.76793 10.7686 7.43555L10.3281 5.75391C10.3172 5.7112 10.2866 5.68221 10.2471 5.67188L8.56445 5.23145C8.23201 5.14438 8 4.84366 8 4.5C8 4.15634 8.23201 3.85562 8.56445 3.76855L10.2471 3.32812C10.2867 3.31776 10.3174 3.28778 10.3276 3.24814L10.7686 1.56445C10.8557 1.23207 11.1564 1 11.5 1Z"/></svg>
+        <svg data-icon="day" hidden width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="3.25"/><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 1.5v1.25M8 13.25v1.25M1.5 8h1.25M13.25 8h1.25M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></g></svg>
+        <span data-greeting>Good evening</span>
+        <span class="sep" aria-hidden="true"></span>
+        <time data-clock>10:22 PM</time>
+        <span class="sep" aria-hidden="true" data-visitors-sep hidden></span>
+        <span data-visitors hidden></span>
+      </p>
+      <nav class="rail-nav" aria-label="Main">
+        <ul role="list" class="t-label">
+          <li><a href="#home" aria-current="location">Home</a></li>
+          <li><a href="#work">Case studies</a></li>
+          <li><a href="#process">Design process</a></li>
+          <li><a href="#other">Other than design</a></li>
+        </ul>
+        <span class="nav-dot" aria-hidden="true"></span>
+      </nav>
+      <a class="rail-cta t-body" href="https://cal.com/satyam-vizually/portfolio" target="_blank" rel="noopener">Book a call</a>
+      <div class="rail-stack">
+        <!-- Video card: hidden until the video is ready; then remove `hidden` and swap the image for the video. -->
+        <div class="media card-video rail-optional" hidden><picture><source type="image/avif" srcset="assets/media/home/video-card-235.avif 235w, assets/media/home/video-card-470.avif 470w, assets/media/home/video-card-480.avif 480w" sizes="(max-width: 719px) 45vw, 24vw"><source type="image/webp" srcset="assets/media/home/video-card-235.webp 235w, assets/media/home/video-card-470.webp 470w, assets/media/home/video-card-480.webp 480w" sizes="(max-width: 719px) 45vw, 24vw"><img src="assets/media/home/video-card-470.webp" width="235" height="156" alt="Satyam cooking in a small kitchen with green tiles"  decoding="async" data-resolve></picture></div>
+        <button class="media card-swipe t-body" type="button" data-open="swipe">
+          <picture><source type="image/avif" srcset="assets/media/home/swipe-cover-235.avif 235w, assets/media/home/swipe-cover-470.avif 470w, assets/media/home/swipe-cover-705.avif 705w" sizes="(max-width: 719px) 45vw, 24vw"><source type="image/webp" srcset="assets/media/home/swipe-cover-235.webp 235w, assets/media/home/swipe-cover-470.webp 470w, assets/media/home/swipe-cover-705.webp 705w" sizes="(max-width: 719px) 45vw, 24vw"><img src="assets/media/home/swipe-cover-470.webp" width="235" height="178" alt="" decoding="async" data-resolve></picture>
+          <span class="label">Check out Swipe file <img src="assets/media/home/swipe-arrow.svg" alt=""></span>
+        </button>
+      </div>
     </aside>
-    <main tabindex="-1">
-      <header class="topnav">
-        <a class="home" href="#home">Satyam.</a>
-        <nav aria-label="Site">
-          <a href="#work" data-text="Work">Work</a>
-          <a href="playground.html" data-text="Playground">Playground</a>
-          <a href="#about" data-text="About">About</a>
-        </nav>
-      </header>
-      <div class="column">
-        <section id="home" aria-labelledby="home-h">
-          <h1 id="home-h" class="display">Hi, I’m Satyam.</h1>
-          <div class="intro">
-            <p>I’m a <strong>product designer</strong> with a computer science background. I like figuring out <strong>why something feels harder to use than it should</strong>, then getting into the details of how to make it easier.</p>
-            <p>I’m currently experimenting with typography and grids. Away from the screen, I might be <strong>journaling</strong> or <strong>collecting references for a room</strong> I haven’t built yet.</p>
+
+    <main class="content" id="content" tabindex="-1">
+      <section id="home" class="about on-inverse" aria-label="About" data-reveal>
+        <div class="about-text">
+          <h1 class="hello t-hand">Hi, I’m Satyam</h1>
+          <p class="t-body">I love <em>playing with shapes, forms, types, layouts, Images</em> &amp; create a piece of art from them &amp; feel satisfied. Other than art <em>i’m intrigued by human psychology</em>, why we behave the way we behave. It’s also one of the reason why I started my career as a product designer.</p>
+        </div>
+        <div class="worked-for">
+          <h2 class="t-label">Worked for</h2>
+          <ul role="list" class="logos">
+            <li><img src="assets/media/home/logo-1.svg" alt="Greptile"></li>
+            <li><img src="assets/media/home/logo-2.svg" alt="Workers" class="is-small"></li>
+            <li><img src="assets/media/home/logo-3.svg" alt="Gan.AI" class="is-small"></li>
+            <li><img src="assets/media/home/logo-4.svg" alt="Jumbo" class="is-small"></li>
+            <li><img src="assets/media/home/logo-5.svg" alt="Zorro"></li>
+          </ul>
+        </div>
+        <img src="assets/media/home/about-divider.svg" alt="" class="about-divider">
+        <picture class="about-badge"><source type="image/avif" srcset="assets/media/home/about-badge-169.avif 169w, assets/media/home/about-badge-338.avif 338w, assets/media/home/about-badge-507.avif 507w" sizes="169px"><source type="image/webp" srcset="assets/media/home/about-badge-169.webp 169w, assets/media/home/about-badge-338.webp 338w, assets/media/home/about-badge-507.webp 507w" sizes="169px"><img src="assets/media/home/about-badge-338.webp" width="169" height="259" alt="Satyam’s designer ID badge with his photo" fetchpriority="high" decoding="async" data-resolve></picture>
+      </section>
+
+      <section id="work" class="stack-list" aria-label="Case studies">
+        <article class="feature" data-reveal>
+          <a class="feature-media media project-media project-link has-cover" href="work/zorro.html" data-case-study="case-zorro" aria-haspopup="dialog" aria-controls="case-zorro" aria-label="View Zorro case study">
+            <picture><source type="image/avif" srcset="assets/media/home/cover-zorro-540.avif 540w, assets/media/home/cover-zorro-1080.avif 1080w, assets/media/home/cover-zorro-1620.avif 1620w" sizes="(max-width: 719px) 100vw, 40vw"><source type="image/webp" srcset="assets/media/home/cover-zorro-540.webp 540w, assets/media/home/cover-zorro-1080.webp 1080w, assets/media/home/cover-zorro-1620.webp 1620w" sizes="(max-width: 719px) 100vw, 40vw"><img src="assets/media/home/cover-zorro-1080.webp" width="540" height="378" alt="Zorro: the “What should Zorro explore today?” prompt with test rows and run activity around it" loading="lazy" decoding="async" data-resolve></picture>
+          </a>
+          <p class="feature-text project-text t-body"><em>Zorro</em> I designed Aviator from scratch, designed Plinko, owned the Ludo and cricket flows, and led two designers on the wallet.</p>
+        </article>
+        <article class="feature is-wide" data-reveal>
+          <a class="feature-media media project-media project-link has-cover is-wide" href="work/jumbo.html" data-case-study="case-jumbo" aria-haspopup="dialog" aria-controls="case-jumbo" aria-label="View Jumbo case study">
+            <picture><source type="image/avif" srcset="assets/media/home/cover-jumbo-832.avif 832w, assets/media/home/cover-jumbo-1664.avif 1664w, assets/media/home/cover-jumbo-2496.avif 2496w" sizes="(max-width: 719px) 100vw, 64vw"><source type="image/webp" srcset="assets/media/home/cover-jumbo-832.webp 832w, assets/media/home/cover-jumbo-1664.webp 1664w, assets/media/home/cover-jumbo-2496.webp 2496w" sizes="(max-width: 719px) 100vw, 64vw"><img src="assets/media/home/cover-jumbo-1664.webp" width="832" height="378" alt="Jumbo: five game screens, from Ludo results to the Aviator multiplier" loading="lazy" decoding="async" data-resolve></picture>
+          </a>
+          <p class="feature-text project-text t-body"><em>Jumbo</em> I designed Aviator from scratch, designed Plinko, owned the Ludo and cricket flows, and led two designers on the wallet.</p>
+        </article>
+        <article class="feature is-flipped" data-reveal>
+          <a class="feature-media media project-media project-link has-cover" href="work/vertera.html" data-case-study="case-vertera" aria-haspopup="dialog" aria-controls="case-vertera" aria-label="View VerteraHealth case study">
+            <picture><source type="image/avif" srcset="assets/media/home/cover-vertera-540.avif 540w, assets/media/home/cover-vertera-1080.avif 1080w, assets/media/home/cover-vertera-1620.avif 1620w" sizes="(max-width: 719px) 100vw, 40vw"><source type="image/webp" srcset="assets/media/home/cover-vertera-540.webp 540w, assets/media/home/cover-vertera-1080.webp 1080w, assets/media/home/cover-vertera-1620.webp 1620w" sizes="(max-width: 719px) 100vw, 40vw"><img src="assets/media/home/cover-vertera-1080.webp" width="540" height="378" alt="VerteraHealth: journaling, home, check-in and feedback screens" loading="lazy" decoding="async" data-resolve></picture>
+          </a>
+          <p class="feature-text project-text t-body"><em>VerteraHealth</em> I designed Aviator from scratch, designed Plinko, owned the Ludo and cricket flows, and led two designers on the wallet.</p>
+        </article>
+      </section>
+
+      <section id="process" class="process" aria-labelledby="process-title" data-reveal>
+        <header class="process-head">
+          <p class="kicker">My new design process</p>
+          <h2 class="t-body c-strong" id="process-title">This is how I am solving problems these days</h2>
+          <p class="note t-body">*Of course it’s not linear</p>
+        </header>
+        <div class="process-board"><div class="process-row"><ol role="list" class="steps"><li class="step"><picture><source type="image/avif" srcset="assets/media/home/process-problem-89.avif 89w, assets/media/home/process-problem-178.avif 178w, assets/media/home/process-problem-267.avif 267w" sizes="89px"><source type="image/webp" srcset="assets/media/home/process-problem-89.webp 89w, assets/media/home/process-problem-178.webp 178w, assets/media/home/process-problem-267.webp 267w" sizes="89px"><img src="assets/media/home/process-problem-178.webp" width="89" height="42" alt="" loading="lazy" decoding="async" data-resolve></picture><span>Problem</span></li><li class="step"><picture><source type="image/avif" srcset="assets/media/home/process-research-88.avif 88w, assets/media/home/process-research-176.avif 176w, assets/media/home/process-research-264.avif 264w" sizes="88px"><source type="image/webp" srcset="assets/media/home/process-research-88.webp 88w, assets/media/home/process-research-176.webp 176w, assets/media/home/process-research-264.webp 264w" sizes="88px"><img src="assets/media/home/process-research-176.webp" width="88" height="42" alt="" loading="lazy" decoding="async" data-resolve></picture><span>Research</span></li><li class="step"><picture><source type="image/avif" srcset="assets/media/home/process-sketch-88.avif 88w, assets/media/home/process-sketch-176.avif 176w, assets/media/home/process-sketch-264.avif 264w" sizes="88px"><source type="image/webp" srcset="assets/media/home/process-sketch-88.webp 88w, assets/media/home/process-sketch-176.webp 176w, assets/media/home/process-sketch-264.webp 264w" sizes="88px"><img src="assets/media/home/process-sketch-176.webp" width="88" height="43" alt="" loading="lazy" decoding="async" data-resolve></picture><span>Sketch ideas</span></li><li class="step"><picture><source type="image/avif" srcset="assets/media/home/process-create-67.avif 67w, assets/media/home/process-create-134.avif 134w, assets/media/home/process-create-200.avif 200w" sizes="67px"><source type="image/webp" srcset="assets/media/home/process-create-67.webp 67w, assets/media/home/process-create-134.webp 134w, assets/media/home/process-create-200.webp 200w" sizes="67px"><img src="assets/media/home/process-create-134.webp" width="67" height="42" alt="" loading="lazy" decoding="async" data-resolve></picture><span>Create solutions</span></li><li class="step"><picture><source type="image/avif" srcset="assets/media/home/process-review-67.avif 67w, assets/media/home/process-review-134.avif 134w, assets/media/home/process-review-200.avif 200w" sizes="67px"><source type="image/webp" srcset="assets/media/home/process-review-67.webp 67w, assets/media/home/process-review-134.webp 134w, assets/media/home/process-review-200.webp 200w" sizes="67px"><img src="assets/media/home/process-review-134.webp" width="67" height="42" alt="" loading="lazy" decoding="async" data-resolve></picture><span>Review &amp; finalise</span></li></ol><img src="assets/media/home/process-arrows.svg" alt="" class="process-arrows"><img src="assets/media/home/process-arrow-smiley.svg" alt="" class="process-arrow-smiley"><img src="assets/media/home/process-smiley.svg" alt="" class="process-smiley"></div></div>
+      </section>
+
+      <section id="other" class="stack-list" aria-label="Other than design">
+        <article class="note" data-reveal>
+          <div class="note-paper">
+            <picture><source type="image/avif" srcset="assets/media/home/note-paper-647.avif 647w, assets/media/home/note-paper-1152.avif 1152w" sizes="(max-width: 719px) 100vw, 64vw"><source type="image/webp" srcset="assets/media/home/note-paper-647.webp 647w, assets/media/home/note-paper-1152.webp 1152w" sizes="(max-width: 719px) 100vw, 64vw"><img src="assets/media/home/note-paper-1152.webp" width="647" height="499" alt="" loading="lazy" decoding="async" data-resolve></picture>
+            <div class="note-body">
+              <h2 class="t-heading">Just a designer</h2>
+              <div class="copy t-body">
+                <p>I love playing with shapes, forms, type, layouts and images until they turn into something that feels like a small piece of art. When that happens, I’m happy.</p>
+                <p>Outside of art, I’m curious about people and why we behave the way we do. That curiosity is a big part of why I became a designer. I like thinking from first principles, questioning the question itself, and breaking a problem down until it’s clear. I really believe <strong>a well-written problem is half solved</strong>.</p>
+                <p>I used to introduce myself as someone into user research, and I’d say design is problem solving. After wearing a few different hats, I see it differently. Design is also about <strong>how people feel</strong>. When someone finishes a task, did we bring them a little joy, or was it just a transaction? Even when I’m not designing for a user, I find joy in making something good out of basic shapes, layouts and colour.</p>
+                <p>So I don’t use a title anymore: not product designer, visual designer or motion designer. I’m a designer who likes to understand problems, solve them, and share some joy along the way. Design is how I practise that.</p>
+                <p>Lately I’ve fallen for interior design too. The light in a kitchen can change the cook’s mood, and with it the whole family’s. Good ventilation and daylight can cut an electricity bill by a lot. I keep collecting references for a dream room I haven’t built yet.</p>
+              </div>
+            </div>
           </div>
-          <dl class="contact">
-            <div><dt class="label">Email</dt><dd><a href="mailto:satyam@vizually.design">satyam@vizually.design</a></dd></div>
-            <div><dt class="label">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/satyamvizually/">Satyam Gopal</a></dd></div>
-            <div><dt class="label">Twitter</dt><dd><a href="https://x.com/satyamvizually">@satyamvizually</a></dd></div>
+          <picture class="note-pin"><source type="image/avif" srcset="assets/media/home/note-pin-50.avif 50w, assets/media/home/note-pin-100.avif 100w, assets/media/home/note-pin-150.avif 150w" sizes="50px"><source type="image/webp" srcset="assets/media/home/note-pin-50.webp 50w, assets/media/home/note-pin-100.webp 100w, assets/media/home/note-pin-150.webp 150w" sizes="50px"><img src="assets/media/home/note-pin-100.webp" width="50" height="38" alt="" loading="lazy" decoding="async" data-resolve></picture>
+        </article>
+        <div class="photos" data-reveal>
+          <figure class="polaroid" style="--tilt: -2.16deg; --w: 158"><picture><source type="image/avif" srcset="assets/media/home/photo-calisthenics-158.avif 158w, assets/media/home/photo-calisthenics-316.avif 316w, assets/media/home/photo-calisthenics-474.avif 474w" sizes="(max-width: 719px) 40vw, 15vw"><source type="image/webp" srcset="assets/media/home/photo-calisthenics-158.webp 158w, assets/media/home/photo-calisthenics-316.webp 316w, assets/media/home/photo-calisthenics-474.webp 474w" sizes="(max-width: 719px) 40vw, 15vw"><img src="assets/media/home/photo-calisthenics-316.webp" width="158" height="184" alt="Satyam doing a pull-up on an outdoor bar" loading="lazy" decoding="async" data-resolve></picture><figcaption>Calisthenics (250 pull-ups PR)</figcaption></figure>
+          <figure class="polaroid" style="--tilt: 4.84deg; --w: 200"><picture><source type="image/avif" srcset="assets/media/home/photo-reading-200.avif 200w, assets/media/home/photo-reading-400.avif 400w, assets/media/home/photo-reading-600.avif 600w" sizes="(max-width: 719px) 40vw, 19vw"><source type="image/webp" srcset="assets/media/home/photo-reading-200.webp 200w, assets/media/home/photo-reading-400.webp 400w, assets/media/home/photo-reading-600.webp 600w" sizes="(max-width: 719px) 40vw, 19vw"><img src="assets/media/home/photo-reading-400.webp" width="200" height="233" alt="A page of a book on an e-reader, with highlighted lines" loading="lazy" decoding="async" data-resolve></picture><figcaption>Reading</figcaption></figure>
+          <figure class="polaroid" style="--tilt: -3.97deg; --w: 136"><picture><source type="image/avif" srcset="assets/media/home/photo-writing-136.avif 136w, assets/media/home/photo-writing-272.avif 272w, assets/media/home/photo-writing-408.avif 408w" sizes="(max-width: 719px) 40vw, 13vw"><source type="image/webp" srcset="assets/media/home/photo-writing-136.webp 136w, assets/media/home/photo-writing-272.webp 272w, assets/media/home/photo-writing-408.webp 408w" sizes="(max-width: 719px) 40vw, 13vw"><img src="assets/media/home/photo-writing-272.webp" width="136" height="159" alt="A Notion page titled Documentation of My Life" loading="lazy" decoding="async" data-resolve></picture><figcaption>Writing (Notion)</figcaption></figure>
+          <figure class="polaroid" style="--tilt: 2.53deg; --w: 165"><picture><source type="image/avif" srcset="assets/media/home/photo-running-165.avif 165w, assets/media/home/photo-running-330.avif 330w, assets/media/home/photo-running-495.avif 495w" sizes="(max-width: 719px) 40vw, 16vw"><source type="image/webp" srcset="assets/media/home/photo-running-165.webp 165w, assets/media/home/photo-running-330.webp 330w, assets/media/home/photo-running-495.webp 495w" sizes="(max-width: 719px) 40vw, 16vw"><img src="assets/media/home/photo-running-330.webp" width="165" height="191" alt="Satyam and friends holding an I am a finisher banner after a run" loading="lazy" decoding="async" data-resolve></picture><figcaption>Running (sometimes)</figcaption></figure>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="sheet case-sheet" id="case-zorro" aria-labelledby="title-zorro">
+    <form class="case-dismiss" method="dialog">
+      <button class="close" aria-label="Close Zorro case study" autofocus type="submit">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/icons/v2/dismiss.svg#dismiss"/></svg>
+      </button>
+    </form>
+    <div class="sheet-body" role="region" aria-label="Zorro case study content" tabindex="0">
+      <h2 class="case-title t-title c-strong" id="title-zorro">Zorro <span class="c-muted">: AI testing platform</span></h2>
+      <template>
+        <picture class="case-media">
+          <source type="image/avif" srcset="assets/media/case-studies/zorro-hero-393.avif 393w, assets/media/case-studies/zorro-hero-786.avif 786w, assets/media/case-studies/zorro-hero-1125.avif 1125w, assets/media/case-studies/zorro-hero-1572.avif 1572w, assets/media/case-studies/zorro-hero-2250.avif 2250w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(100vw - 96px), (max-width: 1024px) 786px, (max-width: 1440px) calc(81.4453125vw - 48px), 1125px">
+          <source type="image/webp" srcset="assets/media/case-studies/zorro-hero-393.webp 393w, assets/media/case-studies/zorro-hero-786.webp 786w, assets/media/case-studies/zorro-hero-1125.webp 1125w, assets/media/case-studies/zorro-hero-1572.webp 1572w, assets/media/case-studies/zorro-hero-2250.webp 2250w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(100vw - 96px), (max-width: 1024px) 786px, (max-width: 1440px) calc(81.4453125vw - 48px), 1125px">
+          <img src="assets/media/case-studies/zorro-hero-786.webp" width="786" height="440" alt="Zorro’s test composer surrounded by test rows, empty states, and run activity" loading="lazy" decoding="async" fetchpriority="high">
+        </picture>
+        <section class="facts" aria-label="Project facts">
+          <div class="case-about">
+            <h3 class="t-label c-muted">About</h3>
+            <p>Jumbo had more games than most players ever found. They lived behind the Games tab at the bottom of the screen, and players often didn't open it.</p>
+          </div>
+          <dl class="case-fact-column">
+            <div class="case-fact">
+              <dt class="t-label c-muted">Downloads</dt>
+              <dd class="c-strong">1M + Users</dd>
+            </div>
+            <div class="case-fact">
+              <dt class="t-label c-muted">Scaled</dt>
+              <dd class="c-strong">$50k → $2.5M+ MRR</dd>
+            </div>
+            <div class="case-fact">
+              <dt class="t-label c-muted">Duration</dt>
+              <dd class="c-strong">9+ Months</dd>
+            </div>
+          </dl>
+          <dl class="case-fact-column">
+            <div class="case-fact">
+              <dt class="t-label c-muted">Role</dt>
+              <dd class="c-strong">Lead designer</dd>
+            </div>
+            <div class="case-fact">
+              <dt class="t-label c-muted">Team</dt>
+              <dd class="c-strong">Me, Siddhartha &amp; Rinkesh</dd>
+            </div>
+            <div class="case-fact">
+              <dt class="t-label c-muted">Platform</dt>
+              <dd class="c-strong">Android &amp; IOS</dd>
+            </div>
           </dl>
         </section>
-
-        <section id="work" aria-labelledby="work-h" data-moment="work">
-          <p class="label">Selected work</p>
-          <h2 id="work-h" class="heading">Three case studies, one decision each</h2>
-          <div class="work-list">
-            <a class="case" href="work/jumbo.html"><span class="case-name">Jumbo</span></a>
-            <a class="case" href="work/zorro.html"><span class="case-name">Zorro</span></a>
-            <a class="case" href="work/vertera.html"><span class="case-name">Vertera Health</span></a>
+        <section class="case-chapter">
+          <div class="case-prose">
+            <h3 class="t-heading">Test suite</h3>
+            <p>Jumbo had more games than most players ever found. They lived behind the Games tab at the bottom of the screen, and players often didn't open it.</p>
+            <aside class="case-aside t-body t-hand c-muted">The tab wasn't broken. It just asked people to go looking.</aside>
+            <p class="t-body t-hand c-faint">So the games were there. They just weren't where people were looking.</p>
           </div>
-          <a class="playground-link" href="playground.html">
-            <span class="label">Playground</span>
-            <span class="pl-title">Greptile, Workers and smaller experiments</span>
-            <span class="more">See the grid</span>
-          </a>
-        </section>
-
-        <section id="about" aria-labelledby="about-h" data-moment="about">
-          <p class="label">How I work</p>
-          <h2 id="about-h" class="heading">My workflow as a solo designer</h2>
-          <div class="workflows">
-            <figure class="panel">
-              <figcaption class="label">Fresh problem</figcaption>
-              <img class="art" src="assets/workflow-0.svg" alt="Spend time with the brief → Gather context → Frame the problem → Sketch solutions on paper → Review competitors in FigJam → Explore alternatives → Build and test → Apply the design system." width="540" height="400" loading="lazy">
-            </figure>
-            <figure class="panel">
-              <figcaption class="label">Rapid prototyping</figcaption>
-              <img class="art" src="assets/workflow-1.svg" alt="Understand the problem → Sketch a solution → Build a rough prototype with Claude → Try it and iterate → Choose a direction → Apply the design system or brand kit." width="540" height="400" loading="lazy">
-            </figure>
-          </div>
-        </section>
-
-        <section aria-labelledby="life-h" data-moment="life">
-          <p class="label">Away from the screen</p>
-          <h2 id="life-h" class="heading">Other than design</h2>
-          <div class="tiles">
-            <figure><div class="panel"><img class="ink" src="assets/editorial/rings.webp" alt="" width="506" height="506" loading="lazy"></div><figcaption>Calisthenics</figcaption></figure>
-            <figure><div class="panel"><img class="ink" src="assets/editorial/journal.webp" alt="" width="506" height="506" loading="lazy"></div><figcaption>Journaling</figcaption></figure>
-            <figure><div class="panel"><img class="ink" src="assets/editorial/badminton.webp" alt="" width="506" height="506" loading="lazy"></div><figcaption>Badminton and running</figcaption></figure>
-          </div>
-        </section>
-
-        <section aria-labelledby="words-h" data-moment="words">
-          <p class="label">Kind words</p>
-          <h2 id="words-h" class="heading">From people I’ve worked with</h2>
-          <div class="quotes">
-            <figure class="quote">
-              <blockquote>“Experience was good. Easy to collaborate with and quick communication. Good variety of explorations as well.”</blockquote>
-              <figcaption class="label">Founder of Zorro (YC)</figcaption>
-            </figure>
+          <div class="case-gallery">
+            <picture class="case-media">
+              <source type="image/avif" srcset="assets/media/case-studies/zorro-tests-393.avif 393w, assets/media/case-studies/zorro-tests-786.avif 786w, assets/media/case-studies/zorro-tests-1125.avif 1125w, assets/media/case-studies/zorro-tests-1572.avif 1572w, assets/media/case-studies/zorro-tests-2250.avif 2250w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(100vw - 96px), (max-width: 1024px) 786px, (max-width: 1440px) calc(81.4453125vw - 48px), 1125px">
+              <source type="image/webp" srcset="assets/media/case-studies/zorro-tests-393.webp 393w, assets/media/case-studies/zorro-tests-786.webp 786w, assets/media/case-studies/zorro-tests-1125.webp 1125w, assets/media/case-studies/zorro-tests-1572.webp 1572w, assets/media/case-studies/zorro-tests-2250.webp 2250w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(100vw - 96px), (max-width: 1024px) 786px, (max-width: 1440px) calc(81.4453125vw - 48px), 1125px">
+              <img src="assets/media/case-studies/zorro-tests-786.webp" width="786" height="440" alt="Zorro test suite table showing test names, execution modes, and statuses" loading="lazy" decoding="async">
+            </picture>
+            <div class="split">
+              <picture class="case-media">
+                <source type="image/avif" srcset="assets/media/case-studies/zorro-empty-suite-387.avif 387w, assets/media/case-studies/zorro-empty-suite-557.avif 557w, assets/media/case-studies/zorro-empty-suite-774.avif 774w, assets/media/case-studies/zorro-empty-suite-1161.avif 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <source type="image/webp" srcset="assets/media/case-studies/zorro-empty-suite-387.webp 387w, assets/media/case-studies/zorro-empty-suite-557.webp 557w, assets/media/case-studies/zorro-empty-suite-774.webp 774w, assets/media/case-studies/zorro-empty-suite-1161.webp 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <img src="assets/media/case-studies/zorro-empty-suite-387.webp" width="387" height="440" alt="Empty Zorro test suite with a prompt to group tests" loading="lazy" decoding="async">
+              </picture>
+              <picture class="case-media">
+                <source type="image/avif" srcset="assets/media/case-studies/zorro-selected-tests-387.avif 387w, assets/media/case-studies/zorro-selected-tests-557.avif 557w, assets/media/case-studies/zorro-selected-tests-774.avif 774w, assets/media/case-studies/zorro-selected-tests-1161.avif 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <source type="image/webp" srcset="assets/media/case-studies/zorro-selected-tests-387.webp 387w, assets/media/case-studies/zorro-selected-tests-557.webp 557w, assets/media/case-studies/zorro-selected-tests-774.webp 774w, assets/media/case-studies/zorro-selected-tests-1161.webp 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <img src="assets/media/case-studies/zorro-selected-tests-387.webp" width="387" height="440" alt="Three selected tests in the Zorro test suite" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="split">
+              <picture class="case-media">
+                <source type="image/avif" srcset="assets/media/case-studies/zorro-filters-387.avif 387w, assets/media/case-studies/zorro-filters-557.avif 557w, assets/media/case-studies/zorro-filters-774.avif 774w, assets/media/case-studies/zorro-filters-1161.avif 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <source type="image/webp" srcset="assets/media/case-studies/zorro-filters-387.webp 387w, assets/media/case-studies/zorro-filters-557.webp 557w, assets/media/case-studies/zorro-filters-774.webp 774w, assets/media/case-studies/zorro-filters-1161.webp 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <img src="assets/media/case-studies/zorro-filters-387.webp" width="387" height="440" alt="Zorro test filters for run status and platform" loading="lazy" decoding="async">
+              </picture>
+              <picture class="case-media">
+                <source type="image/avif" srcset="assets/media/case-studies/zorro-test-menu-387.avif 387w, assets/media/case-studies/zorro-test-menu-557.avif 557w, assets/media/case-studies/zorro-test-menu-774.avif 774w, assets/media/case-studies/zorro-test-menu-1161.avif 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <source type="image/webp" srcset="assets/media/case-studies/zorro-test-menu-387.webp 387w, assets/media/case-studies/zorro-test-menu-557.webp 557w, assets/media/case-studies/zorro-test-menu-774.webp 774w, assets/media/case-studies/zorro-test-menu-1161.webp 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <img src="assets/media/case-studies/zorro-test-menu-387.webp" width="387" height="440" alt="Zorro test action menu with options to run, duplicate, or move a test" loading="lazy" decoding="async">
+              </picture>
+            </div>
           </div>
         </section>
-
-        <section aria-labelledby="teach-h" data-moment="teaching">
-          <p class="label">Teaching</p>
-          <h2 id="teach-h" class="heading">I love sharing whatever I’ve learnt</h2>
-          <ul class="teaching">
-            <li><div class="panel"><img class="ink" src="assets/editorial/systems.webp" width="506" height="506" alt="" loading="lazy"></div><div><span class="label">GrowthJockey · 2024</span><strong>Design systems workshop</strong></div></li>
-            <li><div class="panel"><img class="ink" src="assets/editorial/projector.webp" width="506" height="506" alt="" loading="lazy"></div><div><span class="label">Crater Club · 2023</span><strong>Design sessions</strong></div></li>
-            <li><div class="panel"><img class="ink" src="assets/editorial/club.webp" width="506" height="506" alt="" loading="lazy"></div><div><span class="label">NIT Jalandhar</span><strong>Starting a college design club</strong></div></li>
-          </ul>
+        <section class="case-chapter">
+          <div class="case-prose">
+            <h3 class="t-heading">Bug Bash</h3>
+            <p>Jumbo had more games than most players ever found. They lived behind the Games tab at the bottom of the screen, and players often didn't open it.</p>
+            <aside class="case-aside t-body t-hand c-muted">The tab wasn't broken. It just asked people to go looking.</aside>
+            <p class="t-body t-hand c-faint">So the games were there. They just weren't where people were looking.</p>
+          </div>
+          <div class="case-gallery">
+            <picture class="case-media">
+              <source type="image/avif" srcset="assets/media/case-studies/zorro-composer-393.avif 393w, assets/media/case-studies/zorro-composer-786.avif 786w, assets/media/case-studies/zorro-composer-1125.avif 1125w, assets/media/case-studies/zorro-composer-1572.avif 1572w, assets/media/case-studies/zorro-composer-2250.avif 2250w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(100vw - 96px), (max-width: 1024px) 786px, (max-width: 1440px) calc(81.4453125vw - 48px), 1125px">
+              <source type="image/webp" srcset="assets/media/case-studies/zorro-composer-393.webp 393w, assets/media/case-studies/zorro-composer-786.webp 786w, assets/media/case-studies/zorro-composer-1125.webp 1125w, assets/media/case-studies/zorro-composer-1572.webp 1572w, assets/media/case-studies/zorro-composer-2250.webp 2250w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(100vw - 96px), (max-width: 1024px) 786px, (max-width: 1440px) calc(81.4453125vw - 48px), 1125px">
+              <img src="assets/media/case-studies/zorro-composer-786.webp" width="786" height="440" alt="Zorro Bug Bash composer with a prompt field, controls, and example tests" loading="lazy" decoding="async">
+            </picture>
+            <div class="split">
+              <picture class="case-media">
+                <source type="image/avif" srcset="assets/media/case-studies/zorro-bug-bash-examples-387.avif 387w, assets/media/case-studies/zorro-bug-bash-examples-557.avif 557w, assets/media/case-studies/zorro-bug-bash-examples-774.avif 774w, assets/media/case-studies/zorro-bug-bash-examples-1161.avif 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <source type="image/webp" srcset="assets/media/case-studies/zorro-bug-bash-examples-387.webp 387w, assets/media/case-studies/zorro-bug-bash-examples-557.webp 557w, assets/media/case-studies/zorro-bug-bash-examples-774.webp 774w, assets/media/case-studies/zorro-bug-bash-examples-1161.webp 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <img src="assets/media/case-studies/zorro-bug-bash-examples-387.webp" width="387" height="440" alt="Two Zorro Bug Bash empty and example states" loading="lazy" decoding="async">
+              </picture>
+              <picture class="case-media">
+                <source type="image/avif" srcset="assets/media/case-studies/zorro-login-prompt-387.avif 387w, assets/media/case-studies/zorro-login-prompt-557.avif 557w, assets/media/case-studies/zorro-login-prompt-774.avif 774w, assets/media/case-studies/zorro-login-prompt-1161.avif 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <source type="image/webp" srcset="assets/media/case-studies/zorro-login-prompt-387.webp 387w, assets/media/case-studies/zorro-login-prompt-557.webp 557w, assets/media/case-studies/zorro-login-prompt-774.webp 774w, assets/media/case-studies/zorro-login-prompt-1161.webp 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <img src="assets/media/case-studies/zorro-login-prompt-387.webp" width="387" height="440" alt="Zorro Bug Bash prompting for a login page and showing a run notification" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="split">
+              <picture class="case-media">
+                <source type="image/avif" srcset="assets/media/case-studies/zorro-run-activity-387.avif 387w, assets/media/case-studies/zorro-run-activity-557.avif 557w, assets/media/case-studies/zorro-run-activity-774.avif 774w, assets/media/case-studies/zorro-run-activity-1161.avif 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <source type="image/webp" srcset="assets/media/case-studies/zorro-run-activity-387.webp 387w, assets/media/case-studies/zorro-run-activity-557.webp 557w, assets/media/case-studies/zorro-run-activity-774.webp 774w, assets/media/case-studies/zorro-run-activity-1161.webp 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <img src="assets/media/case-studies/zorro-run-activity-387.webp" width="387" height="440" alt="Zorro activity panel showing recent actions in a test run" loading="lazy" decoding="async">
+              </picture>
+              <picture class="case-media">
+                <source type="image/avif" srcset="assets/media/case-studies/zorro-run-steps-387.avif 387w, assets/media/case-studies/zorro-run-steps-557.avif 557w, assets/media/case-studies/zorro-run-steps-774.avif 774w, assets/media/case-studies/zorro-run-steps-1161.avif 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <source type="image/webp" srcset="assets/media/case-studies/zorro-run-steps-387.webp 387w, assets/media/case-studies/zorro-run-steps-557.webp 557w, assets/media/case-studies/zorro-run-steps-774.webp 774w, assets/media/case-studies/zorro-run-steps-1161.webp 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <img src="assets/media/case-studies/zorro-run-steps-387.webp" width="387" height="440" alt="Zorro run steps showing successful actions and a failed login check" loading="lazy" decoding="async">
+              </picture>
+            </div>
+          </div>
         </section>
+      </template>
+    </div>
+  </dialog>
 
-        <footer id="contact" aria-labelledby="contact-h" data-moment="contact">
-          <p class="label">Contact</p>
-          <h2 id="contact-h" class="heading">Want to talk about design, a role, or an idea?</h2>
-          <a class="email display" href="mailto:satyam@vizually.design">satyam@vizually.design</a>
-        </footer>
+  <dialog class="sheet case-sheet" id="case-jumbo" aria-labelledby="title-jumbo">
+    <form class="case-dismiss" method="dialog">
+      <button class="close" aria-label="Close Jumbo case study" autofocus type="submit">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/icons/v2/dismiss.svg#dismiss"/></svg>
+      </button>
+    </form>
+    <div class="sheet-body" role="region" aria-label="Jumbo case study content" tabindex="0">
+      <h2 class="case-title t-title c-strong" id="title-jumbo">Jumbo <span class="c-muted">: fantasy gaming app</span></h2>
+      <template>
+        <picture class="case-media">
+          <source type="image/avif" srcset="assets/media/case-studies/jumbo-hero-393.avif 393w, assets/media/case-studies/jumbo-hero-786.avif 786w, assets/media/case-studies/jumbo-hero-1125.avif 1125w, assets/media/case-studies/jumbo-hero-1572.avif 1572w, assets/media/case-studies/jumbo-hero-2250.avif 2250w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(100vw - 96px), (max-width: 1024px) 786px, (max-width: 1440px) calc(81.4453125vw - 48px), 1125px">
+          <source type="image/webp" srcset="assets/media/case-studies/jumbo-hero-393.webp 393w, assets/media/case-studies/jumbo-hero-786.webp 786w, assets/media/case-studies/jumbo-hero-1125.webp 1125w, assets/media/case-studies/jumbo-hero-1572.webp 1572w, assets/media/case-studies/jumbo-hero-2250.webp 2250w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(100vw - 96px), (max-width: 1024px) 786px, (max-width: 1440px) calc(81.4453125vw - 48px), 1125px">
+          <img src="assets/media/case-studies/jumbo-hero-786.webp" width="786" height="440" alt="Five Jumbo screens showing tournament play, rewards, the Games tab, and Aviator" loading="lazy" decoding="async" fetchpriority="high">
+        </picture>
+        <section class="facts" aria-label="Project facts">
+          <div class="case-about">
+            <h3 class="t-label c-muted">About</h3>
+            <p>Jumbo had more games than most players ever found. They lived behind the Games tab at the bottom of the screen, and players often didn't open it.</p>
+          </div>
+          <dl class="case-fact-column">
+            <div class="case-fact">
+              <dt class="t-label c-muted">Downloads</dt>
+              <dd class="c-strong">1M + Users</dd>
+            </div>
+            <div class="case-fact">
+              <dt class="t-label c-muted">Scaled</dt>
+              <dd class="c-strong">$50k → $2.5M+ MRR</dd>
+            </div>
+            <div class="case-fact">
+              <dt class="t-label c-muted">Duration</dt>
+              <dd class="c-strong">9+ Months</dd>
+            </div>
+          </dl>
+          <dl class="case-fact-column">
+            <div class="case-fact">
+              <dt class="t-label c-muted">Role</dt>
+              <dd class="c-strong">Lead designer</dd>
+            </div>
+            <div class="case-fact">
+              <dt class="t-label c-muted">Team</dt>
+              <dd class="c-strong">Me, Siddhartha &amp; Rinkesh</dd>
+            </div>
+            <div class="case-fact">
+              <dt class="t-label c-muted">Platform</dt>
+              <dd class="c-strong">Android &amp; IOS</dd>
+            </div>
+          </dl>
+        </section>
+        <section class="case-chapter">
+          <div class="case-prose">
+            <h3 class="t-heading">Ludo Tournament</h3>
+            <p>Jumbo had more games than most players ever found. They lived behind the Games tab at the bottom of the screen, and players often didn't open it.</p>
+            <aside class="case-aside t-body t-hand c-muted">The tab wasn't broken. It just asked people to go looking.</aside>
+            <p class="t-body t-hand c-faint">So the games were there. They just weren't where people were looking.</p>
+          </div>
+          <div class="case-gallery">
+            <picture class="case-media">
+              <source type="image/avif" srcset="assets/media/case-studies/jumbo-ludo-393.avif 393w, assets/media/case-studies/jumbo-ludo-786.avif 786w, assets/media/case-studies/jumbo-ludo-1125.avif 1125w, assets/media/case-studies/jumbo-ludo-1572.avif 1572w, assets/media/case-studies/jumbo-ludo-2250.avif 2250w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(100vw - 96px), (max-width: 1024px) 786px, (max-width: 1440px) calc(81.4453125vw - 48px), 1125px">
+              <source type="image/webp" srcset="assets/media/case-studies/jumbo-ludo-393.webp 393w, assets/media/case-studies/jumbo-ludo-786.webp 786w, assets/media/case-studies/jumbo-ludo-1125.webp 1125w, assets/media/case-studies/jumbo-ludo-1572.webp 1572w, assets/media/case-studies/jumbo-ludo-2250.webp 2250w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(100vw - 96px), (max-width: 1024px) 786px, (max-width: 1440px) calc(81.4453125vw - 48px), 1125px">
+              <img src="assets/media/case-studies/jumbo-ludo-786.webp" width="786" height="440" alt="Jumbo tournament screens showing the entry list, Ludo board, and challenge rules" loading="lazy" decoding="async">
+            </picture>
+            <div class="split">
+              <picture class="case-media">
+                <source type="image/avif" srcset="assets/media/case-studies/jumbo-next-tournament-387.avif 387w, assets/media/case-studies/jumbo-next-tournament-557.avif 557w, assets/media/case-studies/jumbo-next-tournament-774.avif 774w, assets/media/case-studies/jumbo-next-tournament-1161.avif 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <source type="image/webp" srcset="assets/media/case-studies/jumbo-next-tournament-387.webp 387w, assets/media/case-studies/jumbo-next-tournament-557.webp 557w, assets/media/case-studies/jumbo-next-tournament-774.webp 774w, assets/media/case-studies/jumbo-next-tournament-1161.webp 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <img src="assets/media/case-studies/jumbo-next-tournament-387.webp" width="387" height="440" alt="Jumbo dialog announcing the next Ludo tournament" loading="lazy" decoding="async">
+              </picture>
+              <picture class="case-media">
+                <source type="image/avif" srcset="assets/media/case-studies/jumbo-seat-pool-387.avif 387w, assets/media/case-studies/jumbo-seat-pool-557.avif 557w, assets/media/case-studies/jumbo-seat-pool-774.avif 774w, assets/media/case-studies/jumbo-seat-pool-1161.avif 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <source type="image/webp" srcset="assets/media/case-studies/jumbo-seat-pool-387.webp 387w, assets/media/case-studies/jumbo-seat-pool-557.webp 557w, assets/media/case-studies/jumbo-seat-pool-774.webp 774w, assets/media/case-studies/jumbo-seat-pool-1161.webp 1161w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(50vw - 54px), (max-width: 1024px) 387px, (max-width: 1440px) calc(40.72265625vw - 30px), 557px">
+                <img src="assets/media/case-studies/jumbo-seat-pool-387.webp" width="387" height="440" alt="Jumbo Ludo tournament screen showing the seat pool" loading="lazy" decoding="async">
+              </picture>
+            </div>
+          </div>
+        </section>
+        <section class="case-chapter">
+          <div class="case-prose">
+            <h3 class="t-heading">Wallet Flow</h3>
+            <p>I designed Aviator from scratch, designed Plinko, owned the Ludo and cricket flows, and led two designers on the wallet.</p>
+          </div>
+          <div class="case-gallery">
+            <picture class="case-media">
+              <source type="image/avif" srcset="assets/media/case-studies/jumbo-wallet-393.avif 393w, assets/media/case-studies/jumbo-wallet-786.avif 786w, assets/media/case-studies/jumbo-wallet-1125.avif 1125w, assets/media/case-studies/jumbo-wallet-1572.avif 1572w, assets/media/case-studies/jumbo-wallet-2250.avif 2250w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(100vw - 96px), (max-width: 1024px) 786px, (max-width: 1440px) calc(81.4453125vw - 48px), 1125px">
+              <source type="image/webp" srcset="assets/media/case-studies/jumbo-wallet-393.webp 393w, assets/media/case-studies/jumbo-wallet-786.webp 786w, assets/media/case-studies/jumbo-wallet-1125.webp 1125w, assets/media/case-studies/jumbo-wallet-1572.webp 1572w, assets/media/case-studies/jumbo-wallet-2250.webp 2250w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(100vw - 96px), (max-width: 1024px) 786px, (max-width: 1440px) calc(81.4453125vw - 48px), 1125px">
+              <img src="assets/media/case-studies/jumbo-wallet-786.webp" width="786" height="440" alt="Five Jumbo wallet screens showing the balance, top-up, and payment flows" loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </section>
+        <section class="case-prose">
+          <h3 class="t-heading">Bring the games to the home screen, but not all of them</h3>
+          <p>Another way into the catalogue wouldn't have helped. The home screen was where players already were, so it had to do the job the tab wasn't doing.</p>
+        </section>
+        <div class="case-prose">
+          <p>A home screen that shows everything is just the Games tab moved up. Choosing four or five forced the question of which games mattered most, and it gave each one room to show what kind of game it was.</p>
+          <aside class="case-aside t-body t-hand c-muted">The hardest part of this layout was the list of games we left out.</aside>
+        </div>
+      </template>
+    </div>
+  </dialog>
+
+  <dialog class="sheet case-sheet" id="case-vertera" aria-labelledby="title-vertera">
+    <form class="case-dismiss" method="dialog">
+      <button class="close" aria-label="Close VerteraHealth case study" autofocus type="submit">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/icons/v2/dismiss.svg#dismiss"/></svg>
+      </button>
+    </form>
+    <div class="sheet-body" role="region" aria-label="VerteraHealth case study content" tabindex="0">
+      <h2 class="case-title t-title c-strong" id="title-vertera">VerteraHealth <span class="c-muted">: fantasy gaming app</span></h2>
+      <template>
+        <picture class="case-media">
+          <source type="image/avif" srcset="assets/media/case-studies/vertera-hero-393.avif 393w, assets/media/case-studies/vertera-hero-786.avif 786w, assets/media/case-studies/vertera-hero-1125.avif 1125w, assets/media/case-studies/vertera-hero-1572.avif 1572w, assets/media/case-studies/vertera-hero-2250.avif 2250w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(100vw - 96px), (max-width: 1024px) 786px, (max-width: 1440px) calc(81.4453125vw - 48px), 1125px">
+          <source type="image/webp" srcset="assets/media/case-studies/vertera-hero-393.webp 393w, assets/media/case-studies/vertera-hero-786.webp 786w, assets/media/case-studies/vertera-hero-1125.webp 1125w, assets/media/case-studies/vertera-hero-1572.webp 1572w, assets/media/case-studies/vertera-hero-2250.webp 2250w" sizes="(max-width: 719px) calc(100vw - 48px), (max-width: 882px) calc(100vw - 96px), (max-width: 1024px) 786px, (max-width: 1440px) calc(81.4453125vw - 48px), 1125px">
+          <img src="assets/media/case-studies/vertera-hero-786.webp" width="786" height="440" alt="Five VerteraHealth screens showing feedback, journaling, daily check-in, confirmation, and report filters" loading="lazy" decoding="async" fetchpriority="high">
+        </picture>
+        <section class="facts" aria-label="Project facts">
+          <div class="case-about">
+            <h3 class="t-label c-muted">About</h3>
+            <p>Jumbo had more games than most players ever found. They lived behind the Games tab at the bottom of the screen, and players often didn't open it.</p>
+          </div>
+          <dl class="case-fact-column">
+            <div class="case-fact">
+              <dt class="t-label c-muted">Downloads</dt>
+              <dd class="c-strong">1M + Users</dd>
+            </div>
+            <div class="case-fact">
+              <dt class="t-label c-muted">Scaled</dt>
+              <dd class="c-strong">$50k → $2.5M+ MRR</dd>
+            </div>
+            <div class="case-fact">
+              <dt class="t-label c-muted">Duration</dt>
+              <dd class="c-strong">9+ Months</dd>
+            </div>
+          </dl>
+          <dl class="case-fact-column">
+            <div class="case-fact">
+              <dt class="t-label c-muted">Role</dt>
+              <dd class="c-strong">Lead designer</dd>
+            </div>
+            <div class="case-fact">
+              <dt class="t-label c-muted">Team</dt>
+              <dd class="c-strong">Me, Siddhartha &amp; Rinkesh</dd>
+            </div>
+            <div class="case-fact">
+              <dt class="t-label c-muted">Platform</dt>
+              <dd class="c-strong">Android &amp; IOS</dd>
+            </div>
+          </dl>
+        </section>
+      </template>
+    </div>
+  </dialog>
+
+  <dialog class="sheet is-wide swipe-sheet" id="swipe" aria-labelledby="swipe-title">
+    <header class="sheet-head">
+      <p class="meta-row t-body c-faint"><svg data-icon="night" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.98145 4.02441C5.36478 4.85586 5 5.88532 5 7C5 9.76142 7.23858 12 10 12C10.5263 12 11.0333 11.9174 11.5098 11.7666C10.6459 13.6729 8.72905 15 6.5 15C3.46243 15 1 12.5376 1 9.5C1 6.63732 3.18708 4.28574 5.98145 4.02441Z"/><path d="M11.5 1C11.8437 1.00005 12.1444 1.23198 12.2314 1.56445L12.6709 3.24707C12.6814 3.28723 12.7118 3.3175 12.752 3.32788L14.4355 3.76855C14.768 3.85562 15 4.15634 15 4.5C15 4.84366 14.768 5.14438 14.4355 5.23145L12.7529 5.67188C12.7123 5.68249 12.6815 5.71232 12.6709 5.75293L12.2314 7.43555C12.1444 7.76802 11.8437 7.99995 11.5 8C11.1564 8 10.8557 7.76793 10.7686 7.43555L10.3281 5.75391C10.3172 5.7112 10.2866 5.68221 10.2471 5.67188L8.56445 5.23145C8.23201 5.14438 8 4.84366 8 4.5C8 4.15634 8.23201 3.85562 8.56445 3.76855L10.2471 3.32812C10.2867 3.31776 10.3174 3.28778 10.3276 3.24814L10.7686 1.56445C10.8557 1.23207 11.1564 1 11.5 1Z"/></svg>
+        <svg data-icon="day" hidden width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="3.25"/><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 1.5v1.25M8 13.25v1.25M1.5 8h1.25M13.25 8h1.25M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></g></svg>
+        <span data-greeting>Good evening</span>
+        <span class="sep" aria-hidden="true"></span>
+        <time data-clock>10:22 PM</time>
+        <span class="sep" aria-hidden="true" data-visitors-sep hidden></span>
+        <span data-visitors hidden></span></p>
+      <h2 class="t-label c-strong" id="swipe-title">Swipe file</h2>
+      <form method="dialog">
+        <button class="close" aria-label="Close swipe file" autofocus type="submit">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/icons/v2/dismiss.svg#dismiss"/></svg>
+        </button>
+      </form>
+    </header>
+    <!-- swipe:start (generated by tools/swipe-file.mjs: edit there, then npm run swipe) -->
+    <div class="sheet-body swipe-body">
+      <div class="swipe-filters" role="group" aria-label="Filter the swipe file"><button class="swipe-chip" type="button" data-filter="all" aria-pressed="true">All</button><button class="swipe-chip" type="button" data-filter="app" aria-pressed="false">App</button><button class="swipe-chip" type="button" data-filter="web" aria-pressed="false">Web</button><button class="swipe-chip" type="button" data-filter="dashboard" aria-pressed="false">Dashboard</button><button class="swipe-chip" type="button" data-filter="graphic" aria-pressed="false">Graphic</button><button class="swipe-chip" type="button" data-filter="motion" aria-pressed="false">Motion</button></div>
+      <div class="swipe-grid">
+        <article class="swipe-item" data-filter="dashboard"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-341-20900-400.avif 400w, assets/media/swipe-file/sf-341-20900-600.avif 600w, assets/media/swipe-file/sf-341-20900-800.avif 800w, assets/media/swipe-file/sf-341-20900-1200.avif 1200w, assets/media/swipe-file/sf-341-20900-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-341-20900-400.webp 400w, assets/media/swipe-file/sf-341-20900-600.webp 600w, assets/media/swipe-file/sf-341-20900-800.webp 800w, assets/media/swipe-file/sf-341-20900-1200.webp 1200w, assets/media/swipe-file/sf-341-20900-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-341-20900-800.webp" width="400" height="274.3" alt="Greptile (YC), Billing interface" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Greptile (YC)</p><p class="c-muted">Billing interface</p></div></article>
+        <article class="swipe-item" data-filter="web"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-322-21610-400.avif 400w, assets/media/swipe-file/sf-322-21610-600.avif 600w, assets/media/swipe-file/sf-322-21610-800.avif 800w, assets/media/swipe-file/sf-322-21610-1200.avif 1200w, assets/media/swipe-file/sf-322-21610-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-322-21610-400.webp 400w, assets/media/swipe-file/sf-322-21610-600.webp 600w, assets/media/swipe-file/sf-322-21610-800.webp 800w, assets/media/swipe-file/sf-322-21610-1200.webp 1200w, assets/media/swipe-file/sf-322-21610-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-322-21610-800.webp" width="400" height="250" alt="Marketing page, Web" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Marketing page</p><p class="c-muted">Web</p></div></article>
+        <article class="swipe-item" data-filter="motion"><div class="swipe-media is-motion" style="aspect-ratio: 568.5 / 372; --motion-bg: #eff1ef" data-motion="assets/media/swipe-file/buildojo-chat-insight.motion.json" role="img" aria-label="Buildojo, Chat insight (animation)"></div><div class="swipe-caption"><p class="c-strong">Buildojo</p><p class="c-muted">Chat insight</p></div></article>
+        <article class="swipe-item" data-filter="web"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-341-26974-400.avif 400w, assets/media/swipe-file/sf-341-26974-600.avif 600w, assets/media/swipe-file/sf-341-26974-800.avif 800w, assets/media/swipe-file/sf-341-26974-1200.avif 1200w, assets/media/swipe-file/sf-341-26974-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-341-26974-400.webp 400w, assets/media/swipe-file/sf-341-26974-600.webp 600w, assets/media/swipe-file/sf-341-26974-800.webp 800w, assets/media/swipe-file/sf-341-26974-1200.webp 1200w, assets/media/swipe-file/sf-341-26974-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-341-26974-800.webp" width="400" height="204.8" alt="Marketing page, Web" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Marketing page</p><p class="c-muted">Web</p></div></article>
+        <article class="swipe-item" data-filter="web"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-341-20926-400.avif 400w, assets/media/swipe-file/sf-341-20926-600.avif 600w, assets/media/swipe-file/sf-341-20926-800.avif 800w, assets/media/swipe-file/sf-341-20926-1200.avif 1200w, assets/media/swipe-file/sf-341-20926-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-341-20926-400.webp 400w, assets/media/swipe-file/sf-341-20926-600.webp 600w, assets/media/swipe-file/sf-341-20926-800.webp 800w, assets/media/swipe-file/sf-341-20926-1200.webp 1200w, assets/media/swipe-file/sf-341-20926-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-341-20926-800.webp" width="400" height="250" alt="Marketing page, Web" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Marketing page</p><p class="c-muted">Web</p></div></article>
+        <article class="swipe-item" data-filter="web"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-341-20983-400.avif 400w, assets/media/swipe-file/sf-341-20983-600.avif 600w, assets/media/swipe-file/sf-341-20983-800.avif 800w, assets/media/swipe-file/sf-341-20983-1200.avif 1200w, assets/media/swipe-file/sf-341-20983-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-341-20983-400.webp 400w, assets/media/swipe-file/sf-341-20983-600.webp 600w, assets/media/swipe-file/sf-341-20983-800.webp 800w, assets/media/swipe-file/sf-341-20983-1200.webp 1200w, assets/media/swipe-file/sf-341-20983-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-341-20983-800.webp" width="400" height="250" alt="Marketing page, Web" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Marketing page</p><p class="c-muted">Web</p></div></article>
+        <article class="swipe-item" data-filter="web"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-341-25227-400.avif 400w, assets/media/swipe-file/sf-341-25227-600.avif 600w, assets/media/swipe-file/sf-341-25227-800.avif 800w, assets/media/swipe-file/sf-341-25227-1200.avif 1200w, assets/media/swipe-file/sf-341-25227-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-341-25227-400.webp 400w, assets/media/swipe-file/sf-341-25227-600.webp 600w, assets/media/swipe-file/sf-341-25227-800.webp 800w, assets/media/swipe-file/sf-341-25227-1200.webp 1200w, assets/media/swipe-file/sf-341-25227-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-341-25227-800.webp" width="400" height="217.8" alt="Buildojo, Final call to action" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Buildojo</p><p class="c-muted">Final call to action</p></div></article>
+        <article class="swipe-item" data-filter="motion"><div class="swipe-media is-motion" style="aspect-ratio: 365 / 378; --motion-bg: #eff1ef" data-motion="assets/media/swipe-file/buildojo-cohort-schedule.motion.json" role="img" aria-label="Buildojo, Cohort schedule (animation)"></div><div class="swipe-caption"><p class="c-strong">Buildojo</p><p class="c-muted">Cohort schedule</p></div></article>
+        <article class="swipe-item" data-filter="web"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-341-24875-400.avif 400w, assets/media/swipe-file/sf-341-24875-600.avif 600w, assets/media/swipe-file/sf-341-24875-800.avif 800w, assets/media/swipe-file/sf-341-24875-1200.avif 1200w, assets/media/swipe-file/sf-341-24875-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-341-24875-400.webp 400w, assets/media/swipe-file/sf-341-24875-600.webp 600w, assets/media/swipe-file/sf-341-24875-800.webp 800w, assets/media/swipe-file/sf-341-24875-1200.webp 1200w, assets/media/swipe-file/sf-341-24875-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-341-24875-800.webp" width="400" height="217.8" alt="Buildojo, Pricing" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Buildojo</p><p class="c-muted">Pricing</p></div></article>
+        <article class="swipe-item" data-filter="web"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-341-27159-400.avif 400w, assets/media/swipe-file/sf-341-27159-600.avif 600w, assets/media/swipe-file/sf-341-27159-800.avif 800w, assets/media/swipe-file/sf-341-27159-1200.avif 1200w, assets/media/swipe-file/sf-341-27159-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-341-27159-400.webp 400w, assets/media/swipe-file/sf-341-27159-600.webp 600w, assets/media/swipe-file/sf-341-27159-800.webp 800w, assets/media/swipe-file/sf-341-27159-1200.webp 1200w, assets/media/swipe-file/sf-341-27159-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-341-27159-800.webp" width="400" height="343.5" alt="Marketing page, Web" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Marketing page</p><p class="c-muted">Web</p></div></article>
+        <article class="swipe-item" data-filter="graphic"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-348-21126-400.avif 400w, assets/media/swipe-file/sf-348-21126-600.avif 600w, assets/media/swipe-file/sf-348-21126-800.avif 800w, assets/media/swipe-file/sf-348-21126-1200.avif 1200w, assets/media/swipe-file/sf-348-21126-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-348-21126-400.webp 400w, assets/media/swipe-file/sf-348-21126-600.webp 600w, assets/media/swipe-file/sf-348-21126-800.webp 800w, assets/media/swipe-file/sf-348-21126-1200.webp 1200w, assets/media/swipe-file/sf-348-21126-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-348-21126-800.webp" width="400" height="303.8" alt="Illustration, Graphic" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Illustration</p><p class="c-muted">Graphic</p></div></article>
+        <article class="swipe-item" data-filter="web"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-341-21261-400.avif 400w, assets/media/swipe-file/sf-341-21261-600.avif 600w, assets/media/swipe-file/sf-341-21261-800.avif 800w, assets/media/swipe-file/sf-341-21261-1200.avif 1200w, assets/media/swipe-file/sf-341-21261-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-341-21261-400.webp 400w, assets/media/swipe-file/sf-341-21261-600.webp 600w, assets/media/swipe-file/sf-341-21261-800.webp 800w, assets/media/swipe-file/sf-341-21261-1200.webp 1200w, assets/media/swipe-file/sf-341-21261-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-341-21261-800.webp" width="400" height="217.8" alt="Marketing page, Web" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Marketing page</p><p class="c-muted">Web</p></div></article>
+        <article class="swipe-item" data-filter="motion"><div class="swipe-media is-motion" style="aspect-ratio: 568.5 / 372; --motion-bg: #eff1ef" data-motion="assets/media/swipe-file/buildojo-terminal-deploy.motion.json" role="img" aria-label="Buildojo, Terminal deploy (animation)"></div><div class="swipe-caption"><p class="c-strong">Buildojo</p><p class="c-muted">Terminal deploy</p></div></article>
+        <article class="swipe-item" data-filter="web"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-348-21409-400.avif 400w, assets/media/swipe-file/sf-348-21409-600.avif 600w, assets/media/swipe-file/sf-348-21409-800.avif 800w, assets/media/swipe-file/sf-348-21409-1200.avif 1200w, assets/media/swipe-file/sf-348-21409-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-348-21409-400.webp 400w, assets/media/swipe-file/sf-348-21409-600.webp 600w, assets/media/swipe-file/sf-348-21409-800.webp 800w, assets/media/swipe-file/sf-348-21409-1200.webp 1200w, assets/media/swipe-file/sf-348-21409-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-348-21409-800.webp" width="400" height="264.5" alt="Marketing page, Web" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Marketing page</p><p class="c-muted">Web</p></div></article>
+        <article class="swipe-item" data-filter="web"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-348-21525-400.avif 400w, assets/media/swipe-file/sf-348-21525-600.avif 600w, assets/media/swipe-file/sf-348-21525-800.avif 800w, assets/media/swipe-file/sf-348-21525-1200.avif 1200w, assets/media/swipe-file/sf-348-21525-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-348-21525-400.webp 400w, assets/media/swipe-file/sf-348-21525-600.webp 600w, assets/media/swipe-file/sf-348-21525-800.webp 800w, assets/media/swipe-file/sf-348-21525-1200.webp 1200w, assets/media/swipe-file/sf-348-21525-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-348-21525-800.webp" width="400" height="260" alt="Marketing page, Web" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Marketing page</p><p class="c-muted">Web</p></div></article>
+        <article class="swipe-item" data-filter="graphic"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-348-21198-400.avif 400w, assets/media/swipe-file/sf-348-21198-600.avif 600w, assets/media/swipe-file/sf-348-21198-800.avif 800w, assets/media/swipe-file/sf-348-21198-1200.avif 1200w, assets/media/swipe-file/sf-348-21198-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-348-21198-400.webp 400w, assets/media/swipe-file/sf-348-21198-600.webp 600w, assets/media/swipe-file/sf-348-21198-800.webp 800w, assets/media/swipe-file/sf-348-21198-1200.webp 1200w, assets/media/swipe-file/sf-348-21198-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-348-21198-800.webp" width="400" height="303.8" alt="Concierge, Graphic" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Concierge</p><p class="c-muted">Graphic</p></div></article>
+        <article class="swipe-item" data-filter="dashboard"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-348-21896-400.avif 400w, assets/media/swipe-file/sf-348-21896-600.avif 600w, assets/media/swipe-file/sf-348-21896-800.avif 800w, assets/media/swipe-file/sf-348-21896-1200.avif 1200w, assets/media/swipe-file/sf-348-21896-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-348-21896-400.webp 400w, assets/media/swipe-file/sf-348-21896-600.webp 600w, assets/media/swipe-file/sf-348-21896-800.webp 800w, assets/media/swipe-file/sf-348-21896-1200.webp 1200w, assets/media/swipe-file/sf-348-21896-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-348-21896-800.webp" width="400" height="266.8" alt="Dashboard, Dashboard interface" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Dashboard</p><p class="c-muted">Dashboard interface</p></div></article>
+        <article class="swipe-item" data-filter="motion"><div class="swipe-media is-motion" style="aspect-ratio: 365 / 378; --motion-bg: #eff1ef" data-motion="assets/media/swipe-file/buildojo-mentorship.motion.json" role="img" aria-label="Buildojo, Mentorship (animation)"></div><div class="swipe-caption"><p class="c-strong">Buildojo</p><p class="c-muted">Mentorship</p></div></article>
+        <article class="swipe-item" data-filter="web"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-348-21701-400.avif 400w, assets/media/swipe-file/sf-348-21701-600.avif 600w, assets/media/swipe-file/sf-348-21701-800.avif 800w, assets/media/swipe-file/sf-348-21701-1200.avif 1200w, assets/media/swipe-file/sf-348-21701-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-348-21701-400.webp 400w, assets/media/swipe-file/sf-348-21701-600.webp 600w, assets/media/swipe-file/sf-348-21701-800.webp 800w, assets/media/swipe-file/sf-348-21701-1200.webp 1200w, assets/media/swipe-file/sf-348-21701-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-348-21701-800.webp" width="400" height="367.8" alt="Marketing page, Web" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Marketing page</p><p class="c-muted">Web</p></div></article>
+        <article class="swipe-item" data-filter="graphic"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-348-21254-400.avif 400w, assets/media/swipe-file/sf-348-21254-600.avif 600w, assets/media/swipe-file/sf-348-21254-800.avif 800w, assets/media/swipe-file/sf-348-21254-1200.avif 1200w, assets/media/swipe-file/sf-348-21254-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-348-21254-400.webp 400w, assets/media/swipe-file/sf-348-21254-600.webp 600w, assets/media/swipe-file/sf-348-21254-800.webp 800w, assets/media/swipe-file/sf-348-21254-1200.webp 1200w, assets/media/swipe-file/sf-348-21254-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-348-21254-800.webp" width="400" height="303.8" alt="Scale, Graphic" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Scale</p><p class="c-muted">Graphic</p></div></article>
+        <article class="swipe-item" data-filter="web"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-348-24245-400.avif 400w, assets/media/swipe-file/sf-348-24245-600.avif 600w, assets/media/swipe-file/sf-348-24245-800.avif 800w, assets/media/swipe-file/sf-348-24245-1200.avif 1200w, assets/media/swipe-file/sf-348-24245-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-348-24245-400.webp 400w, assets/media/swipe-file/sf-348-24245-600.webp 600w, assets/media/swipe-file/sf-348-24245-800.webp 800w, assets/media/swipe-file/sf-348-24245-1200.webp 1200w, assets/media/swipe-file/sf-348-24245-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-348-24245-800.webp" width="400" height="274.3" alt="Analytics, Web" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Analytics</p><p class="c-muted">Web</p></div></article>
+        <article class="swipe-item" data-filter="motion"><div class="swipe-media is-motion" style="aspect-ratio: 371 / 302; --motion-bg: #eff1ef" data-motion="assets/media/swipe-file/buildojo-forum-feedback.motion.json" role="img" aria-label="Buildojo, Forum feedback (animation)"></div><div class="swipe-caption"><p class="c-strong">Buildojo</p><p class="c-muted">Forum feedback</p></div></article>
+        <article class="swipe-item" data-filter="web"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-348-27713-400.avif 400w, assets/media/swipe-file/sf-348-27713-600.avif 600w, assets/media/swipe-file/sf-348-27713-800.avif 800w, assets/media/swipe-file/sf-348-27713-1200.avif 1200w, assets/media/swipe-file/sf-348-27713-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-348-27713-400.webp 400w, assets/media/swipe-file/sf-348-27713-600.webp 600w, assets/media/swipe-file/sf-348-27713-800.webp 800w, assets/media/swipe-file/sf-348-27713-1200.webp 1200w, assets/media/swipe-file/sf-348-27713-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-348-27713-800.webp" width="400" height="450" alt="Marketing page, Web" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Marketing page</p><p class="c-muted">Web</p></div></article>
+        <article class="swipe-item" data-filter="graphic"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-348-21297-400.avif 400w, assets/media/swipe-file/sf-348-21297-600.avif 600w, assets/media/swipe-file/sf-348-21297-800.avif 800w, assets/media/swipe-file/sf-348-21297-1200.avif 1200w, assets/media/swipe-file/sf-348-21297-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-348-21297-400.webp 400w, assets/media/swipe-file/sf-348-21297-600.webp 600w, assets/media/swipe-file/sf-348-21297-800.webp 800w, assets/media/swipe-file/sf-348-21297-1200.webp 1200w, assets/media/swipe-file/sf-348-21297-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-348-21297-800.webp" width="400" height="303.8" alt="Slide, Graphic" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Slide</p><p class="c-muted">Graphic</p></div></article>
+        <article class="swipe-item" data-filter="web"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-348-27833-400.avif 400w, assets/media/swipe-file/sf-348-27833-600.avif 600w, assets/media/swipe-file/sf-348-27833-800.avif 800w, assets/media/swipe-file/sf-348-27833-1200.avif 1200w, assets/media/swipe-file/sf-348-27833-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-348-27833-400.webp 400w, assets/media/swipe-file/sf-348-27833-600.webp 600w, assets/media/swipe-file/sf-348-27833-800.webp 800w, assets/media/swipe-file/sf-348-27833-1200.webp 1200w, assets/media/swipe-file/sf-348-27833-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-348-27833-800.webp" width="400" height="225.3" alt="Marketing page, Web" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Marketing page</p><p class="c-muted">Web</p></div></article>
+        <article class="swipe-item" data-filter="dashboard"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-348-28374-400.avif 400w, assets/media/swipe-file/sf-348-28374-600.avif 600w, assets/media/swipe-file/sf-348-28374-800.avif 800w, assets/media/swipe-file/sf-348-28374-1200.avif 1200w, assets/media/swipe-file/sf-348-28374-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-348-28374-400.webp 400w, assets/media/swipe-file/sf-348-28374-600.webp 600w, assets/media/swipe-file/sf-348-28374-800.webp 800w, assets/media/swipe-file/sf-348-28374-1200.webp 1200w, assets/media/swipe-file/sf-348-28374-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-348-28374-800.webp" width="400" height="297.3" alt="Dashboard, Dashboard interface" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Dashboard</p><p class="c-muted">Dashboard interface</p></div></article>
+        <article class="swipe-item" data-filter="motion"><div class="swipe-media is-motion" style="aspect-ratio: 365 / 378; --motion-bg: #eff1ef" data-motion="assets/media/swipe-file/buildojo-team-placement.motion.json" role="img" aria-label="Buildojo, Team placement (animation)"></div><div class="swipe-caption"><p class="c-strong">Buildojo</p><p class="c-muted">Team placement</p></div></article>
+        <article class="swipe-item" data-filter="web"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-348-27770-400.avif 400w, assets/media/swipe-file/sf-348-27770-600.avif 600w, assets/media/swipe-file/sf-348-27770-800.avif 800w, assets/media/swipe-file/sf-348-27770-1200.avif 1200w, assets/media/swipe-file/sf-348-27770-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-348-27770-400.webp 400w, assets/media/swipe-file/sf-348-27770-600.webp 600w, assets/media/swipe-file/sf-348-27770-800.webp 800w, assets/media/swipe-file/sf-348-27770-1200.webp 1200w, assets/media/swipe-file/sf-348-27770-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-348-27770-800.webp" width="400" height="225.3" alt="Marketing page, Web" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Marketing page</p><p class="c-muted">Web</p></div></article>
+        <article class="swipe-item" data-filter="web"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-353-30613-400.avif 400w, assets/media/swipe-file/sf-353-30613-600.avif 600w, assets/media/swipe-file/sf-353-30613-800.avif 800w, assets/media/swipe-file/sf-353-30613-1200.avif 1200w, assets/media/swipe-file/sf-353-30613-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-353-30613-400.webp 400w, assets/media/swipe-file/sf-353-30613-600.webp 600w, assets/media/swipe-file/sf-353-30613-800.webp 800w, assets/media/swipe-file/sf-353-30613-1200.webp 1200w, assets/media/swipe-file/sf-353-30613-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-353-30613-800.webp" width="400" height="260" alt="Marketing page, Web" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Marketing page</p><p class="c-muted">Web</p></div></article>
+        <article class="swipe-item" data-filter="app"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-348-29780-400.avif 400w, assets/media/swipe-file/sf-348-29780-600.avif 600w, assets/media/swipe-file/sf-348-29780-800.avif 800w, assets/media/swipe-file/sf-348-29780-1200.avif 1200w, assets/media/swipe-file/sf-348-29780-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-348-29780-400.webp 400w, assets/media/swipe-file/sf-348-29780-600.webp 600w, assets/media/swipe-file/sf-348-29780-800.webp 800w, assets/media/swipe-file/sf-348-29780-1200.webp 1200w, assets/media/swipe-file/sf-348-29780-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-348-29780-800.webp" width="400" height="402" alt="Quick actions, App interface" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Quick actions</p><p class="c-muted">App interface</p></div></article>
+        <article class="swipe-item" data-filter="app"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-353-29985-400.avif 400w, assets/media/swipe-file/sf-353-29985-600.avif 600w, assets/media/swipe-file/sf-353-29985-800.avif 800w, assets/media/swipe-file/sf-353-29985-1200.avif 1200w, assets/media/swipe-file/sf-353-29985-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-353-29985-400.webp 400w, assets/media/swipe-file/sf-353-29985-600.webp 600w, assets/media/swipe-file/sf-353-29985-800.webp 800w, assets/media/swipe-file/sf-353-29985-1200.webp 1200w, assets/media/swipe-file/sf-353-29985-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-353-29985-800.webp" width="400" height="357.8" alt="Web app, App interface" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Web app</p><p class="c-muted">App interface</p></div></article>
+        <article class="swipe-item" data-filter="motion"><div class="swipe-media is-motion" style="aspect-ratio: 371 / 302; --motion-bg: #eff1ef" data-motion="assets/media/swipe-file/buildojo-payments.motion.json" role="img" aria-label="Buildojo, Payments (animation)"></div><div class="swipe-caption"><p class="c-strong">Buildojo</p><p class="c-muted">Payments</p></div></article>
+        <article class="swipe-item" data-filter="dashboard"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-353-30943-400.avif 400w, assets/media/swipe-file/sf-353-30943-600.avif 600w, assets/media/swipe-file/sf-353-30943-800.avif 800w, assets/media/swipe-file/sf-353-30943-1200.avif 1200w, assets/media/swipe-file/sf-353-30943-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-353-30943-400.webp 400w, assets/media/swipe-file/sf-353-30943-600.webp 600w, assets/media/swipe-file/sf-353-30943-800.webp 800w, assets/media/swipe-file/sf-353-30943-1200.webp 1200w, assets/media/swipe-file/sf-353-30943-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-353-30943-800.webp" width="400" height="250" alt="Dashboard, Dashboard interface" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Dashboard</p><p class="c-muted">Dashboard interface</p></div></article>
+        <article class="swipe-item" data-filter="graphic"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-353-30294-400.avif 400w, assets/media/swipe-file/sf-353-30294-600.avif 600w, assets/media/swipe-file/sf-353-30294-800.avif 800w, assets/media/swipe-file/sf-353-30294-1200.avif 1200w, assets/media/swipe-file/sf-353-30294-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-353-30294-400.webp 400w, assets/media/swipe-file/sf-353-30294-600.webp 600w, assets/media/swipe-file/sf-353-30294-800.webp 800w, assets/media/swipe-file/sf-353-30294-1200.webp 1200w, assets/media/swipe-file/sf-353-30294-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-353-30294-800.webp" width="400" height="338" alt="Slide, Graphic" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Slide</p><p class="c-muted">Graphic</p></div></article>
+        <article class="swipe-item" data-filter="graphic"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-353-30306-400.avif 400w, assets/media/swipe-file/sf-353-30306-600.avif 600w, assets/media/swipe-file/sf-353-30306-800.avif 800w, assets/media/swipe-file/sf-353-30306-1200.avif 1200w, assets/media/swipe-file/sf-353-30306-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-353-30306-400.webp 400w, assets/media/swipe-file/sf-353-30306-600.webp 600w, assets/media/swipe-file/sf-353-30306-800.webp 800w, assets/media/swipe-file/sf-353-30306-1200.webp 1200w, assets/media/swipe-file/sf-353-30306-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-353-30306-800.webp" width="400" height="400" alt="Slide, Graphic" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Slide</p><p class="c-muted">Graphic</p></div></article>
+        <article class="swipe-item" data-filter="motion"><div class="swipe-media is-motion" style="aspect-ratio: 371 / 302; --motion-bg: #eff1ef" data-motion="assets/media/swipe-file/buildojo-weekly-users.motion.json" role="img" aria-label="Buildojo, Weekly users (animation)"></div><div class="swipe-caption"><p class="c-strong">Buildojo</p><p class="c-muted">Weekly users</p></div></article>
+        <article class="swipe-item" data-filter="dashboard"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-356-49790-400.avif 400w, assets/media/swipe-file/sf-356-49790-600.avif 600w, assets/media/swipe-file/sf-356-49790-800.avif 800w, assets/media/swipe-file/sf-356-49790-1200.avif 1200w, assets/media/swipe-file/sf-356-49790-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-356-49790-400.webp 400w, assets/media/swipe-file/sf-356-49790-600.webp 600w, assets/media/swipe-file/sf-356-49790-800.webp 800w, assets/media/swipe-file/sf-356-49790-1200.webp 1200w, assets/media/swipe-file/sf-356-49790-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-356-49790-800.webp" width="400" height="274.3" alt="Dashboard, Dashboard interface" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Dashboard</p><p class="c-muted">Dashboard interface</p></div></article>
+        <article class="swipe-item" data-filter="graphic"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-353-31462-400.avif 400w, assets/media/swipe-file/sf-353-31462-600.avif 600w, assets/media/swipe-file/sf-353-31462-800.avif 800w, assets/media/swipe-file/sf-353-31462-1200.avif 1200w, assets/media/swipe-file/sf-353-31462-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-353-31462-400.webp 400w, assets/media/swipe-file/sf-353-31462-600.webp 600w, assets/media/swipe-file/sf-353-31462-800.webp 800w, assets/media/swipe-file/sf-353-31462-1200.webp 1200w, assets/media/swipe-file/sf-353-31462-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-353-31462-800.webp" width="400" height="500" alt="Post, Graphic" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Post</p><p class="c-muted">Graphic</p></div></article>
+        <article class="swipe-item" data-filter="web"><div class="swipe-media"><picture><source type="image/avif" srcset="assets/media/swipe-file/sf-356-49663-400.avif 400w, assets/media/swipe-file/sf-356-49663-600.avif 600w, assets/media/swipe-file/sf-356-49663-800.avif 800w, assets/media/swipe-file/sf-356-49663-1200.avif 1200w, assets/media/swipe-file/sf-356-49663-1600.avif 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><source type="image/webp" srcset="assets/media/swipe-file/sf-356-49663-400.webp 400w, assets/media/swipe-file/sf-356-49663-600.webp 600w, assets/media/swipe-file/sf-356-49663-800.webp 800w, assets/media/swipe-file/sf-356-49663-1200.webp 1200w, assets/media/swipe-file/sf-356-49663-1600.webp 1600w" sizes="(max-width: 719px) 50vw, (max-width: 899px) 33vw, 25vw"><img src="assets/media/swipe-file/sf-356-49663-800.webp" width="400" height="233.5" alt="Marketing page, Web" loading="lazy" decoding="async" data-resolve></picture></div><div class="swipe-caption"><p class="c-strong">Marketing page</p><p class="c-muted">Web</p></div></article>
       </div>
-    </main>
-    <script src="home.js" type="module"></script>
-  </body>
+    </div>
+    <!-- swipe:end -->
+  </dialog>
+
+  <script>
+    document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.open).showModal()));
+    const swipe = document.getElementById('swipe');
+    swipe.addEventListener('click', event => { if (event.target === swipe) swipe.close(); });
+  </script>
+</body>
 </html>

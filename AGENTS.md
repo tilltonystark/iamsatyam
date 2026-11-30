@@ -4,36 +4,34 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 
 ## Where things stand (update this section at the end of every task)
 
-**v2 is being built on branch `personal-website-v2`.** `main` is the live v1 site at iamsatyam.com. Last updated 2026-11-30.
+**v2 is live at iamsatyam.com (launched 2026-11-30)** from branch `personal-website-v2`; `main` was fast-forwarded to it. The homepage is the root `index.html` (`/v2/` just redirects to `/`). v1 is kept as git tag `v1-final`; the last v1 Cloudflare version was `7cc59d63-ba23-471f-8b8f-54cc5fa5d86e` (roll back with `npx wrangler rollback 7cc59d63-ba23-471f-8b8f-54cc5fa5d86e`). Last updated 2026-11-30.
 
 | Area | Status | Files |
 |---|---|---|
 | Design system (tokens, rules, Figma style guide) | ✅ Done | `assets/tokens.css`, `DESIGN.md`, `notes/design-system.html` |
 | Layout and grid | ✅ Done | `assets/base.css`, `assets/layout.css`, `notes/layout.html` |
 | Sidebar: greeting + local time, visitor count, nav with sliding dot | Nav uses 13px Inter with sentence case and -0.16px tracking, explicitly on active items too; weight 425 by default and 600 when selected. | `assets/rail.js`, `assets/layout.css`, `worker.js`, `assets/tokens.css` |
-| Sidebar order (2026-11-30) | Top: meta row → nav (12px between items) → **Book a call** pill (cal.com/satyam-vizually/portfolio, new tab) 16px under the nav. Bottom: swipe file card, 24px from the edge, max 276×209, label top-left with the arrow top-right. | `v2/index.html`, `assets/layout.css`, `assets/home.css` |
+| Sidebar order (2026-11-30) | Top: meta row → nav (12px between items) → **Book a call** pill (cal.com/satyam-vizually/portfolio, new tab) 16px under the nav. Bottom: swipe file card, 24px from the edge, max 276×209, label top-left with the arrow top-right. | `index.html`, `assets/layout.css`, `assets/home.css` |
 | Click feedback | Quiet synthesized click on control activation and sheet dismissal. | `assets/click-sound.js` |
-| Homepage, all sections with real images | ✅ Done, **copy is still Figma placeholder** | `v2/index.html`, `assets/home.css`, `assets/motion.js` |
-| Homepage project covers | One composed Figma image per case study (Figma "Cover", 385:57750), exported at 3×: Zorro and VerteraHealth 540×378, Jumbo 832×378 full width. The old phone/browser mock-ups and their images were removed. | `v2/index.html`, `assets/home.css`, `tools/images.mjs` (`cover-*`) |
+| Homepage, all sections with real images | ✅ Done, **copy is still Figma placeholder** | `index.html`, `assets/home.css`, `assets/motion.js` |
+| Homepage project covers | One composed Figma image per case study (Figma "Cover", 385:57750), exported at 3×: Zorro and VerteraHealth 540×378, Jumbo 832×378 full width. The old phone/browser mock-ups and their images were removed. | `index.html`, `assets/home.css`, `tools/images.mjs` (`cover-*`) |
 | Default desktop cursor | 18px up-left Phosphor arrow with a tip-aligned hotspot, also used on links and buttons | `assets/base.css`, `assets/icons/navigation-cursor.svg` |
 | Image pipeline | ✅ Done | `tools/images.mjs`, `media-src/`, `assets/media/` |
-| Swipe file card and homepage spacing | Shorter Figma card with updated book artwork. Homepage section gaps are 44px, with 32px from the bio to the first project and 24px between project rows. | `v2/index.html`, `assets/home.css` |
-| Case studies in sheets (Jumbo, Zorro, Vertera) | Each cover opens a sheet that grows from 834px at the Figma reference to about 1173px at the site cap. Titles scroll and the 32px dismiss control stays pinned. Copy is still Figma placeholder. | `v2/index.html`, `assets/case-studies.css`, `assets/case-studies.js`. Figma 284:70529, 302:94878, 284:76114 |
+| Swipe file card and homepage spacing | Shorter Figma card with updated book artwork. Homepage section gaps are 44px, with 32px from the bio to the first project and 24px between project rows. | `index.html`, `assets/home.css` |
+| Case studies in sheets (Jumbo, Zorro, Vertera) | Each cover opens a sheet that grows from 834px at the Figma reference to about 1173px at the site cap. Titles scroll and the 32px dismiss control stays pinned. Copy is still Figma placeholder. | `index.html`, `assets/case-studies.css`, `assets/case-studies.js`. Figma 284:70529, 302:94878, 284:76114 |
 | Shared dismiss button | One component (`.close`) for every sheet: 32px, fully round, 44px hit area, shared icon. Used by the case studies and the swipe file. | `assets/layout.css`, `assets/icons/v2/dismiss.svg` |
 | Keyboard focus | Underlines on text links, filled buttons, and a small marker on cards and case-study scroll regions. | `assets/base.css`, `assets/layout.css` |
 | Swipe file sheet (filter chips + 4-column grid) | 15px sentence-case title with -0.16px tracking. Layout built: centred title, greeting · time · visitors on the left of the header (same as the sidebar, hidden on phones), filter chips (All/App/Web/Dashboard/Graphic/Motion) pinned under the title while the grid scrolls, 4/3/2-column grid, tiles fill the column width and keep the media's height. 30 Figma images (exported at 4×, AVIF/WebP up to 1600px for the coming preview) and 8 Buildojo motions that autoplay once loaded. **Click-to-preview not built yet (Satyam will define it). Captions are placeholders.** | `tools/swipe-file.mjs` (`npm run swipe`), `assets/swipe-file.css`, `assets/swipe-file.js`, `media-src/swipe-file/`. Figma 302:77062 (layout), 322:21609 (media) |
-| Launch: v2 at `/` on iamsatyam.com | ⬜ Only when Satyam approves | |
-
-**Before launch (moving v2 to `/`):** drop `noindex`, change the title from "v2 preview", the link preview (`assets/og/v2-home.jpg`, 1200×630) and icons (`assets/icons/v2/`) are already wired in v2's head; copy `assets/icons/v2/favicon.ico` over the root `favicon.ico`, point the case-study links at the right fallback pages, then deploy `wrangler.jsonc` only after Satyam says go.
+| Launch: v2 at `/` on iamsatyam.com | ✅ Live 2026-11-30, with placeholder copy (Satyam chose to launch before the copy). | `index.html`, `wrangler.jsonc` |
 
 **Waiting on Satyam:** real copy for every section; the video for the hidden sidebar video card (`.card-video`, has `hidden`); the final "Worked for" logos (W = Workers is confirmed; Satyam will update the others, and the last one's alt text "Zorro" is a guess); a Figma Hand font file if he wants it instead of Shantell Sans; swipe file captions; the source files for the other motions (admission section, dojo crane, CTA sketch, Vizually services) since their JSON only holds keyframes, not the artwork; whether `morphogenesis-2k.mp4` (46MB) belongs in the swipe file.
 
 ## Run, preview, deploy
 
-- Local: `python3 -m http.server 4186 --bind 127.0.0.1`, open `http://127.0.0.1:4186/v2/`. The visitor count needs the worker: `npx wrangler dev` (port 8787) instead.
-- **Preview deploy (safe):** `npx wrangler deploy -c wrangler.preview.jsonc` → https://iamsatyam-v2.tilltonystark.workers.dev/v2/ . Separate worker, own visitor counter; the live site is not touched.
-- **Never** run `npx wrangler deploy` with the default `wrangler.jsonc` until Satyam says v2 launches: it replaces iamsatyam.com. Nothing deploys automatically from GitHub; deploys are manual.
-- After each piece of work: commit on `personal-website-v2`, push, deploy the preview, and give Satyam the preview link. Never commit to `main`.
+- Local: `python3 -m http.server 4186 --bind 127.0.0.1`, open `http://127.0.0.1:4186/`. The visitor count needs the worker: `npx wrangler dev` (port 8787) instead.
+- **Preview deploy (safe):** `npx wrangler deploy -c wrangler.preview.jsonc` → https://iamsatyam-v2.tilltonystark.workers.dev/ . Separate worker, own visitor counter; the live site is not touched.
+- **Production:** `npx wrangler deploy` (default `wrangler.jsonc`) updates iamsatyam.com. Only after QA passes and Satyam has seen the preview. Nothing deploys automatically from GitHub; deploys are manual.
+- After each piece of work: commit on `personal-website-v2`, push, deploy the preview, and give Satyam the preview link. Bring `main` up to date (fast-forward) whenever production is deployed.
 - Files not uploaded to the site are listed in `.assetsignore` (notes/, *.md, media-src, tools, worker.js…).
 
 ## Sources of truth

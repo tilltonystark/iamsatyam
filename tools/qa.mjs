@@ -143,7 +143,7 @@ const checkSwipe = async (frame, label, cols) => {
 };
 for (const w of [1600, 1440, 1024, 800]) {
   await p.setViewport({ width: w, height: 900 });
-  await p.goto(`${BASE}/v2/`, { waitUntil: 'networkidle0' });
+  await p.goto(`${BASE}/`, { waitUntil: 'networkidle0' });
   console.log(await check(p.mainFrame(), w + 'px'));
   const sheetWidth = { 1600: 1173, 1440: 1173, 1024: 834, 800: 752 }[w];
   if (sheetWidth) {
@@ -157,7 +157,7 @@ console.log(await check(p.frames()[1], '390px phone'));
 await checkCaseStudies(p.frames()[1], 390);
 console.log('390px case studies: OK');
 console.log(await checkSwipe(p.frames()[1], '390px phone', 2));
-await p.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 }); await p.goto(`${BASE}/v2/`, { waitUntil: 'networkidle0' });
+await p.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 }); await p.goto(`${BASE}/`, { waitUntil: 'networkidle0' });
 await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 300) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } document.querySelector('.note-paper').scrollIntoView({ block: 'center' }); }); await new Promise(r => setTimeout(r, 600));
 await p.screenshot({ path: S + '/qa-1440.png' });
 console.log('errors:', errs.length ? errs.join('\n') : 'none');

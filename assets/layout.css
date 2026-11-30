@@ -30,7 +30,7 @@
   top: 0;
   align-self: start;
   height: 100dvh;                 /* the sidebar holds still while the content scrolls */
-  overflow-y: auto;               /* short screens: the sidebar scrolls itself rather than clipping */
+  overflow: visible;              /* the meta row may run into the air column, as in Figma */
   scrollbar-width: none;
   display: flex;
   flex-direction: column;
@@ -88,6 +88,10 @@
 /* Short screens: the nav must stay pinned, so the least important card (.rail-optional) steps aside. */
 @media (min-width: 720px) and (max-height: 659px) {
   .rail .rail-optional { display: none; }
+}
+/* Very short screens: the sidebar scrolls itself rather than pushing the nav off screen. */
+@media (min-width: 720px) and (max-height: 479px) {
+  .rail { overflow-y: auto; }
 }
 
 @media (max-width: 719px) {

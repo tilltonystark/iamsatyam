@@ -39,11 +39,11 @@
 .rail-meta { display: flex; align-items: center; gap: var(--gap-inline); min-height: 20px; white-space: nowrap; }
 .rail-meta .sep { flex: none; width: var(--gap-hair); height: var(--gap-hair); border-radius: var(--radius-pill); background: currentColor; opacity: .75; }
 .rail-meta svg { flex: none; }
-.rail-stack { display: flex; flex-direction: column; gap: var(--gap-list); margin-top: var(--gap-end); }
+.rail-stack { display: flex; flex-direction: column; gap: var(--gap-list); margin-top: auto; padding-top: var(--gap-end); } /* cards sit at the bottom, just above the nav */
 
 /* Nav: pinned to the bottom-left of the sidebar. A small square marks the active item and
    slides to whichever item becomes active. Muted → body on hover → strong when active. */
-.rail-nav { position: relative; margin-top: auto; padding-top: var(--gap-section); }
+.rail-nav { position: relative; padding-top: var(--gap-list); }
 .rail-nav ul { display: flex; flex-direction: column; gap: var(--px-6); }
 .rail-nav a { display: inline-block; color: var(--text-muted); transition: color var(--dur-hover) ease; }
 .rail-nav a[aria-current] { color: var(--text-strong); }
@@ -73,6 +73,7 @@
 }
 .content > * { grid-column: 1 / -1; min-width: 0; scroll-margin-top: var(--pad-page); } /* nav jumps land 24px from the top */
 .stack-list { display: grid; grid-template-columns: subgrid; row-gap: var(--gap-list); }
+.stack-list > * { grid-column: 1 / -1; }
 
 /* A project row: media on 5 columns, its text on 3, bottoms aligned (Figma Zorro / Vertera rows). */
 .feature { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: end; row-gap: var(--gap-stack); }
@@ -97,7 +98,7 @@
 @media (max-width: 719px) {
   .page { --grid-columns: 4; --grid-margin: var(--px-16); }
   .rail { grid-column: 1 / -1; position: static; height: auto; overflow: visible; padding-bottom: 0; }
-  .rail-stack { margin-top: var(--gap-section); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-stack); }
+  .rail-stack { margin-top: 0; padding-top: var(--gap-section); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-stack); }
   .rail-nav { margin-top: 0; padding-top: var(--gap-group); }
   .rail-nav ul { flex-direction: row; flex-wrap: wrap; column-gap: var(--gap-group); row-gap: var(--px-6); }
   .content { grid-column: 1 / -1; padding-top: var(--gap-section); }

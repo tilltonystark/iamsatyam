@@ -1,27 +1,24 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <!-- v2 homepage, in progress: real layout, sidebar and sheets; grey blocks stand in for content still to build. -->
+  <!-- v2 homepage (in progress). Layout: assets/layout.css · Look: assets/home.css · Images: npm run images -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f7f7f7">
   <meta name="color-scheme" content="light">
   <meta name="format-detection" content="telephone=no">
-  <title>Satyam Gopal · v2 preview</title>
   <meta name="robots" content="noindex">
+  <title>Satyam Gopal · v2 preview</title>
+  <meta name="description" content="I’m Satyam, a designer who likes to understand problems, solve them, and share some joy along the way.">
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/shantell-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/base.css">
   <link rel="stylesheet" href="../assets/layout.css">
+  <link rel="stylesheet" href="../assets/home.css">
   <script src="../assets/grid-overlay.js" defer></script>
   <script src="../assets/rail.js" type="module"></script>
-  <style>
-    /* Grey blocks at the Figma sizes until each section is built. */
-    .ph { display: grid; place-items: center; border-radius: var(--radius-card); background: var(--bg-surface); box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--text-faint); font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; }
-    .ph.small { border-radius: var(--radius-small); }
-    .ph.large { border-radius: var(--radius-large); }
-    .ph.inverse { background: var(--bg-inverse); }
-  </style>
+  <script src="../assets/motion.js" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -37,8 +34,11 @@
         <span data-visitors hidden></span>
       </p>
       <div class="rail-stack">
-        <div class="ph small rail-optional" style="height: 156px">Video</div>
-        <div class="ph small" style="height: 226px">Swipe file</div>
+        <div class="media card-video rail-optional"><picture><source type="image/avif" srcset="../assets/media/home/video-card-235.avif 235w, ../assets/media/home/video-card-470.avif 470w, ../assets/media/home/video-card-480.avif 480w" sizes="235px"><source type="image/webp" srcset="../assets/media/home/video-card-235.webp 235w, ../assets/media/home/video-card-470.webp 470w, ../assets/media/home/video-card-480.webp 480w" sizes="235px"><img src="../assets/media/home/video-card-470.webp" width="235" height="156" alt="Satyam cooking in a small kitchen with green tiles"  decoding="async" data-resolve></picture></div>
+        <button class="media card-swipe t-body" type="button" data-open="swipe">
+          <picture><source type="image/avif" srcset="../assets/media/home/swipe-cover-235.avif 235w, ../assets/media/home/swipe-cover-470.avif 470w, ../assets/media/home/swipe-cover-705.avif 705w" sizes="235px"><source type="image/webp" srcset="../assets/media/home/swipe-cover-235.webp 235w, ../assets/media/home/swipe-cover-470.webp 470w, ../assets/media/home/swipe-cover-705.webp 705w" sizes="235px"><img src="../assets/media/home/swipe-cover-470.webp" width="235" height="226" alt=""  decoding="async" data-resolve></picture>
+          <span class="label">Check out Swipe file <img src="../assets/media/home/swipe-arrow.svg" alt=""></span>
+        </button>
       </div>
       <nav class="rail-nav" aria-label="Main">
         <ul role="list" class="t-label">
@@ -52,44 +52,92 @@
     </aside>
 
     <main class="content" id="content" tabindex="-1">
-      <section id="home" aria-label="About"><div class="ph large inverse" style="height: 271px">About</div></section>
-      <section id="work" aria-label="Case studies" class="stack-list">
-        <div class="feature">
-          <div class="feature-media ph" style="height: 280px">Zorro · 5 cols</div>
-          <p class="feature-text"><em>Zorro</em> I designed Aviator from scratch, designed Plinko, owned the Ludo and cricket flows, and led two designers on the wallet.</p>
+      <section id="home" class="about on-inverse" aria-label="About" data-reveal>
+        <div class="about-text">
+          <h1 class="hello t-hand">Hi, I’m Satyam</h1>
+          <p class="t-body">I love <em>playing with shapes, forms, types, layouts, Images</em> &amp; create a piece of art from them &amp; feel satisfied. Other than art <em>i’m intrigued by human psychology</em>, why we behave the way we behave. It’s also one of the reason why I started my career as a product designer.</p>
         </div>
-        <div class="feature is-wide">
-          <div class="feature-media ph large" style="height: 274px">Jumbo · 8 cols</div>
-          <p class="feature-text"><em>Jumbo</em> I designed Aviator from scratch, designed Plinko, owned the Ludo and cricket flows, and led two designers on the wallet.</p>
+        <div class="worked-for">
+          <h2 class="t-label">Worked for</h2>
+          <ul role="list" class="logos">
+            <li><img src="../assets/media/home/logo-1.svg" alt="Greptile"></li>
+            <li><img src="../assets/media/home/logo-2.svg" alt="Workers" class="is-small"></li>
+            <li><img src="../assets/media/home/logo-3.svg" alt="Gan.AI" class="is-small"></li>
+            <li><img src="../assets/media/home/logo-4.svg" alt="Jumbo" class="is-small"></li>
+            <li><img src="../assets/media/home/logo-5.svg" alt="Zorro"></li>
+          </ul>
         </div>
-        <div class="feature is-flipped">
-          <div class="feature-media ph" style="height: 260px">Vertera · 5 cols</div>
-          <p class="feature-text"><em>VerteraHealth</em> I designed Aviator from scratch, designed Plinko, owned the Ludo and cricket flows, and led two designers on the wallet.</p>
+        <img src="../assets/media/home/about-divider.svg" alt="" class="about-divider">
+        <picture class="about-badge"><source type="image/avif" srcset="../assets/media/home/about-badge-169.avif 169w, ../assets/media/home/about-badge-338.avif 338w, ../assets/media/home/about-badge-507.avif 507w" sizes="169px"><source type="image/webp" srcset="../assets/media/home/about-badge-169.webp 169w, ../assets/media/home/about-badge-338.webp 338w, ../assets/media/home/about-badge-507.webp 507w" sizes="169px"><img src="../assets/media/home/about-badge-338.webp" width="169" height="259" alt="Satyam’s designer ID badge with his photo" fetchpriority="high" decoding="async" data-resolve></picture>
+      </section>
+
+      <section id="work" class="stack-list" aria-label="Case studies">
+        <article class="feature" data-reveal>
+          <div class="feature-media media project-media">
+            <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><b></b></div><picture><source type="image/avif" srcset="../assets/media/home/zorro-paused-run-335.avif 335w, ../assets/media/home/zorro-paused-run-670.avif 670w, ../assets/media/home/zorro-paused-run-1000.avif 1000w" sizes="(max-width: 719px) 84vw, 335px"><source type="image/webp" srcset="../assets/media/home/zorro-paused-run-335.webp 335w, ../assets/media/home/zorro-paused-run-670.webp 670w, ../assets/media/home/zorro-paused-run-1000.webp 1000w" sizes="(max-width: 719px) 84vw, 335px"><img src="../assets/media/home/zorro-paused-run-670.webp" width="335" height="209" alt="A Zorro test run paused at a login screen, with the activity panel asking for credentials" loading="lazy" decoding="async" data-resolve></picture></div>
+          </div>
+          <p class="feature-text project-text t-body"><em>Zorro</em> I designed Aviator from scratch, designed Plinko, owned the Ludo and cricket flows, and led two designers on the wallet.</p>
+        </article>
+        <article class="feature is-wide" data-reveal>
+          <div class="feature-media media project-media is-wide">
+            <div class="phones"><div class="phone"><picture><source type="image/avif" srcset="../assets/media/home/jumbo-home-88.avif 88w, ../assets/media/home/jumbo-home-176.avif 176w, ../assets/media/home/jumbo-home-264.avif 264w" sizes="95px"><source type="image/webp" srcset="../assets/media/home/jumbo-home-88.webp 88w, ../assets/media/home/jumbo-home-176.webp 176w, ../assets/media/home/jumbo-home-264.webp 264w" sizes="95px"><img src="../assets/media/home/jumbo-home-176.webp" width="88" height="196" alt="Jumbo home screen with featured games and a Ludo tournament card" loading="lazy" decoding="async" data-resolve></picture></div><div class="phone"><picture><source type="image/avif" srcset="../assets/media/home/jumbo-aviator-88.avif 88w, ../assets/media/home/jumbo-aviator-176.avif 176w, ../assets/media/home/jumbo-aviator-264.avif 264w" sizes="95px"><source type="image/webp" srcset="../assets/media/home/jumbo-aviator-88.webp 88w, ../assets/media/home/jumbo-aviator-176.webp 176w, ../assets/media/home/jumbo-aviator-264.webp 264w" sizes="95px"><img src="../assets/media/home/jumbo-aviator-176.webp" width="88" height="196" alt="Aviator mid-round, with the multiplier climbing and the bet controls below" loading="lazy" decoding="async" data-resolve></picture></div><div class="phone"><picture><source type="image/avif" srcset="../assets/media/home/jumbo-wallet-88.avif 88w, ../assets/media/home/jumbo-wallet-176.avif 176w, ../assets/media/home/jumbo-wallet-264.avif 264w" sizes="95px"><source type="image/webp" srcset="../assets/media/home/jumbo-wallet-88.webp 88w, ../assets/media/home/jumbo-wallet-176.webp 176w, ../assets/media/home/jumbo-wallet-264.webp 264w" sizes="95px"><img src="../assets/media/home/jumbo-wallet-176.webp" width="88" height="196" alt="Jumbo wallet showing shopping credits, game tokens and cash winnings" loading="lazy" decoding="async" data-resolve></picture></div></div>
+          </div>
+          <p class="feature-text project-text t-body"><em>Jumbo</em> I designed Aviator from scratch, designed Plinko, owned the Ludo and cricket flows, and led two designers on the wallet.</p>
+        </article>
+        <article class="feature is-flipped" data-reveal>
+          <div class="feature-media media project-media">
+            <div class="phones"><div class="phone"><picture><source type="image/avif" srcset="../assets/media/home/vertera-home-91.avif 91w, ../assets/media/home/vertera-home-182.avif 182w, ../assets/media/home/vertera-home-273.avif 273w" sizes="95px"><source type="image/webp" srcset="../assets/media/home/vertera-home-91.webp 91w, ../assets/media/home/vertera-home-182.webp 182w, ../assets/media/home/vertera-home-273.webp 273w" sizes="95px"><img src="../assets/media/home/vertera-home-182.webp" width="91" height="197" alt="Vertera home with today’s sessions and a learning card about lumbar fusion" loading="lazy" decoding="async" data-resolve></picture></div><div class="phone"><picture><source type="image/avif" srcset="../assets/media/home/vertera-checkin-91.avif 91w, ../assets/media/home/vertera-checkin-182.avif 182w, ../assets/media/home/vertera-checkin-273.avif 273w" sizes="95px"><source type="image/webp" srcset="../assets/media/home/vertera-checkin-91.webp 91w, ../assets/media/home/vertera-checkin-182.webp 182w, ../assets/media/home/vertera-checkin-273.webp 273w" sizes="95px"><img src="../assets/media/home/vertera-checkin-182.webp" width="91" height="197" alt="Daily check-in asking how severe the pain is on a 0 to 10 scale" loading="lazy" decoding="async" data-resolve></picture></div><div class="phone"><picture><source type="image/avif" srcset="../assets/media/home/vertera-track-91.avif 91w, ../assets/media/home/vertera-track-182.avif 182w, ../assets/media/home/vertera-track-273.avif 273w" sizes="95px"><source type="image/webp" srcset="../assets/media/home/vertera-track-91.webp 91w, ../assets/media/home/vertera-track-182.webp 182w, ../assets/media/home/vertera-track-273.webp 273w" sizes="95px"><img src="../assets/media/home/vertera-track-182.webp" width="91" height="197" alt="Track screen with average daily steps and a recommendation" loading="lazy" decoding="async" data-resolve></picture></div></div>
+          </div>
+          <p class="feature-text project-text t-body"><em>VerteraHealth</em> I designed Aviator from scratch, designed Plinko, owned the Ludo and cricket flows, and led two designers on the wallet.</p>
+        </article>
+      </section>
+
+      <section id="process" class="process" aria-labelledby="process-title" data-reveal>
+        <header class="process-head">
+          <p class="kicker">My new design process</p>
+          <h2 class="t-body c-strong" id="process-title">This is how I am solving problems these days</h2>
+          <p class="note t-body">*Of course it’s not linear</p>
+        </header>
+        <ol role="list" class="process-board">
+          <li class="step"><picture><source type="image/avif" srcset="../assets/media/home/process-problem-89.avif 89w, ../assets/media/home/process-problem-178.avif 178w, ../assets/media/home/process-problem-267.avif 267w" sizes="89px"><source type="image/webp" srcset="../assets/media/home/process-problem-89.webp 89w, ../assets/media/home/process-problem-178.webp 178w, ../assets/media/home/process-problem-267.webp 267w" sizes="89px"><img src="../assets/media/home/process-problem-178.webp" width="89" height="42" alt="" loading="lazy" decoding="async" data-resolve></picture><span>Problem</span></li>
+          <li class="step"><picture><source type="image/avif" srcset="../assets/media/home/process-research-88.avif 88w, ../assets/media/home/process-research-176.avif 176w, ../assets/media/home/process-research-264.avif 264w" sizes="88px"><source type="image/webp" srcset="../assets/media/home/process-research-88.webp 88w, ../assets/media/home/process-research-176.webp 176w, ../assets/media/home/process-research-264.webp 264w" sizes="88px"><img src="../assets/media/home/process-research-176.webp" width="88" height="42" alt="" loading="lazy" decoding="async" data-resolve></picture><span>Research</span></li>
+          <li class="step"><picture><source type="image/avif" srcset="../assets/media/home/process-sketch-88.avif 88w, ../assets/media/home/process-sketch-176.avif 176w, ../assets/media/home/process-sketch-264.avif 264w" sizes="88px"><source type="image/webp" srcset="../assets/media/home/process-sketch-88.webp 88w, ../assets/media/home/process-sketch-176.webp 176w, ../assets/media/home/process-sketch-264.webp 264w" sizes="88px"><img src="../assets/media/home/process-sketch-176.webp" width="88" height="43" alt="" loading="lazy" decoding="async" data-resolve></picture><span>Sketch ideas</span></li>
+          <li class="step"><picture><source type="image/avif" srcset="../assets/media/home/process-create-67.avif 67w, ../assets/media/home/process-create-134.avif 134w, ../assets/media/home/process-create-200.avif 200w" sizes="67px"><source type="image/webp" srcset="../assets/media/home/process-create-67.webp 67w, ../assets/media/home/process-create-134.webp 134w, ../assets/media/home/process-create-200.webp 200w" sizes="67px"><img src="../assets/media/home/process-create-134.webp" width="67" height="42" alt="" loading="lazy" decoding="async" data-resolve></picture><span>Create solutions</span></li>
+          <li class="step"><picture><source type="image/avif" srcset="../assets/media/home/process-review-67.avif 67w, ../assets/media/home/process-review-134.avif 134w, ../assets/media/home/process-review-200.avif 200w" sizes="67px"><source type="image/webp" srcset="../assets/media/home/process-review-67.webp 67w, ../assets/media/home/process-review-134.webp 134w, ../assets/media/home/process-review-200.webp 200w" sizes="67px"><img src="../assets/media/home/process-review-134.webp" width="67" height="42" alt="" loading="lazy" decoding="async" data-resolve></picture><span>Review &amp; finalise</span></li>
+          <img src="../assets/media/home/process-arrows.svg" alt="" class="process-arrows">
+          <img src="../assets/media/home/process-arrow-smiley.svg" alt="" class="process-arrow-smiley">
+          <img src="../assets/media/home/process-smiley.svg" alt="" class="process-smiley">
+        </ol>
+      </section>
+
+      <section id="other" class="stack-list" aria-label="Other than design">
+        <article class="note" data-reveal>
+          <div class="note-paper">
+            <picture><source type="image/avif" srcset="../assets/media/home/note-paper-647.avif 647w, ../assets/media/home/note-paper-1294.avif 1294w" sizes="(max-width: 719px) 100vw, 647px"><source type="image/webp" srcset="../assets/media/home/note-paper-647.webp 647w, ../assets/media/home/note-paper-1294.webp 1294w" sizes="(max-width: 719px) 100vw, 647px"><img src="../assets/media/home/note-paper-1294.webp" width="647" height="499" alt="" loading="lazy" decoding="async" data-resolve></picture>
+            <div class="note-body">
+              <h2 class="t-heading">Just a designer</h2>
+              <div class="copy t-body">
+                <p>I love playing with shapes, forms, type, layouts and images until they turn into something that feels like a small piece of art. When that happens, I’m happy.</p>
+                <p>Outside of art, I’m curious about people and why we behave the way we do. That curiosity is a big part of why I became a designer. I like thinking from first principles, questioning the question itself, and breaking a problem down until it’s clear. I really believe <strong>a well-written problem is half solved</strong>.</p>
+                <p>I used to introduce myself as someone into user research, and I’d say design is problem solving. After wearing a few different hats, I see it differently. Design is also about <strong>how people feel</strong>. When someone finishes a task, did we bring them a little joy, or was it just a transaction? Even when I’m not designing for a user, I find joy in making something good out of basic shapes, layouts and colour.</p>
+                <p>So I don’t use a title anymore: not product designer, visual designer or motion designer. I’m a designer who likes to understand problems, solve them, and share some joy along the way. Design is how I practise that.</p>
+                <p>Lately I’ve fallen for interior design too. The light in a kitchen can change the cook’s mood, and with it the whole family’s. Good ventilation and daylight can cut an electricity bill by a lot. I keep collecting references for a dream room I haven’t built yet.</p>
+              </div>
+            </div>
+          </div>
+          <picture class="note-pin"><source type="image/avif" srcset="../assets/media/home/note-pin-50.avif 50w, ../assets/media/home/note-pin-100.avif 100w, ../assets/media/home/note-pin-150.avif 150w" sizes="50px"><source type="image/webp" srcset="../assets/media/home/note-pin-50.webp 50w, ../assets/media/home/note-pin-100.webp 100w, ../assets/media/home/note-pin-150.webp 150w" sizes="50px"><img src="../assets/media/home/note-pin-100.webp" width="50" height="38" alt="" loading="lazy" decoding="async" data-resolve></picture>
+        </article>
+        <div class="photos" data-reveal>
+          <figure class="polaroid" style="--tilt: -2.16deg"><picture><source type="image/avif" srcset="../assets/media/home/photo-calisthenics-158.avif 158w, ../assets/media/home/photo-calisthenics-316.avif 316w, ../assets/media/home/photo-calisthenics-474.avif 474w" sizes="158px"><source type="image/webp" srcset="../assets/media/home/photo-calisthenics-158.webp 158w, ../assets/media/home/photo-calisthenics-316.webp 316w, ../assets/media/home/photo-calisthenics-474.webp 474w" sizes="158px"><img src="../assets/media/home/photo-calisthenics-316.webp" width="158" height="184" alt="Satyam doing a pull-up on an outdoor bar" loading="lazy" decoding="async" data-resolve></picture><figcaption>Calisthenics (250 pull-ups PR)</figcaption></figure>
+          <figure class="polaroid" style="--tilt: 4.84deg"><picture><source type="image/avif" srcset="../assets/media/home/photo-reading-200.avif 200w, ../assets/media/home/photo-reading-400.avif 400w, ../assets/media/home/photo-reading-600.avif 600w" sizes="200px"><source type="image/webp" srcset="../assets/media/home/photo-reading-200.webp 200w, ../assets/media/home/photo-reading-400.webp 400w, ../assets/media/home/photo-reading-600.webp 600w" sizes="200px"><img src="../assets/media/home/photo-reading-400.webp" width="200" height="233" alt="A page of a book on an e-reader, with highlighted lines" loading="lazy" decoding="async" data-resolve></picture><figcaption>Reading</figcaption></figure>
+          <figure class="polaroid" style="--tilt: -3.97deg"><picture><source type="image/avif" srcset="../assets/media/home/photo-writing-136.avif 136w, ../assets/media/home/photo-writing-272.avif 272w, ../assets/media/home/photo-writing-408.avif 408w" sizes="136px"><source type="image/webp" srcset="../assets/media/home/photo-writing-136.webp 136w, ../assets/media/home/photo-writing-272.webp 272w, ../assets/media/home/photo-writing-408.webp 408w" sizes="136px"><img src="../assets/media/home/photo-writing-272.webp" width="136" height="159" alt="A Notion page titled Documentation of My Life" loading="lazy" decoding="async" data-resolve></picture><figcaption>Writing (Notion)</figcaption></figure>
+          <figure class="polaroid" style="--tilt: 2.53deg"><picture><source type="image/avif" srcset="../assets/media/home/photo-running-165.avif 165w, ../assets/media/home/photo-running-330.avif 330w, ../assets/media/home/photo-running-495.avif 495w" sizes="165px"><source type="image/webp" srcset="../assets/media/home/photo-running-165.webp 165w, ../assets/media/home/photo-running-330.webp 330w, ../assets/media/home/photo-running-495.webp 495w" sizes="165px"><img src="../assets/media/home/photo-running-330.webp" width="165" height="191" alt="Satyam and friends holding an I am a finisher banner after a run" loading="lazy" decoding="async" data-resolve></picture><figcaption>Running (sometimes)</figcaption></figure>
         </div>
       </section>
-      <section id="process" aria-label="Design process"><div class="ph" style="height: 196px">Design process</div></section>
-      <section id="other" aria-label="Other than design" class="stack-list"><div class="ph" style="height: 499px">Just a designer</div><div class="ph" style="height: 262px">Photos</div></section>
-      <p><button class="t-label c-muted" data-open="case">Open case study sheet</button> · <button class="t-label c-muted" data-open="swipe">Open swipe file</button></p>
     </main>
   </div>
 
-  <dialog class="sheet" id="case" aria-labelledby="case-title">
-    <header class="sheet-head">
-      <h2 class="t-title" id="case-title">Jumbo <span class="c-muted">: fantasy gaming app</span></h2>
-      <form method="dialog"><button class="close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></form>
-    </header>
-    <div class="sheet-body">
-      <div class="ph" style="height: 440px; border-radius: var(--radius-tile)">Hero media</div>
-      <dl class="facts">
-        <div><dt class="t-label c-muted">About</dt><dd>Jumbo had more games than most players ever found.</dd></div>
-        <div><dt class="t-label c-muted">Downloads</dt><dd class="c-strong tnum">1M+ users</dd></div>
-        <div><dt class="t-label c-muted">Role</dt><dd class="c-strong">Lead designer</dd></div>
-      </dl>
-      <section class="split"><div class="ph" style="height: 370px">Before</div><div class="ph" style="height: 370px">Chosen</div></section>
-    </div>
-  </dialog>
-
-  <dialog class="sheet is-wide" id="swipe" aria-labelledby="swipe-title">
+    <dialog class="sheet is-wide" id="swipe" aria-labelledby="swipe-title">
     <header class="sheet-head"><h2 class="t-label c-strong" id="swipe-title">Swipe file</h2><form method="dialog"><button class="close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></form></header>
     <div class="sheet-body"><div class="masonry"><div class="ph" style="height: 228px"></div><div class="ph" style="height: 228px"></div><div class="ph" style="height: 228px"></div><div class="ph" style="height: 228px"></div><div class="ph" style="height: 161px"></div><div class="ph" style="height: 161px"></div><div class="ph" style="height: 228px"></div></div></div>
   </dialog>
@@ -97,7 +145,6 @@
   <script>
     document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.open).showModal()));
     document.querySelectorAll('.sheet').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
-    if (location.hash === '#case' || location.hash === '#swipe') document.getElementById(location.hash.slice(1)).showModal();
   </script>
 </body>
 </html>

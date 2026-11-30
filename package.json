@@ -1,0 +1,12 @@
+{
+  "name": "iamsatyam",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "images": "node tools/images.mjs",
+    "preview:deploy": "wrangler deploy -c wrangler.preview.jsonc"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}

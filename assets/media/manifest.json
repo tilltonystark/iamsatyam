@@ -1,0 +1,730 @@
+{
+ "home": {
+  "video-card": {
+   "w": 235,
+   "h": 156,
+   "widths": [
+    235,
+    470,
+    480
+   ],
+   "files": [
+    {
+     "file": "video-card-235.avif",
+     "bytes": 6188
+    },
+    {
+     "file": "video-card-235.webp",
+     "bytes": 5788
+    },
+    {
+     "file": "video-card-470.avif",
+     "bytes": 15259
+    },
+    {
+     "file": "video-card-470.webp",
+     "bytes": 15906
+    },
+    {
+     "file": "video-card-480.avif",
+     "bytes": 16067
+    },
+    {
+     "file": "video-card-480.webp",
+     "bytes": 16542
+    }
+   ]
+  },
+  "swipe-cover": {
+   "w": 235,
+   "h": 226,
+   "widths": [
+    235,
+    470,
+    705
+   ],
+   "files": [
+    {
+     "file": "swipe-cover-235.avif",
+     "bytes": 4683
+    },
+    {
+     "file": "swipe-cover-235.webp",
+     "bytes": 13974
+    },
+    {
+     "file": "swipe-cover-470.avif",
+     "bytes": 12574
+    },
+    {
+     "file": "swipe-cover-470.webp",
+     "bytes": 49720
+    },
+    {
+     "file": "swipe-cover-705.avif",
+     "bytes": 24192
+    },
+    {
+     "file": "swipe-cover-705.webp",
+     "bytes": 108064
+    }
+   ]
+  },
+  "about-badge": {
+   "w": 169,
+   "h": 259,
+   "widths": [
+    169,
+    338,
+    507
+   ],
+   "files": [
+    {
+     "file": "about-badge-169.avif",
+     "bytes": 4391
+    },
+    {
+     "file": "about-badge-169.webp",
+     "bytes": 14312
+    },
+    {
+     "file": "about-badge-338.avif",
+     "bytes": 9405
+    },
+    {
+     "file": "about-badge-338.webp",
+     "bytes": 43932
+    },
+    {
+     "file": "about-badge-507.avif",
+     "bytes": 14008
+    },
+    {
+     "file": "about-badge-507.webp",
+     "bytes": 76506
+    }
+   ]
+  },
+  "zorro-paused-run": {
+   "w": 335,
+   "h": 209,
+   "widths": [
+    335,
+    670,
+    1000
+   ],
+   "files": [
+    {
+     "file": "zorro-paused-run-335.avif",
+     "bytes": 3097
+    },
+    {
+     "file": "zorro-paused-run-335.webp",
+     "bytes": 5508
+    },
+    {
+     "file": "zorro-paused-run-670.avif",
+     "bytes": 8654
+    },
+    {
+     "file": "zorro-paused-run-670.webp",
+     "bytes": 16034
+    },
+    {
+     "file": "zorro-paused-run-1000.avif",
+     "bytes": 13500
+    },
+    {
+     "file": "zorro-paused-run-1000.webp",
+     "bytes": 14466
+    }
+   ]
+  },
+  "jumbo-home": {
+   "w": 88,
+   "h": 196,
+   "widths": [
+    88,
+    176,
+    264
+   ],
+   "files": [
+    {
+     "file": "jumbo-home-88.avif",
+     "bytes": 4500
+    },
+    {
+     "file": "jumbo-home-88.webp",
+     "bytes": 4496
+    },
+    {
+     "file": "jumbo-home-176.avif",
+     "bytes": 10765
+    },
+    {
+     "file": "jumbo-home-176.webp",
+     "bytes": 11318
+    },
+    {
+     "file": "jumbo-home-264.avif",
+     "bytes": 17725
+    },
+    {
+     "file": "jumbo-home-264.webp",
+     "bytes": 19212
+    }
+   ]
+  },
+  "jumbo-aviator": {
+   "w": 88,
+   "h": 196,
+   "widths": [
+    88,
+    176,
+    264
+   ],
+   "files": [
+    {
+     "file": "jumbo-aviator-88.avif",
+     "bytes": 2819
+    },
+    {
+     "file": "jumbo-aviator-88.webp",
+     "bytes": 3000
+    },
+    {
+     "file": "jumbo-aviator-176.avif",
+     "bytes": 6219
+    },
+    {
+     "file": "jumbo-aviator-176.webp",
+     "bytes": 7286
+    },
+    {
+     "file": "jumbo-aviator-264.avif",
+     "bytes": 10299
+    },
+    {
+     "file": "jumbo-aviator-264.webp",
+     "bytes": 12574
+    }
+   ]
+  },
+  "jumbo-wallet": {
+   "w": 88,
+   "h": 196,
+   "widths": [
+    88,
+    176,
+    264
+   ],
+   "files": [
+    {
+     "file": "jumbo-wallet-88.avif",
+     "bytes": 3526
+    },
+    {
+     "file": "jumbo-wallet-88.webp",
+     "bytes": 3842
+    },
+    {
+     "file": "jumbo-wallet-176.avif",
+     "bytes": 8716
+    },
+    {
+     "file": "jumbo-wallet-176.webp",
+     "bytes": 9902
+    },
+    {
+     "file": "jumbo-wallet-264.avif",
+     "bytes": 14180
+    },
+    {
+     "file": "jumbo-wallet-264.webp",
+     "bytes": 17104
+    }
+   ]
+  },
+  "vertera-home": {
+   "w": 91,
+   "h": 197,
+   "widths": [
+    91,
+    182,
+    273
+   ],
+   "files": [
+    {
+     "file": "vertera-home-91.avif",
+     "bytes": 2364
+    },
+    {
+     "file": "vertera-home-91.webp",
+     "bytes": 2566
+    },
+    {
+     "file": "vertera-home-182.avif",
+     "bytes": 6040
+    },
+    {
+     "file": "vertera-home-182.webp",
+     "bytes": 7190
+    },
+    {
+     "file": "vertera-home-273.avif",
+     "bytes": 10322
+    },
+    {
+     "file": "vertera-home-273.webp",
+     "bytes": 12364
+    }
+   ]
+  },
+  "vertera-checkin": {
+   "w": 91,
+   "h": 197,
+   "widths": [
+    91,
+    182,
+    273
+   ],
+   "files": [
+    {
+     "file": "vertera-checkin-91.avif",
+     "bytes": 2095
+    },
+    {
+     "file": "vertera-checkin-91.webp",
+     "bytes": 2290
+    },
+    {
+     "file": "vertera-checkin-182.avif",
+     "bytes": 5214
+    },
+    {
+     "file": "vertera-checkin-182.webp",
+     "bytes": 6312
+    },
+    {
+     "file": "vertera-checkin-273.avif",
+     "bytes": 8967
+    },
+    {
+     "file": "vertera-checkin-273.webp",
+     "bytes": 11102
+    }
+   ]
+  },
+  "vertera-track": {
+   "w": 91,
+   "h": 197,
+   "widths": [
+    91,
+    182,
+    273
+   ],
+   "files": [
+    {
+     "file": "vertera-track-91.avif",
+     "bytes": 2130
+    },
+    {
+     "file": "vertera-track-91.webp",
+     "bytes": 2426
+    },
+    {
+     "file": "vertera-track-182.avif",
+     "bytes": 5087
+    },
+    {
+     "file": "vertera-track-182.webp",
+     "bytes": 6632
+    },
+    {
+     "file": "vertera-track-273.avif",
+     "bytes": 8599
+    },
+    {
+     "file": "vertera-track-273.webp",
+     "bytes": 11332
+    }
+   ]
+  },
+  "process-problem": {
+   "w": 89,
+   "h": 42,
+   "widths": [
+    89,
+    178,
+    267
+   ],
+   "files": [
+    {
+     "file": "process-problem-89.avif",
+     "bytes": 1381
+    },
+    {
+     "file": "process-problem-89.webp",
+     "bytes": 2574
+    },
+    {
+     "file": "process-problem-178.avif",
+     "bytes": 2111
+    },
+    {
+     "file": "process-problem-178.webp",
+     "bytes": 6446
+    },
+    {
+     "file": "process-problem-267.avif",
+     "bytes": 2765
+    },
+    {
+     "file": "process-problem-267.webp",
+     "bytes": 10234
+    }
+   ]
+  },
+  "process-research": {
+   "w": 88,
+   "h": 42,
+   "widths": [
+    88,
+    176,
+    264
+   ],
+   "files": [
+    {
+     "file": "process-research-88.avif",
+     "bytes": 1739
+    },
+    {
+     "file": "process-research-88.webp",
+     "bytes": 3330
+    },
+    {
+     "file": "process-research-176.avif",
+     "bytes": 3096
+    },
+    {
+     "file": "process-research-176.webp",
+     "bytes": 7904
+    },
+    {
+     "file": "process-research-264.avif",
+     "bytes": 4318
+    },
+    {
+     "file": "process-research-264.webp",
+     "bytes": 12824
+    }
+   ]
+  },
+  "process-sketch": {
+   "w": 88,
+   "h": 43,
+   "widths": [
+    88,
+    176,
+    264
+   ],
+   "files": [
+    {
+     "file": "process-sketch-88.avif",
+     "bytes": 1334
+    },
+    {
+     "file": "process-sketch-88.webp",
+     "bytes": 2314
+    },
+    {
+     "file": "process-sketch-176.avif",
+     "bytes": 2351
+    },
+    {
+     "file": "process-sketch-176.webp",
+     "bytes": 6174
+    },
+    {
+     "file": "process-sketch-264.avif",
+     "bytes": 3474
+    },
+    {
+     "file": "process-sketch-264.webp",
+     "bytes": 10420
+    }
+   ]
+  },
+  "process-create": {
+   "w": 67,
+   "h": 42,
+   "widths": [
+    67,
+    134,
+    200
+   ],
+   "files": [
+    {
+     "file": "process-create-67.avif",
+     "bytes": 926
+    },
+    {
+     "file": "process-create-67.webp",
+     "bytes": 1370
+    },
+    {
+     "file": "process-create-134.avif",
+     "bytes": 1350
+    },
+    {
+     "file": "process-create-134.webp",
+     "bytes": 3124
+    },
+    {
+     "file": "process-create-200.avif",
+     "bytes": 1557
+    },
+    {
+     "file": "process-create-200.webp",
+     "bytes": 4798
+    }
+   ]
+  },
+  "process-review": {
+   "w": 67,
+   "h": 42,
+   "widths": [
+    67,
+    134,
+    200
+   ],
+   "files": [
+    {
+     "file": "process-review-67.avif",
+     "bytes": 1203
+    },
+    {
+     "file": "process-review-67.webp",
+     "bytes": 2032
+    },
+    {
+     "file": "process-review-134.avif",
+     "bytes": 1781
+    },
+    {
+     "file": "process-review-134.webp",
+     "bytes": 4512
+    },
+    {
+     "file": "process-review-200.avif",
+     "bytes": 2278
+    },
+    {
+     "file": "process-review-200.webp",
+     "bytes": 5816
+    }
+   ]
+  },
+  "note-paper": {
+   "w": 647,
+   "h": 499,
+   "widths": [
+    647,
+    1294
+   ],
+   "files": [
+    {
+     "file": "note-paper-647.avif",
+     "bytes": 16098
+    },
+    {
+     "file": "note-paper-647.webp",
+     "bytes": 22870
+    },
+    {
+     "file": "note-paper-1294.avif",
+     "bytes": 38114
+    },
+    {
+     "file": "note-paper-1294.webp",
+     "bytes": 63276
+    }
+   ]
+  },
+  "note-pin": {
+   "w": 50,
+   "h": 38,
+   "widths": [
+    50,
+    100,
+    150
+   ],
+   "files": [
+    {
+     "file": "note-pin-50.avif",
+     "bytes": 826
+    },
+    {
+     "file": "note-pin-50.webp",
+     "bytes": 1044
+    },
+    {
+     "file": "note-pin-100.avif",
+     "bytes": 1157
+    },
+    {
+     "file": "note-pin-100.webp",
+     "bytes": 2840
+    },
+    {
+     "file": "note-pin-150.avif",
+     "bytes": 1506
+    },
+    {
+     "file": "note-pin-150.webp",
+     "bytes": 5006
+    }
+   ]
+  },
+  "photo-calisthenics": {
+   "w": 158,
+   "h": 184,
+   "widths": [
+    158,
+    316,
+    474
+   ],
+   "files": [
+    {
+     "file": "photo-calisthenics-158.avif",
+     "bytes": 12175
+    },
+    {
+     "file": "photo-calisthenics-158.webp",
+     "bytes": 11534
+    },
+    {
+     "file": "photo-calisthenics-316.avif",
+     "bytes": 49333
+    },
+    {
+     "file": "photo-calisthenics-316.webp",
+     "bytes": 48630
+    },
+    {
+     "file": "photo-calisthenics-474.avif",
+     "bytes": 105803
+    },
+    {
+     "file": "photo-calisthenics-474.webp",
+     "bytes": 107326
+    }
+   ]
+  },
+  "photo-reading": {
+   "w": 200,
+   "h": 233,
+   "widths": [
+    200,
+    400,
+    600
+   ],
+   "files": [
+    {
+     "file": "photo-reading-200.avif",
+     "bytes": 5676
+    },
+    {
+     "file": "photo-reading-200.webp",
+     "bytes": 6716
+    },
+    {
+     "file": "photo-reading-400.avif",
+     "bytes": 14006
+    },
+    {
+     "file": "photo-reading-400.webp",
+     "bytes": 16652
+    },
+    {
+     "file": "photo-reading-600.avif",
+     "bytes": 20519
+    },
+    {
+     "file": "photo-reading-600.webp",
+     "bytes": 25302
+    }
+   ]
+  },
+  "photo-writing": {
+   "w": 136,
+   "h": 159,
+   "widths": [
+    136,
+    272,
+    408
+   ],
+   "files": [
+    {
+     "file": "photo-writing-136.avif",
+     "bytes": 2333
+    },
+    {
+     "file": "photo-writing-136.webp",
+     "bytes": 2194
+    },
+    {
+     "file": "photo-writing-272.avif",
+     "bytes": 5635
+    },
+    {
+     "file": "photo-writing-272.webp",
+     "bytes": 6008
+    },
+    {
+     "file": "photo-writing-408.avif",
+     "bytes": 8913
+    },
+    {
+     "file": "photo-writing-408.webp",
+     "bytes": 9962
+    }
+   ]
+  },
+  "photo-running": {
+   "w": 165,
+   "h": 191,
+   "widths": [
+    165,
+    330,
+    495
+   ],
+   "files": [
+    {
+     "file": "photo-running-165.avif",
+     "bytes": 8541
+    },
+    {
+     "file": "photo-running-165.webp",
+     "bytes": 8338
+    },
+    {
+     "file": "photo-running-330.avif",
+     "bytes": 21833
+    },
+    {
+     "file": "photo-running-330.webp",
+     "bytes": 22578
+    },
+    {
+     "file": "photo-running-495.avif",
+     "bytes": 35262
+    },
+    {
+     "file": "photo-running-495.webp",
+     "bytes": 38680
+    }
+   ]
+  }
+ }
+}

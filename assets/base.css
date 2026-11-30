@@ -61,7 +61,7 @@ img, picture, video, svg, canvas { display: block; max-width: 100%; height: auto
 input, button, textarea, select { font: inherit; letter-spacing: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
 a { color: inherit; text-decoration: none; }
-ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+:where(ul[role="list"], ol[role="list"]) { list-style: none; padding: 0; } /* :where keeps this weaker than any component class */
 p, li, figcaption, dd { text-wrap: pretty; max-width: var(--measure); }
 h1, h2, h3, h4 { text-wrap: balance; font: inherit; }
 ::selection { background: var(--bg-action); color: var(--text-on-action); }

@@ -15,6 +15,8 @@
   --grey-50: #f4f4f4;
   --grey-100: #ededed;
   --grey-200: #e0e0e0;
+  --grey-400: #a3a3a3;   /* muted text on the dark About card: 4.7:1 on --bg-inverse */
+  --grey-450: #848484;   /* logos and lines on the dark card (graphics: 3.1:1) */
   --grey-500: #707070;   /* Figma used #8e8e8e here; darkened to pass 4.5:1 on the page */
   --grey-600: #646464;
   --grey-700: #424242;
@@ -122,12 +124,15 @@
   --radius-large: var(--r-12);  /* About card, full-width media card */
   --radius-device: var(--r-12); /* phone bezel */
   --radius-pill: var(--r-full); /* chips, close button */
+  --bezel: 3px;                 /* phone frame, homepage size */
+  --bezel-lg: 7px;              /* phone frame, case study size */
 
   /* ELEVATION: layered, so shadows read as physical */
   --shadow-photo: 0 0 0 .5px var(--black-a5), 0 4px 4px -2px rgb(0 0 0 / .1);   /* polaroids, app icons */
   --shadow-card: 0 0 1px rgb(0 0 0 / .31), 0 5px 6px -4px rgb(0 0 0 / .12);     /* pinned note card */
   --shadow-screen: 0 1px 3px var(--black-a8), 0 24px 60px -32px rgb(0 0 0 / .35); /* loose screenshots */
-  --shadow-device: 0 2px 6px rgb(0 0 0 / .12), 0 30px 60px -30px rgb(0 0 0 / .45); /* phones */
+  --shadow-device: 0 2px 6px rgb(0 0 0 / .12), 0 30px 60px -30px rgb(0 0 0 / .45); /* phones, case study size */
+  --shadow-device-sm: 0 1px 3px rgb(0 0 0 / .12), 0 14px 28px -14px rgb(0 0 0 / .45); /* phones, homepage size (half) */
   --shadow-highlight: inset 0 1px 1px rgb(255 255 255 / .25);                    /* close button */
 
   /* LAYOUT, read from the Figma layout grid: 12 columns, 12 gutter, 24 margin, at 1024.
@@ -161,4 +166,13 @@
 
   /* Light only for now (decided 2026-11-30). */
   color-scheme: light;
+}
+
+/* On the dark About card the same four text roles map to light greys. Never a fifth role. */
+.on-inverse {
+  --text-strong: var(--grey-0);
+  --text-body: var(--grey-200);
+  --text-muted: var(--grey-400);
+  --text-faint: var(--grey-450);
+  color: var(--text-muted);
 }

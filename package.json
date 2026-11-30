@@ -5,7 +5,8 @@
   "scripts": {
     "images": "node tools/images.mjs",
     "preview:deploy": "wrangler deploy -c wrangler.preview.jsonc",
-    "qa": "node tools/qa.mjs"
+    "qa": "node tools/qa.mjs",
+    "swipe": "node tools/swipe-file.mjs"
   },
   "devDependencies": {
     "sharp": "^0.34.0",

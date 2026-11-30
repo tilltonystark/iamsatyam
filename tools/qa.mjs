@@ -1,3 +1,4 @@
+const BASE = process.env.QA_BASE || 'http://127.0.0.1:4186'; // another checkout can run on its own port
 // Homepage QA. Run with the local server up (python3 -m http.server 4186 --bind 127.0.0.1): npm run qa
 // Checks at 1600 / 1440 / 1024 / 800 / 390 (phone): sideways overflow, sections overlapping, every gap between
 // sections, polaroid spacing and bottom bleed, images loaded, clipped text, nav dot position, JS errors.
@@ -98,21 +99,52 @@ const checkCaseStudies = async (frame, expectedWidth) => {
     await frame.waitForFunction(selector => !document.querySelector(selector).open, {}, selector);
   }
 };
+// Swipe file sheet: 4/3/2 columns, every image loads, motions resolve and play, filters hide the rest, no sideways overflow.
+const checkSwipe = async (frame, label, cols) => {
+  await frame.click('[data-open="swipe"]');
+  await frame.waitForFunction(() => document.getElementById('swipe').open);
+  const r = await frame.evaluate(async () => {
+    const body = document.querySelector('#swipe .swipe-body');
+    for (let y = 0; y <= body.scrollHeight; y += 300) { body.scrollTop = y; await new Promise(r => setTimeout(r, 60)); }
+    await new Promise(r => setTimeout(r, 1500));
+    const items = [...document.querySelectorAll('#swipe .swipe-item')];
+    const lefts = new Set(items.map(i => Math.round(i.getBoundingClientRect().left)));
+    const imgs = [...document.querySelectorAll('#swipe img')];
+    const motions = document.querySelectorAll('#swipe [data-motion]').length;
+    const ready = document.querySelectorAll('#swipe .motion-stage.is-ready').length;
+    document.querySelector('#swipe .swipe-chip[data-filter="motion"]').click();
+    const shown = items.filter(i => !i.hidden).length;
+    document.querySelector('#swipe .swipe-chip[data-filter="all"]').click();
+    return { cols: lefts.size, broken: imgs.filter(i => !i.complete || !i.naturalWidth).length, motions, ready, shown,
+      overflow: body.scrollWidth > body.clientWidth + 1 };
+  });
+  const bad = [];
+  if (r.cols !== cols) bad.push(`${r.cols} columns, want ${cols}`);
+  if (r.broken) bad.push(`${r.broken} images not loaded`);
+  if (r.ready !== r.motions) bad.push(`${r.ready}/${r.motions} motions ready`);
+  if (r.shown !== r.motions) bad.push(`Motion filter shows ${r.shown}`);
+  if (r.overflow) bad.push('sideways overflow');
+  await frame.click('#swipe .close');
+  await frame.waitForFunction(() => !document.getElementById('swipe').open);
+  return `${label} swipe file: ${bad.length ? 'FAIL ' + bad.join('; ') : 'OK'}`;
+};
 for (const w of [1600, 1440, 1024, 800]) {
   await p.setViewport({ width: w, height: 900 });
-  await p.goto('http://127.0.0.1:4186/v2/', { waitUntil: 'networkidle0' });
+  await p.goto(`${BASE}/v2/`, { waitUntil: 'networkidle0' });
   console.log(await check(p.mainFrame(), w + 'px'));
   const sheetWidth = { 1600: 1173, 1440: 1173, 1024: 834, 800: 752 }[w];
   if (sheetWidth) {
     await checkCaseStudies(p.mainFrame(), sheetWidth);
     console.log(`${w}px case studies: OK (${sheetWidth}px sheet)`);
   }
+  console.log(await checkSwipe(p.mainFrame(), w + 'px', w < 900 ? 3 : 4));
 }
-await p.setViewport({ width: 500, height: 900 }); await p.goto('http://127.0.0.1:4186/notes/phone-frame.html', { waitUntil: 'networkidle0' }); await new Promise(r => setTimeout(r, 800));
+await p.setViewport({ width: 500, height: 900 }); await p.goto(`${BASE}/notes/phone-frame.html`, { waitUntil: 'networkidle0' }); await new Promise(r => setTimeout(r, 800));
 console.log(await check(p.frames()[1], '390px phone'));
 await checkCaseStudies(p.frames()[1], 390);
 console.log('390px case studies: OK');
-await p.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 }); await p.goto('http://127.0.0.1:4186/v2/', { waitUntil: 'networkidle0' });
+console.log(await checkSwipe(p.frames()[1], '390px phone', 2));
+await p.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 }); await p.goto(`${BASE}/v2/`, { waitUntil: 'networkidle0' });
 await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 300) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } document.querySelector('.note-paper').scrollIntoView({ block: 'center' }); }); await new Promise(r => setTimeout(r, 600));
 await p.screenshot({ path: S + '/qa-1440.png' });
 console.log('errors:', errs.length ? errs.join('\n') : 'none');

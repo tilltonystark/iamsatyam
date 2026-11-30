@@ -1,0 +1,71 @@
+{
+  "v": 2,
+  "project": "Buildojo Admission Step Animation",
+  "motion": "Kick off",
+  "step": 5,
+  "artboard": "Desktop",
+  "fps": 60,
+  "scale": 3,
+  "size": {
+    "W": 564,
+    "H": 488
+  },
+  "duration": 12,
+  "card": {
+    "id": "v5",
+    "offset": 2.4,
+    "enabled": true,
+    "len": 12,
+    "keys": [
+      0.35,
+      0.8,
+      1.75,
+      2.6,
+      3.8,
+      4.35,
+      4.7,
+      6.05,
+      7.3,
+      7.6,
+      9,
+      11
+    ],
+    "layers": {
+      "0.2.6": {
+        "sa": 0.6,
+        "d": 0,
+        "sp": 1,
+        "k": {
+          "s": [
+            [
+              0.6,
+              85,
+              "back"
+            ],
+            [
+              1.1,
+              100,
+              "back"
+            ]
+          ],
+          "o": [
+            [
+              0.6,
+              0,
+              "out"
+            ],
+            [
+              1.1,
+              100,
+              "out"
+            ]
+          ]
+        },
+        "own": {
+          "t": "scale(1)",
+          "o": 1
+        }
+      }
+    }
+  }
+}

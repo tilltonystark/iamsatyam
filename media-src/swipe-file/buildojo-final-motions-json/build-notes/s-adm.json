@@ -1,0 +1,4 @@
+{"html":"/mnt/project-files/motion/buildojo-brandbook/admission-section/render.html","root":"#pg","duration":47.9,"viewport":{"width":1440,"height":916},"size":{"W":1440,"H":916},
+"motion":"Admission section (steps 01-05 synced to cards)","project":"Buildojo website","figma":"FOhOWYIzAqRrjDugjkc2OM 155:5962",
+"source":"motion/buildojo-brandbook/admission-section/admission-section.html (preview https://claude.ai/artifact/93dJ5VZ7EGUNhWuzMgebGw)",
+"notes":"Step list on the left advances when each card story on the right ends. Card ends END=[9.9,10,7,9.6,9.9] s plus a 0.3 s hand-off; loop 47.9 s. Card internals are included as tracks under the card paths.","out":"out/buildojo-admission-section.timeline.json"}

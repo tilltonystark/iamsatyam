@@ -1,0 +1,5 @@
+{"html":"/tmp/claude-0/-home-claude/bcabc21c-a7d3-5c6d-a505-8e2d0eefec75/scratchpad/j/cta.html","query":"?t=0","root":".cta","duration":11.12,"seek":"(t=>{const d=window.__d,svg=document.querySelector('.art svg'),dur=d.active.dur;d.seek(Math.min(t,dur));const f=Math.min(1,Math.max(0,(t-dur-2.4)/0.6));svg.style.opacity=f>0?String(1-f*f*(3-2*f)):'';})",
+"viewport":{"width":1440,"height":900},"size":{"W":1440,"H":"auto (art is 2:1 of section width)"},
+"motion":"Final CTA: Still deciding? Talk to us (dojo sketch)","project":"Buildojo website","figma":"FOhOWYIzAqRrjDugjkc2OM 395:57912",
+"source":"motion/buildojo-brandbook/dojo-crane/cta/buildojo-cta.html (preview https://claude.ai/artifact/BcC8dy7sbiNuByGG54RSQc)",
+"notes":"Dojo line drawing sketches itself in (sketch variant, ~8.12 s), holds 2.4 s, fades out over 0.6 s, loops. Copy and button are static. Stroke drawing is stored as stroke-dashoffset keys.","out":"out/buildojo-cta-dojo-sketch.timeline.json"}

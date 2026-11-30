@@ -19,10 +19,10 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 | Swipe file card and homepage spacing | Shorter Figma card with updated book artwork. Homepage sections and the gap above the polaroids use 44px. | `v2/index.html`, `assets/home.css` |
 | Case studies in sheets (Jumbo, Zorro, Vertera) | Each cover opens a sheet that grows from 834px at the Figma reference to about 1173px at the site cap. Titles scroll and the 32px dismiss control stays pinned. Copy is still Figma placeholder. | `v2/index.html`, `assets/case-studies.css`, `assets/case-studies.js`. Figma 284:70529, 302:94878, 284:76114 |
 | Keyboard focus | Inset outlines on v2 controls, covers, and scroll regions. Sidebar links use underlines. | `assets/base.css`, `assets/layout.css` |
-| Swipe file sheet (filter chips + 4-column grid) | ⬜ Next. The sidebar card opens an empty placeholder sheet | Figma 302:77062 |
+| Swipe file sheet (filter chips + 4-column grid) | Layout built: centred title, filter chips (All/App/Web/Dashboard/Graphic/Motion), 4/3/2-column grid, tiles fill the column width and keep the media's height. 30 Figma images (exported at 4×, AVIF/WebP up to 1600px for the coming preview) and 8 Buildojo motions that autoplay once loaded. **Click-to-preview not built yet (Satyam will define it). Captions are placeholders.** | `tools/swipe-file.mjs` (`npm run swipe`), `assets/swipe-file.css`, `assets/swipe-file.js`, `media-src/swipe-file/`. Figma 302:77062 (layout), 322:21609 (media) |
 | Launch: v2 at `/` on iamsatyam.com | ⬜ Only when Satyam approves | |
 
-**Waiting on Satyam:** real copy for every section; the video for the hidden sidebar video card (`.card-video`, has `hidden`); the final "Worked for" logos (W = Workers is confirmed; Satyam will update the others, and the last one's alt text "Zorro" is a guess); a Figma Hand font file if he wants it instead of Shantell Sans.
+**Waiting on Satyam:** real copy for every section; the video for the hidden sidebar video card (`.card-video`, has `hidden`); the final "Worked for" logos (W = Workers is confirmed; Satyam will update the others, and the last one's alt text "Zorro" is a guess); a Figma Hand font file if he wants it instead of Shantell Sans; swipe file captions; the source files for the other motions (admission section, dojo crane, CTA sketch, Vizually services) since their JSON only holds keyframes, not the artwork; whether `morphogenesis-2k.mp4` (46MB) belongs in the swipe file.
 
 ## Run, preview, deploy
 
@@ -47,7 +47,7 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 - Don't add visible explanatory or decorative text the design doesn't have.
 - Motion: v1's blur-in reveal and image-resolve stay; every animation has a `prefers-reduced-motion` path; animate transform/opacity/small blur only.
 - Images: export from Figma at 3× into `media-src/<page>/`, add an entry in `tools/images.mjs` (slot size, crop, profile), run `npm run images`, use `<picture>` with AVIF then WebP, `srcset` w-descriptors, real `width`/`height`, lazy below the fold. Copy SVGs to `assets/media/<page>/` as they are.
-- **QA before saying done, every time:** run `npm run qa` (local server up). It checks overflow, overlaps, every section gap against Figma, images, clipped text, the nav and JS errors at 1600/1440/1024/800/390. Then look at the screenshot. A change to one block can break the spacing of its neighbours: re-measure the whole page, not just the property you changed. Extend `tools/qa.mjs` when you add a section.
+- **QA before saying done, every time:** run `npm run qa` (local server up). It checks overflow, overlaps, every section gap against Figma, images, clipped text, the nav and JS errors at 1600/1440/1024/800/390. Then look at the screenshot. A change to one block can break the spacing of its neighbours: re-measure the whole page, not just the property you changed. Extend `tools/qa.mjs` when you add a section. Another checkout on a different port: `QA_BASE=http://127.0.0.1:4187 npm run qa`.
 
 ## Gotchas already hit (don't repeat)
 
@@ -58,4 +58,5 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 - Figma exports: layers using "linear burn" turn black on a transparent background (export with the card colour). Check for hidden fills: the pin layer's hidden fill was a grey box; use the visible fill's raw image. Node SVG exports can include canvas junk; prefer the clean `svgAssets` from `get_design_context`.
 - Figma "luminosity" blends: do them in CSS (`mix-blend-mode: luminosity` + opacity), not baked into the image.
 - Figma is drawn at 1024 but the page is fluid to 1440: fixed Figma widths look cramped when wide. Scale with the column instead (About text = space left of the badge; the gallery uses `--u = 100cqi / 647`).
+- Swipe file motions are **not Lottie**: they're Motion Studio v2 exports (artwork HTML + linear keyframes for opacity/scale/x/y/rotate, layer paths counted from the stage). Only exports with `art.cards[].html` can play; `vizually.motion-timeline/1` and per-card exports need their source HTML. Their fonts (Geist, Geist Mono, Faculty Glyphic) are self-hosted in `assets/fonts/motion/` as part of the artwork, not the UI.
 - Flex items with a fixed tiny width (the 2px dots) need `flex: none` or they shrink to 0.

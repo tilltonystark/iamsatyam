@@ -12,6 +12,7 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 | Layout and grid | ✅ Done | `assets/base.css`, `assets/layout.css`, `notes/layout.html` |
 | Sidebar: greeting + local time, visitor count, nav with sliding dot | ✅ Done | `assets/rail.js`, `worker.js` |
 | Homepage, all sections with real images | ✅ Done, **copy is still Figma placeholder** | `v2/index.html`, `assets/home.css`, `assets/motion.js` |
+| Default desktop cursor | Phosphor navigation arrow with a tip-aligned hotspot | `assets/base.css`, `assets/icons/navigation-cursor.svg` |
 | Image pipeline | ✅ Done | `tools/images.mjs`, `media-src/`, `assets/media/` |
 | Case studies in sheets (Jumbo, Zorro, Vertera) | ⬜ **Next.** Project rows on the homepage aren't clickable until these exist | Figma 284:70529, 302:94878, 284:76114 |
 | Swipe file sheet (filter chips + 4-column grid) | ⬜ After that. The sidebar card opens an empty placeholder sheet | Figma 302:77062 |

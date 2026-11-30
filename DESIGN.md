@@ -31,7 +31,7 @@ Faint is #707070, not Figma's #8e8e8e, because #8e8e8e reads at 3.1:1 and fails 
 | Title | `--type-title` + `--track-title` | Case study and page titles. One per view. |
 | Heading | `--type-heading` + `--track-heading` | Section headings, card headings, "Just a designer". |
 | Body | `--type-body` + `--track-body` | Every paragraph, caption, chip, fact value, swipe tile name. |
-| Label | `--type-label` + `--track-label`, uppercase | Nav, fact names (About, Role), Before / Explored / Chosen, "Worked for". |
+| Label | `--type-label` + `--track-label`, uppercase | Fact names (About, Role), Before / Explored / Chosen, "Worked for". |
 
 - Emphasis inside body: `--weight-emphasis` for names (Zorro, Jumbo), `--weight-strong` for a key phrase. Never a size change.
 - Nothing renders below 11px. Figma's 9 and 10px captions become Label or Body.
@@ -68,7 +68,7 @@ Read from the Figma layout grid: 12 columns, 12px gutter, 24px margin at 1024, r
 - The content column is a `subgrid`, so blocks snap to the page columns: project media spans 5, its text spans 3 (`.feature`, `.is-flipped`, `.is-wide`).
 - Case studies open in a native `<dialog class="sheet">`. They match the 834px Figma sheet at a 1024px viewport and grow proportionally to about 1173px at the 1440px site cap. Media and fact columns fill the available grid, while prose keeps the site's reading measure. The swipe file uses the `.is-wide` sheet. On phones, sheets open from the bottom.
 - Sidebar: sticky at full height; the meta row (greeting, the visitor's local time, visitor count) at the top, the nav pinned 24px from the left and bottom. Under 660px tall, `.rail-optional` (the video card) steps aside so the nav never leaves the screen.
-- Nav colours: muted, body on hover, strong when active. The colour change gives the hover feedback with no layout shift, which a weight change would cause.
+- Nav uses sentence case and the standard 13px Inter size. Links use weight 425 and muted ink by default, body ink on hover, and weight 600 with strong ink when active.
 - Visitor count: `worker.js` (Cloudflare Durable Object) counts each browser once and adds 800. `assets/rail.js` hides the count if the API is unreachable.
 - The page ends where the content ends: `.page` clips anything hanging past the bottom (the polaroids run ~20px off, as in Figma) and the page doesn't bounce past its ends. The hairline page edges are fixed to the screen, so they never break while scrolling.
 - Check against Figma: add `?grid` to any page URL, or press Shift+G, to overlay the grid.

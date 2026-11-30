@@ -94,13 +94,15 @@
   --type-title: var(--weight-semibold) var(--size-28) / 32px var(--font);   /* case study title, page title */
   --type-heading: var(--weight-semibold) var(--size-18) / 24px var(--font); /* section heading, "Just a designer" */
   --type-body: var(--weight-regular) var(--size-13) / 1.5 var(--font);      /* every paragraph, caption, chip, fact */
-  --type-label: var(--weight-medium) var(--size-11) / 16px var(--font);     /* uppercase: nav, fact names, Before/Chosen */
+  --type-label: var(--weight-medium) var(--size-11) / 16px var(--font);     /* uppercase: fact names, Before/Chosen */
   --track-title: -.024em;
   --track-heading: -.03em;
   --track-body: -.013em;
   --track-label: .06em;   /* uppercase needs air */
   --weight-emphasis: var(--weight-medium);
   --weight-strong: var(--weight-semibold);
+  --size-nav: var(--size-13);
+  --weight-nav: 425;
 
   /* SPACE */
   --gap-hair: var(--px-2);      /* title + subtitle pairs */

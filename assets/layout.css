@@ -54,10 +54,10 @@ html { overscroll-behavior-y: none; }
    slides to whichever item becomes active. Muted → body on hover → strong when active. */
 .rail-nav { position: relative; padding-top: var(--gap-list); }
 .rail-nav ul { display: flex; flex-direction: column; gap: var(--px-6); }
-.rail-nav .t-label { text-transform: none; }
-.rail-nav a { display: inline-block; color: var(--text-muted); transition: color var(--dur-hover) ease; }
+.rail-nav .t-label { font-size: var(--size-nav); text-transform: none; }
+.rail-nav a { display: inline-block; color: var(--text-muted); font-weight: var(--weight-nav); transition: color var(--dur-hover) ease; }
 .rail-nav a:focus-visible { outline: none; text-decoration: underline; }
-.rail-nav a[aria-current] { color: var(--text-strong); }
+.rail-nav a[aria-current] { color: var(--text-strong); font-weight: var(--weight-strong); }
 @media (hover: hover) and (pointer: fine) {
   .rail-nav a:hover { color: var(--text-body); }
   .rail-nav a[aria-current]:hover { color: var(--text-strong); }

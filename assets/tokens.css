@@ -94,8 +94,8 @@
   --font-hand: var(--family-hand);
   --type-title: var(--weight-semibold) var(--size-28) / 32px var(--font);   /* case study title, page title */
   --type-heading: var(--weight-semibold) var(--size-18) / 24px var(--font); /* section heading, "Just a designer" */
-  --type-body: var(--weight-regular) var(--size-13) / 1.5 var(--font);      /* every paragraph, caption, chip, fact */
-  --type-label: var(--weight-medium) var(--size-11) / 16px var(--font);     /* uppercase: fact names, Before/Chosen */
+  --type-body: var(--weight-regular) var(--size-15) / 1.5 var(--font);      /* every paragraph, caption, chip, fact (13 → 15 on 2026-12-01: text read too small) */
+  --type-label: var(--weight-medium) var(--size-13) / 18px var(--font);     /* uppercase: fact names, Before/Chosen (11 → 13 with the body bump) */
   --track-title: -.024em;
   --track-heading: -.03em;
   --track-body: -.013em;
@@ -166,7 +166,8 @@
   --dur-press: 150ms;    /* :active scale(.96) */
   --dur-hover: 150ms;    /* colour, shadow */
   --dur-pop: 200ms;      /* tooltips, the speech bubble */
-  --dur-move: 280ms;     /* something on screen moving to a new place: the nav dot */
+  --dur-move: 280ms;     /* something on screen moving to a new place */
+  --dur-follow: 160ms;   /* the nav dot following the scroll: quick, still eased */
   --dur-sheet: 240ms;    /* case study opening, with its overlay */
   --dur-sheet-out: 180ms;
   --dur-reveal: 700ms;   /* scroll reveal, kept from v1 */

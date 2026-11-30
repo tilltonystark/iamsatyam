@@ -58,7 +58,7 @@ async function visitors() {
   } catch { /* offline or local preview without the API: the count simply stays hidden */ }
 }
 
-/* ── Nav: the dot follows the active item; scrolling the content updates it once scrolling settles ── */
+/* ── Nav: the dot follows the active item and keeps up with scrolling ── */
 function nav() {
   const navEl = document.querySelector('.rail-nav');
   const dot = navEl?.querySelector('.nav-dot');
@@ -109,15 +109,19 @@ function nav() {
     return pick;
   };
 
-  let settle;
+  // Follow the scroll live (once per frame). After a nav click, hold the clicked item
+  // until that scroll settles, so the dot doesn't tick through the sections in between.
+  let settle, frame = 0;
   const onSettled = () => {
-    if (lockedUntilSettle) { lockedUntilSettle = false; return; }
+    if (lockedUntilSettle) { lockedUntilSettle = false; return; } // keep the item that was clicked
     setActive(current());
   };
   addEventListener('scroll', () => {
     scrolledSinceClick = true;
     clearTimeout(settle);
-    settle = setTimeout(onSettled, 140);  // react once, after scrolling stops
+    settle = setTimeout(onSettled, 120);
+    if (lockedUntilSettle || frame) return;
+    frame = requestAnimationFrame(() => { frame = 0; setActive(current()); });
   }, { passive: true });
   reduced.addEventListener('change', () => dot.classList.toggle('is-live', !reduced.matches));
 }

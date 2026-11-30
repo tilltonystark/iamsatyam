@@ -82,7 +82,7 @@ html { overscroll-behavior-y: none; }
   opacity: 0;
 }
 .nav-dot.is-placed { opacity: 1; }
-.nav-dot.is-live { transition: transform var(--dur-move) var(--ease-move); }
+.nav-dot.is-live { transition: transform var(--dur-follow) var(--ease-enter); }
 
 /* ── Content column: an 8-column subgrid, so blocks share the page's columns ── */
 .content {

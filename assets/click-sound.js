@@ -1,12 +1,21 @@
 let audio;
 
-function playClick() {
+// Browsers only let sound start after the visitor interacts. Wake the audio up on the
+// first press (pointerdown/keydown fire before click), so the very first click is heard.
+function wake() {
   if (!window.AudioContext) return;
   audio ??= new AudioContext();
+  if (audio.state !== 'running') audio.resume().catch(() => {});
+}
+
+function playClick() {
+  wake();
+  if (!audio) return;
 
   const play = () => {
-    const start = audio.currentTime;
-    const end = start + 0.032;
+    // A hair of lead time so a freshly woken context doesn't swallow the start of the sound.
+    const start = audio.currentTime + 0.01;
+    const end = start + 0.036;
     const tone = audio.createOscillator();
     const gain = audio.createGain();
 
@@ -14,7 +23,7 @@ function playClick() {
     tone.frequency.setValueAtTime(640, start);
     tone.frequency.exponentialRampToValueAtTime(360, end);
     gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(0.045, start + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.08, start + 0.004);
     gain.gain.exponentialRampToValueAtTime(0.0001, end);
     tone.connect(gain);
     gain.connect(audio.destination);
@@ -26,6 +35,8 @@ function playClick() {
   if (audio.state === 'running') play();
   else audio.resume().then(play, () => {});
 }
+
+['pointerdown', 'keydown'].forEach(type => addEventListener(type, e => { if (e.isTrusted) wake(); }, { capture: true, passive: true }));
 
 document.addEventListener('click', event => {
   const target = event.target;

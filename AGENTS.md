@@ -4,15 +4,15 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 
 ## Where things stand (update this section at the end of every task)
 
-**v2 is live at iamsatyam.com (launched 2026-11-30)** from branch `personal-website-v2`; `main` was fast-forwarded to it. The homepage is the root `index.html` (`/v2/` just redirects to `/`). v1 is kept as git tag `v1-final`; the last v1 Cloudflare version was `7cc59d63-ba23-471f-8b8f-54cc5fa5d86e` (roll back with `npx wrangler rollback 7cc59d63-ba23-471f-8b8f-54cc5fa5d86e`). Last updated 2026-11-30.
+**v2 is live at iamsatyam.com (launched 2026-11-30)** from branch `personal-website-v2`; `main` was fast-forwarded to it. The homepage is the root `index.html` (`/v2/` just redirects to `/`). v1 is kept as git tag `v1-final`; the last v1 Cloudflare version was `7cc59d63-ba23-471f-8b8f-54cc5fa5d86e` (roll back with `npx wrangler rollback 7cc59d63-ba23-471f-8b8f-54cc5fa5d86e`). Last updated 2026-12-01 (body type 15px, labels 13px, louder click, live nav dot).
 
 | Area | Status | Files |
 |---|---|---|
 | Design system (tokens, rules, Figma style guide) | ✅ Done | `assets/tokens.css`, `DESIGN.md`, `notes/design-system.html` |
 | Layout and grid | ✅ Done | `assets/base.css`, `assets/layout.css`, `notes/layout.html` |
-| Sidebar: greeting + local time, visitor count, nav with sliding dot | Nav uses 13px Inter with sentence case and -0.16px tracking, explicitly on active items too; weight 425 by default and 600 when selected. | `assets/rail.js`, `assets/layout.css`, `worker.js`, `assets/tokens.css` |
+| Sidebar: greeting + local time, visitor count, nav with sliding dot | Nav uses 13px Inter with sentence case and -0.16px tracking, explicitly on active items too; weight 425 by default and 600 when selected. The dot follows scrolling live (once per frame, 160ms `--dur-follow` glide); after a nav click it holds the clicked item until that scroll ends. | `assets/rail.js`, `assets/layout.css`, `worker.js`, `assets/tokens.css` |
 | Sidebar order (2026-11-30) | Top: meta row → nav (12px between items) → **Book a call** pill (cal.com/satyam-vizually/portfolio, new tab) 16px under the nav. Bottom: swipe file card, 24px from the edge, max 276×209, label top-left with the arrow top-right. | `index.html`, `assets/layout.css`, `assets/home.css` |
-| Click feedback | Quiet synthesized click on control activation and sheet dismissal. | `assets/click-sound.js` |
+| Click feedback | Synthesized click on control activation and sheet dismissal (gain 0.08). Audio wakes on the first pointerdown/keydown so the first click is heard. | `assets/click-sound.js` |
 | Homepage, all sections with real images | ✅ Done, **copy is still Figma placeholder** | `index.html`, `assets/home.css`, `assets/motion.js` |
 | Homepage project covers | One composed Figma image per case study (Figma "Cover", 385:57750), exported at 3×: Zorro and VerteraHealth 540×378, Jumbo 832×378 full width. The old phone/browser mock-ups and their images were removed. | `index.html`, `assets/home.css`, `tools/images.mjs` (`cover-*`) |
 | Default desktop cursor | 18px up-left Phosphor arrow with a tip-aligned hotspot, also used on links and buttons | `assets/base.css`, `assets/icons/navigation-cursor.svg` |

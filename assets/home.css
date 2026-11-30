@@ -30,7 +30,7 @@
 .card-video { border-radius: var(--radius-small); aspect-ratio: 235 / 156; }
 .card-swipe {
   display: grid; border-radius: var(--radius-small); aspect-ratio: 235 / 226;
-  text-align: left; cursor: pointer;
+  text-align: left;
 }
 .card-swipe > * { grid-area: 1 / 1; }
 .card-swipe .label {

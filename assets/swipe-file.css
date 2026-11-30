@@ -14,10 +14,18 @@
 .swipe-sheet .sheet-head h2 { grid-column: 2; text-transform: uppercase; letter-spacing: var(--track-label); }
 .swipe-sheet .sheet-head form { grid-column: 3; justify-self: end; }
 
-.swipe-body { gap: var(--gap-group); }
+.swipe-body { gap: 0; }
 
 /* Filter chips */
-.swipe-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap-inline); }
+/* The chips stay pinned under the title while the grid scrolls: same glass as the sheet header, edge to edge,
+   and they carry the 16px gap to the grid so tiles never show through it. */
+.swipe-filters {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap-inline);
+  margin-inline: calc(-1 * var(--px-24)); padding: 0 var(--px-24) var(--gap-group);
+  background: var(--bg-glass);
+  backdrop-filter: blur(var(--blur-glass)); -webkit-backdrop-filter: blur(var(--blur-glass));
+}
 .swipe-chip {
   padding: var(--pad-chip); border-radius: var(--radius-pill);
   font: var(--type-body); line-height: 14px; letter-spacing: var(--track-body);
@@ -64,7 +72,7 @@
 @media (max-width: 719px) {
   .swipe-sheet.sheet.is-wide { width: 100%; height: calc(100dvh - var(--px-12)); }
   .swipe-grid { columns: 2; }
-  .swipe-filters { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--px-24)); padding-inline: var(--px-24); scrollbar-width: none; }
+  .swipe-filters { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .swipe-chip { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) {

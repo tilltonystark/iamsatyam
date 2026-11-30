@@ -75,7 +75,7 @@
   --bg-device: var(--grey-950);     /* phone bezel */
   --bg-action: var(--grey-900);     /* selected chip */
   --bg-overlay: var(--black-a60);   /* behind a case study */
-  --bg-glass: rgb(245 245 245 / .93); /* sticky header inside a case study (with --blur-glass) */
+  --bg-glass: rgb(245 245 245 / .93); /* sticky sheet header (with --blur-glass) */
   --blur-overlay: 2px;
   --blur-glass: 30px;
   --texture-opacity: .64;       /* paper texture, blended with luminosity (Figma) */
@@ -145,6 +145,7 @@
   --sheet-max: 834px;           /* default sheet cap and case study reference at 1024px */
   --sheet-wide-max: 1024px;     /* swipe file sheet */
   --sheet-inset: var(--px-24);  /* space around a sheet on desktop */
+  --size-case-dismiss: var(--px-32);
   --measure: 65ch;              /* longest readable line */
 
   /* MOTION: tokens per job. Every one has a reduced-motion path (DESIGN.md). */

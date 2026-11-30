@@ -50,13 +50,27 @@ const checkCaseStudies = async (frame, expectedWidth) => {
       const body = sheet.querySelector('.sheet-body');
       const close = sheet.querySelector('.close');
       if (document.activeElement !== close) throw new Error(`${selector} did not focus its close button`);
+      const closeBox = close.getBoundingClientRect();
+      if (closeBox.width !== 32 || closeBox.height !== 32 || getComputedStyle(close).borderRadius !== '4px') {
+        throw new Error(`${selector} dismiss control has the wrong size or radius`);
+      }
       if (body.scrollWidth > body.clientWidth + 1) throw new Error(`${selector} overflows horizontally`);
       const sheetWidth = sheet.getBoundingClientRect().width;
       if (Math.abs(sheetWidth - expectedWidth) > 1) throw new Error(`${selector} is ${sheetWidth}px wide, expected ${expectedWidth}px`);
       const hero = body.querySelector('.case-media');
       const facts = body.querySelector('.facts');
+      if (getComputedStyle(hero).backgroundColor === getComputedStyle(sheet).backgroundColor) {
+        throw new Error(`${selector} has no separate media surface`);
+      }
       if (Math.abs(hero.getBoundingClientRect().width - facts.getBoundingClientRect().width) > 1) {
         throw new Error(`${selector} hero and facts do not share the content width`);
+      }
+      const title = body.querySelector('.case-title');
+      const initialTitleTop = title.getBoundingClientRect().top;
+      body.scrollTop = 96;
+      if (Math.abs(title.getBoundingClientRect().top - (initialTitleTop - body.scrollTop)) > 1 ||
+          Math.abs(close.getBoundingClientRect().top - closeBox.top) > 1) {
+        throw new Error(`${selector} title and dismiss control do not scroll independently`);
       }
       for (const img of body.querySelectorAll('img')) {
         if (!(img.width > 0 && img.height > 0)) throw new Error(`${img.src} lacks a rendered slot`);

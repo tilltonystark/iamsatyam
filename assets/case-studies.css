@@ -1,15 +1,26 @@
-.case-sheet,
-.case-sheet .sheet-head {
-  background: var(--bg-sunken);
-}
-
-.case-sheet .sheet-head {
-  padding-bottom: var(--gap-chapter);
-}
-
-.case-sheet .sheet-head .close {
+.case-sheet {
   background: var(--bg-surface);
+}
+
+.case-dismiss {
+  position: absolute;
+  inset-block-start: var(--gap-list);
+  inset-inline-end: var(--pad-page);
+  z-index: 1;
+}
+
+.case-dismiss .close {
+  inline-size: var(--size-case-dismiss);
+  block-size: var(--size-case-dismiss);
+  border-radius: var(--radius-tile);
+  background: var(--bg-sunken);
+  box-shadow: var(--shadow-highlight), var(--shadow-card);
   color: var(--text-muted);
+}
+
+.case-title {
+  padding-block-start: var(--gap-list);
+  padding-inline-end: calc(var(--size-case-dismiss) + var(--gap-group));
 }
 
 .case-sheet .sheet-body {
@@ -18,7 +29,7 @@
 
 .case-sheet .case-media {
   overflow: hidden;
-  background: var(--bg-surface);
+  background: var(--bg-sunken);
   border-radius: var(--radius-tile);
 }
 

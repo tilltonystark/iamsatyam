@@ -1,0 +1,40 @@
+// Homepage QA. Run with the local server up (python3 -m http.server 4186 --bind 127.0.0.1): npm run qa
+// Checks at 1600 / 1440 / 1024 / 800 / 390 (phone): sideways overflow, sections overlapping, every gap between
+// sections against Figma, polaroid spacing and bottom bleed, images loaded, clipped text, nav dot position, JS errors.
+// Saves a 1440 screenshot to /tmp/qa-1440.png. Extend it when you add a section.
+import pp from 'puppeteer-core';
+const S = process.argv[2] || '/tmp';
+const b = await pp.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' }); const p = await b.newPage();
+const errs = []; p.on('pageerror', e => errs.push('JS ' + e.message)); p.on('response', r => r.status() >= 400 && !r.url().includes('/api/') && errs.push(r.status() + ' ' + r.url()));
+await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+const check = async (frame, label) => frame.evaluate(async label => {
+  for (let y = 0; y < document.body.scrollHeight; y += 300) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); }
+  await new Promise(r => setTimeout(r, 400)); scrollTo(0, 0); await new Promise(r => setTimeout(r, 300));
+  const issues = [];
+  if (document.documentElement.scrollWidth > innerWidth) issues.push(`horizontal overflow ${document.documentElement.scrollWidth}>${innerWidth}`);
+  const blocks = ['.about', '#work .feature:nth-child(1)', '#work .feature:nth-child(2)', '#work .feature:nth-child(3)', '.process', '.note-paper', '.photos'].map(s => [s, document.querySelector(s).getBoundingClientRect()]);
+  for (let i = 1; i < blocks.length; i++) if (blocks[i][1].top < blocks[i - 1][1].bottom - 0.5) issues.push(`overlap ${blocks[i - 1][0]} / ${blocks[i][0]}`);
+  const R = s => document.querySelector(s).getBoundingClientRect();
+  const figma = { 'about→zorro': [R('.about').bottom, R('#work .feature:nth-child(1)').top, 32], 'zorro→jumbo': [R('#work .feature:nth-child(1)').bottom, R('#work .feature:nth-child(2)').top, 20], 'jumbo→vertera': [R('#work .feature:nth-child(2)').bottom, R('#work .feature:nth-child(3)').top, 20], 'vertera→process': [R('#work').bottom, R('.process').top, 32], 'process→note': [R('.process').bottom, R('.note-paper').top, 36] };
+  if (innerWidth >= 720) for (const [k, [a, z, want]] of Object.entries(figma)) if (Math.abs(z - a - want) > 1) issues.push(`${k} is ${Math.round(z - a)}px, Figma ${want}`);
+  const pols = [...document.querySelectorAll('.polaroid')].map(e => e.getBoundingClientRect());
+  const vis = Math.min(...pols.map(r => r.top)) - document.querySelector('.note-paper').getBoundingClientRect().bottom;
+  if (vis < 16) issues.push(`polaroids only ${Math.round(vis)}px under the note`);
+  const broken = [...document.images].filter(i => !i.closest('[hidden]') && (!i.complete || !i.naturalWidth)).map(i => i.src.split('/').pop());
+  if (broken.length) issues.push('images not loaded: ' + broken.join(', '));
+  // text clipped: any text element wider than its scroll box
+  const clipped = [...document.querySelectorAll('p, h1, h2, span, figcaption, a, li')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== 'visible').map(e => e.className || e.tagName);
+  if (clipped.length) issues.push('clipped text: ' + clipped.slice(0, 5).join(', '));
+  const dot = document.querySelector('.nav-dot').getBoundingClientRect(), cur = document.querySelector('.rail-nav [aria-current]').getBoundingClientRect();
+  if (Math.abs((dot.top + dot.height / 2) - (cur.top + cur.height / 2)) > 2) issues.push('nav dot not beside the active item');
+  const bottomBleed = Math.round(Math.max(...pols.map(r => r.bottom)) + scrollY - document.documentElement.scrollHeight);
+  return `${label}: ${issues.length ? issues.join(' | ') : 'OK'}  (polaroid gap ${Math.round(vis)}px, bleed ${bottomBleed}px)`;
+}, label);
+for (const w of [1600, 1440, 1024, 800]) { await p.setViewport({ width: w, height: 900 }); await p.goto('http://127.0.0.1:4186/v2/', { waitUntil: 'networkidle0' }); console.log(await check(p.mainFrame(), w + 'px')); }
+await p.setViewport({ width: 500, height: 900 }); await p.goto('http://127.0.0.1:4186/notes/phone-frame.html', { waitUntil: 'networkidle0' }); await new Promise(r => setTimeout(r, 800));
+console.log(await check(p.frames()[1], '390px phone'));
+await p.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 }); await p.goto('http://127.0.0.1:4186/v2/', { waitUntil: 'networkidle0' });
+await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 300) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } document.querySelector('.note-paper').scrollIntoView({ block: 'center' }); }); await new Promise(r => setTimeout(r, 600));
+await p.screenshot({ path: S + '/qa-1440.png' });
+console.log('errors:', errs.length ? errs.join('\n') : 'none');
+await b.close();

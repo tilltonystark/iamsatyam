@@ -103,7 +103,7 @@
 .process-arrow-smiley { position: absolute; left: 523.5px; top: -33px; width: 44px; rotate: -29.46deg; pointer-events: none; }
 
 /* ── "Just a designer" note ── */
-.note { position: relative; margin-top: var(--gap-list); }
+.note { position: relative; margin-top: var(--gap-tight); } /* 32 + 4 = Figma's 36 between the process card and the note; the pin hangs 11px below the card */
 .note-paper {
   position: relative; overflow: hidden;
   border-radius: var(--radius-card);
@@ -125,6 +125,7 @@
      with the real column width, so the gallery always spans the column like the note above it. */
   --u: calc(100cqi / 647);
   display: flex; justify-content: center; align-items: flex-end;
+  padding-top: calc(10 * var(--u));   /* room for the tilted corners, which rise ~8px per 647px of width; keeps Figma's ~21px visible gap under the note */
   margin-bottom: calc(-20 * var(--u));
 }
 #other { container-type: inline-size; } /* the last ~20px of each polaroid runs off the page bottom (Figma) */

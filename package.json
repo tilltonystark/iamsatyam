@@ -4,9 +4,11 @@
   "type": "module",
   "scripts": {
     "images": "node tools/images.mjs",
-    "preview:deploy": "wrangler deploy -c wrangler.preview.jsonc"
+    "preview:deploy": "wrangler deploy -c wrangler.preview.jsonc",
+    "qa": "node tools/qa.mjs"
   },
   "devDependencies": {
-    "sharp": "^0.34.0"
+    "sharp": "^0.34.0",
+    "puppeteer-core": "^23.0.0"
   }
 }

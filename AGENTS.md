@@ -43,7 +43,7 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 - Don't add visible explanatory or decorative text the design doesn't have.
 - Motion: v1's blur-in reveal and image-resolve stay; every animation has a `prefers-reduced-motion` path; animate transform/opacity/small blur only.
 - Images: export from Figma at 3× into `media-src/<page>/`, add an entry in `tools/images.mjs` (slot size, crop, profile), run `npm run images`, use `<picture>` with AVIF then WebP, `srcset` w-descriptors, real `width`/`height`, lazy below the fold. Copy SVGs to `assets/media/<page>/` as they are.
-- Verify in a real browser before saying done (headless Chrome via puppeteer-core works). Compare against Figma: measure positions and look at screenshots.
+- **QA before saying done, every time:** run `npm run qa` (local server up). It checks overflow, overlaps, every section gap against Figma, images, clipped text, the nav and JS errors at 1600/1440/1024/800/390. Then look at the screenshot. A change to one block can break the spacing of its neighbours: re-measure the whole page, not just the property you changed. Extend `tools/qa.mjs` when you add a section.
 
 ## Gotchas already hit (don't repeat)
 

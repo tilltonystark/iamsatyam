@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system v2 · check</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<style>
+  /* Specimen only. Built from semantic tokens, like every page must be. */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg-page); color: var(--text-body); font: var(--type-body); letter-spacing: var(--track-body); -webkit-font-smoothing: antialiased; }
+  main { max-width: var(--page-max); margin: 0 auto; padding: var(--pad-page); display: grid; gap: var(--gap-chapter); }
+  section { display: grid; gap: var(--gap-group); }
+  h1 { margin: 0; font: var(--type-title); letter-spacing: var(--track-title); color: var(--text-strong); }
+  h2 { margin: 0; font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--text-muted); }
+  p { margin: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--gap-stack); }
+  .swatch { display: grid; gap: var(--gap-tight); width: 148px; }
+  .chip-color { height: 64px; border-radius: var(--radius-card); border: 1px solid var(--border-subtle); }
+  .name { color: var(--text-strong); font-weight: var(--weight-emphasis); }
+  .meta { color: var(--text-faint); }
+  .type { display: grid; grid-template-columns: 120px 1fr; gap: var(--gap-group); align-items: baseline; padding-block: var(--gap-stack); border-top: 1px solid var(--border-default); }
+  .t-title { font: var(--type-title); letter-spacing: var(--track-title); color: var(--text-strong); }
+  .t-heading { font: var(--type-heading); letter-spacing: var(--track-heading); color: var(--text-strong); }
+  .t-body { font: var(--type-body); letter-spacing: var(--track-body); color: var(--text-body); max-width: var(--measure); }
+  .t-label { font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--text-muted); }
+  .t-hand { font-family: var(--font-hand); color: var(--text-faint); }
+  .box { width: 148px; height: 96px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: grid; place-items: end start; padding: var(--gap-inline); color: var(--text-muted); }
+  .lift { background: var(--bg-raised); border: 0; }
+  .phone { width: 72px; height: 148px; background: var(--bg-device); border-radius: var(--radius-device); box-shadow: var(--shadow-device); }
+  .space { display: grid; gap: var(--gap-inline); }
+  .bar { height: 12px; background: var(--bg-action); border-radius: var(--radius-pill); }
+  .chips { display: flex; gap: var(--gap-inline); }
+  .chip { font: var(--type-body); letter-spacing: var(--track-body); padding: var(--pad-chip); border: 0; border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-muted); cursor: pointer; transition: scale var(--dur-press) var(--ease-enter), background-color var(--dur-hover) ease; }
+  .chip[aria-pressed="true"] { background: var(--bg-action); color: var(--text-on-action); }
+  .chip:active { scale: var(--press-scale); }
+  .chip:focus-visible { outline: 2px solid var(--text-strong); outline-offset: 2px; }
+  .reveal-demo { display: flex; gap: var(--gap-stack); }
+  .reveal-demo div { width: 96px; height: 64px; border-radius: var(--radius-card); background: var(--bg-sunken); }
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-demo.play div { animation: rise var(--dur-reveal) var(--ease-enter) both; animation-delay: calc(var(--n) * var(--stagger)); }
+  }
+  @keyframes rise { from { opacity: 0; filter: blur(var(--reveal-blur)); translate: 0 var(--reveal-rise); } }
+  @media (prefers-reduced-motion: reduce) { .chip { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1>Design system v2</h1>
+    <p class="meta">Every value on this page comes from assets/tokens.css.</p>
+  </section>
+
+  <section>
+    <h2>Text colour · 4</h2>
+    <div class="row">
+      <div class="swatch"><div class="chip-color" style="background: var(--text-strong)"></div><span class="name">strong</span><span class="meta">#232323 · 14.7:1</span></div>
+      <div class="swatch"><div class="chip-color" style="background: var(--text-body)"></div><span class="name">body</span><span class="meta">#424242 · 9.4:1</span></div>
+      <div class="swatch"><div class="chip-color" style="background: var(--text-muted)"></div><span class="name">muted</span><span class="meta">#646464 · 5.5:1</span></div>
+      <div class="swatch"><div class="chip-color" style="background: var(--text-faint)"></div><span class="name">faint</span><span class="meta">#707070 · 4.6:1</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Surfaces</h2>
+    <div class="row">
+      <div class="swatch"><div class="chip-color" style="background: var(--bg-page)"></div><span class="name">page</span></div>
+      <div class="swatch"><div class="chip-color" style="background: var(--bg-surface)"></div><span class="name">surface</span></div>
+      <div class="swatch"><div class="chip-color" style="background: var(--bg-sunken)"></div><span class="name">sunken</span></div>
+      <div class="swatch"><div class="chip-color" style="background: var(--bg-raised)"></div><span class="name">raised</span></div>
+      <div class="swatch"><div class="chip-color" style="background: var(--bg-inverse)"></div><span class="name">inverse</span></div>
+      <div class="swatch"><div class="chip-color" style="background: var(--bg-device)"></div><span class="name">device</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Type · 4 styles</h2>
+    <div>
+      <div class="type"><span class="t-label">Title</span><span class="t-title">Jumbo <span style="color: var(--text-muted)">: fantasy gaming app</span></span></div>
+      <div class="type"><span class="t-label">Heading</span><span class="t-heading">Just a designer</span></div>
+      <div class="type"><span class="t-label">Body</span><span class="t-body"><b class="name">Jumbo</b> I designed Aviator from scratch, designed Plinko, owned the Ludo and cricket flows, and led two designers on the wallet. I really believe <b style="font-weight: var(--weight-strong); color: var(--text-strong)">a well-written problem is half solved</b>.</span></div>
+      <div class="type"><span class="t-label">Label</span><span class="t-label">Home · Case studies · Design process · Other than design</span></div>
+      <div class="type"><span class="t-label">Hand (ask)</span><span class="t-hand t-body">Hi, I’m Satyam · Problem · Research · Sketch ideas</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Corners & elevation</h2>
+    <div class="row">
+      <div class="box" style="border-radius: var(--radius-tile)">tile 4</div>
+      <div class="box" style="border-radius: var(--radius-small)">small 6</div>
+      <div class="box" style="border-radius: var(--radius-card)">card 8</div>
+      <div class="box" style="border-radius: var(--radius-large)">large 12</div>
+    </div>
+    <div class="row">
+      <div class="box lift" style="box-shadow: var(--shadow-photo)">photo</div>
+      <div class="box lift" style="box-shadow: var(--shadow-card); border-radius: var(--radius-card)">card</div>
+      <div class="box lift" style="box-shadow: var(--shadow-screen); border-radius: var(--radius-small)">screen</div>
+      <div class="phone"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Spacing</h2>
+    <div class="space">
+      <div class="bar" style="width: var(--gap-hair)"></div>
+      <div class="bar" style="width: var(--gap-tight)"></div>
+      <div class="bar" style="width: var(--gap-inline)"></div>
+      <div class="bar" style="width: var(--gap-stack)"></div>
+      <div class="bar" style="width: var(--gap-group)"></div>
+      <div class="bar" style="width: var(--pad-page)"></div>
+      <div class="bar" style="width: var(--gap-section)"></div>
+      <div class="bar" style="width: var(--gap-chapter)"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Motion</h2>
+    <div class="chips" role="group" aria-label="Filter work">
+      <button class="chip" aria-pressed="true">All</button><button class="chip" aria-pressed="false">App</button><button class="chip" aria-pressed="false">Web</button><button class="chip" aria-pressed="false">Motion</button>
+    </div>
+    <div class="reveal-demo play" id="reveal"><div style="--n:0"></div><div style="--n:1"></div><div style="--n:2"></div><div style="--n:3"></div></div>
+    <button class="chip" id="replay">Replay reveal</button>
+  </section>
+</main>
+<script>
+  document.querySelectorAll('[aria-pressed]').forEach(b => b.addEventListener('click', () => {
+    b.parentElement.querySelectorAll('[aria-pressed]').forEach(o => o.setAttribute('aria-pressed', o === b));
+  }));
+  document.getElementById('replay').addEventListener('click', () => {
+    const r = document.getElementById('reveal'); r.classList.remove('play'); void r.offsetWidth; r.classList.add('play');
+  });
+</script>
+</body>
+</html>

@@ -37,7 +37,7 @@
   },
   "swipe-cover": {
    "w": 235,
-   "h": 226,
+   "h": 178,
    "widths": [
     235,
     470,
@@ -46,27 +46,27 @@
    "files": [
     {
      "file": "swipe-cover-235.avif",
-     "bytes": 4683
+     "bytes": 4323
     },
     {
      "file": "swipe-cover-235.webp",
-     "bytes": 13974
+     "bytes": 11626
     },
     {
      "file": "swipe-cover-470.avif",
-     "bytes": 12574
+     "bytes": 11125
     },
     {
      "file": "swipe-cover-470.webp",
-     "bytes": 49720
+     "bytes": 40884
     },
     {
      "file": "swipe-cover-705.avif",
-     "bytes": 24192
+     "bytes": 21239
     },
     {
      "file": "swipe-cover-705.webp",
-     "bytes": 108064
+     "bytes": 88586
     }
    ]
   },

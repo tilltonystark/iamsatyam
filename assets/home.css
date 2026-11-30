@@ -29,12 +29,14 @@
 /* ── Sidebar cards ── */
 .card-video { border-radius: var(--radius-small); aspect-ratio: 235 / 156; }
 .card-swipe {
-  display: grid; border-radius: var(--radius-small); aspect-ratio: 235 / 226;
+  display: grid; border-radius: var(--radius-small);
   text-align: left;
 }
 .card-swipe > * { grid-area: 1 / 1; }
+.card-swipe > picture img { height: auto; }
 .card-swipe .label {
-  justify-self: end; align-self: start; margin: var(--gap-inline) var(--gap-stack);
+  justify-self: end; align-self: start;
+  margin: calc(var(--gap-inline) + var(--gap-hair)) calc(var(--gap-stack) + var(--gap-hair));
   display: inline-flex; align-items: center; gap: var(--gap-inline);
   color: var(--text-muted); transition: color var(--dur-hover) ease;
   position: relative; z-index: 1;
@@ -126,7 +128,8 @@
      with the real column width, so the gallery always spans the column like the note above it. */
   --u: calc(100cqi / 647);
   display: flex; justify-content: center; align-items: flex-end;
-  padding-top: calc(10 * var(--u));   /* room for the tilted corners, which rise ~8px per 647px of width; keeps Figma's ~21px visible gap under the note */
+  /* Bring the list gap up to the section gap and allow for the tilted corners. */
+  padding-top: calc(var(--gap-section) - var(--gap-list) + 10 * var(--u));
   margin-bottom: calc(-20 * var(--u));
 }
 #other { container-type: inline-size; } /* the last ~20px of each polaroid runs off the page bottom (Figma) */

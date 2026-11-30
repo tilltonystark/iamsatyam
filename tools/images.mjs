@@ -22,7 +22,7 @@ const PROFILES = {
 // slot: the CSS size Figma shows it at. max: largest density (full-width images stop at 2×).
 const HOME = [
   { name: 'video-card', src: 'home/video-card.png', slot: [235, 156], profile: 'photo', crop: { x: .0205, y: .002, w: .959, h: .99 }, tint: { r: 3, g: 26, b: 44, alpha: .16 } },
-  { name: 'swipe-cover', src: 'home/swipe-cover@3x.png', slot: [235, 226], profile: 'flat' },
+  { name: 'swipe-cover', src: 'home/swipe-cover@3x.png', slot: [235, 178], profile: 'flat' },
   { name: 'about-badge', src: 'home/about-badge@3x.png', slot: [169, 259], profile: 'flat' },
   { name: 'zorro-paused-run', src: 'home/zorro-paused-run.png', slot: [335, 209], profile: 'flat' },
   { name: 'jumbo-home', src: 'home/jumbo-home.png', slot: [88, 196], profile: 'screen' },

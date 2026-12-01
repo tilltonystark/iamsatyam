@@ -246,7 +246,8 @@
 
 .case-testimonial figcaption {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-stack);
   padding-inline-start: calc(var(--gap-group) + var(--px-2));
   font: var(--type-body);
   letter-spacing: var(--track-body);
@@ -257,4 +258,20 @@
   display: flex;
   flex-direction: column;
   gap: var(--gap-inline);
+}
+
+.case-avatar {
+  flex-shrink: 0;
+  inline-size: var(--size-avatar);
+  block-size: var(--size-avatar);
+  overflow: hidden;
+  border: thin solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+}
+
+.case-avatar img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+.case-byline {
+  display: flex;
+  flex-direction: column;
 }

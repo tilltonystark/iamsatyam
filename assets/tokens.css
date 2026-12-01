@@ -172,6 +172,7 @@
   --size-dismiss: var(--px-32);
   --size-touch-target: 44px;
   --size-dismiss-hit-area: var(--size-touch-target);
+  --size-avatar: 40px;          /* testimonial portrait */
   --size-swipe-card: 276px;     /* sidebar swipe file card stops growing here (wide screens) */
   --size-focus-marker: var(--px-8);
   --measure: 65ch;              /* longest readable line */

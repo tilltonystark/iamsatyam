@@ -26,8 +26,13 @@ const check = async (frame, label) => frame.evaluate(async label => {
   if (innerWidth < 720 && jumboCover.bottom > jumboText.top) issues.push('Jumbo cover is not stacked above its description');
   if (Math.abs(jumboCover.height - zorroCover.height) > 1) issues.push('case study covers have unequal heights');
   const pols = [...document.querySelectorAll('.polaroid')].map(e => e.getBoundingClientRect());
-  const vis = Math.min(...pols.map(r => r.top)) - document.querySelector('.note-paper').getBoundingClientRect().bottom;
-  if (Math.abs(vis - 44) > 2) issues.push(`polaroids are ${Math.round(vis)}px under the note, expected about 44px`);
+  // Phones show the 'I'm active on' row between the note and the photos; measure from whichever sits last.
+  const endRow = document.querySelector('.rail-social.is-end');
+  const above = endRow && endRow.getBoundingClientRect().height ? endRow : document.querySelector('.note-paper');
+  const vis = Math.min(...pols.map(r => r.top)) - above.getBoundingClientRect().bottom;
+  if (Math.abs(vis - 44) > 2) issues.push(`polaroids are ${Math.round(vis)}px under the ${above === endRow ? 'social row' : 'note'}, expected about 44px`);
+  if (endRow && endRow.getBoundingClientRect().height && Math.abs(endRow.getBoundingClientRect().top - document.querySelector('.note-paper').getBoundingClientRect().bottom - 20) > 2) issues.push('social row is not 20px under the note');
+  if ((innerWidth < 720) === !!document.querySelector('.rail .rail-social').getBoundingClientRect().height) issues.push('the sidebar social row shows on the wrong screen size');
   const broken = [...document.images].filter(i => !i.closest('[hidden], dialog:not([open])') && (!i.complete || !i.naturalWidth)).map(i => i.src.split('/').pop());
   if (broken.length) issues.push('images not loaded: ' + broken.join(', '));
   // text clipped: any text element wider than its scroll box

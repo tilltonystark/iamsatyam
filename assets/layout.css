@@ -52,6 +52,7 @@ html { overscroll-behavior-y: none; }
 .rail-stack { display: flex; flex-direction: column; gap: var(--gap-list); margin-top: auto; padding-top: var(--gap-list); } /* cards sit at the bottom of the sidebar, 24px from the edge */
 .rail-social { display: flex; align-items: center; gap: var(--gap-stack); font-size: var(--size-nav); font-weight: var(--weight-nav); letter-spacing: var(--track-nav); color: var(--text-muted); } /* Figma 453:28963: 13px nav type, 12px between items */
 .rail-social a { display: block; border-radius: var(--radius-tile); }
+.rail-social.is-end { display: none; } /* phones: the row moves from the top of the page to after the side note */
 .rail-social img { display: block; border-radius: var(--radius-tile); }
 @media (prefers-reduced-motion: no-preference) {
   .rail-social a { transition: scale var(--dur-press) var(--ease-enter); }
@@ -151,6 +152,8 @@ html { overscroll-behavior-y: none; }
   .rail-nav a[aria-current] { background: var(--bg-sunken); }
   .rail-nav .nav-dot { display: none; }
   .rail-stack { margin: 0; padding: 0; }
+  .rail .rail-social { display: none; }
+  .rail-social.is-end { display: flex; }
   .content { grid-column: 1 / -1; padding-top: var(--gap-section); }
   .feature > .feature-media, .feature > .feature-text,
   .feature.is-flipped > .feature-media, .feature.is-flipped > .feature-text { grid-column: 1 / -1; grid-row: auto; }

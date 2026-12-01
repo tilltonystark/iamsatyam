@@ -201,3 +201,20 @@
   font-weight: var(--weight-quiet);
   color: var(--text-muted);
 }
+
+/* Client testimonial: the quote style with a named source under it. */
+.case-testimonial {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-stack);
+  max-inline-size: var(--measure);
+}
+
+.case-testimonial figcaption {
+  display: flex;
+  flex-direction: column;
+  padding-inline-start: calc(var(--gap-group) + var(--px-2));
+  font: var(--type-body);
+  letter-spacing: var(--track-body);
+  color: var(--text-muted);
+}

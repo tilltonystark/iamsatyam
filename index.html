@@ -369,19 +369,31 @@
             <h3 class="t-title">What I handed off and what I’d test</h3>
             <p>I documented revised Test and Bug Bash flows, reusable components, and interaction states in Figma. The later bug report was shared as an exploration and the recommended layout is still a proposal. <strong>The redesign is awaiting implementation</strong>, so product impact has yet to be measured.</p>
           </div>
-          <figure class="case-callout">
-            <p class="t-label c-muted">Client feedback</p>
-            <blockquote class="t-title">“Experience was good. Easy to collaborate with and quick communication. Good variety of explorations as well.”</blockquote>
-            <figcaption>Zorro’s founder, on working together</figcaption>
+          <figure class="case-testimonial">
+            <blockquote>
+              <p class="case-quote">“Experience was good. Easy to collaborate with and quick communication. Good variety of explorations as well.”</p>
+            </blockquote>
+            <figcaption>
+              <span class="c-strong">Founder, Zorro</span>
+              <span>YC W23</span>
+            </figcaption>
           </figure>
           <div class="case-points">
             <div class="case-point">
-              <h4 class="t-heading">Run review</h4>
-              <p>Can a developer <strong>identify the failed run and locate the relevant step</strong> without opening several runs?</p>
+              <h4 class="t-label c-muted">What I learned</h4>
+              <ul class="case-list">
+                <li><strong>Lead with the outcome.</strong> Passed or Failed mattered more to developers than a cleaner run ID.</li>
+                <li><strong>Waiting should look different from working.</strong> A paused agent needs its own state and a clear action, not another spinner.</li>
+                <li><strong>Describe severity, leave priority to the team.</strong> They know the release and the customers; the tool doesn’t.</li>
+                <li><strong>Put the proof next to the claim.</strong> A finding is only useful if someone can trust it without rerunning it.</li>
+              </ul>
             </div>
             <div class="case-point">
-              <h4 class="t-heading">Bug handoff</h4>
-              <p>Can a developer <strong>verify the finding, tell what the agent didn’t check</strong>, and give a teammate enough information to reproduce it?</p>
+              <h4 class="t-label c-muted">What I’d measure once it ships</h4>
+              <ul class="case-list">
+                <li>Can a developer <strong>find the failed run and the step that broke</strong> without opening several runs?</li>
+                <li>Can a teammate <strong>reproduce a bug from the ticket alone</strong>, including what the agent didn’t check?</li>
+              </ul>
             </div>
           </div>
         </section>

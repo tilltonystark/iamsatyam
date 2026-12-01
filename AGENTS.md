@@ -32,7 +32,7 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 - Local: `python3 -m http.server 4186 --bind 127.0.0.1`, open `http://127.0.0.1:4186/`. The visitor count needs the worker: `npx wrangler dev` (port 8787) instead.
 - **Preview deploy (safe):** `npx wrangler deploy -c wrangler.preview.jsonc` → https://iamsatyam-v2.tilltonystark.workers.dev/ . Separate worker, own visitor counter; the live site is not touched.
 - **Production:** `npx wrangler deploy` (default `wrangler.jsonc`) updates iamsatyam.com. Only after QA passes and Satyam has seen the preview. Nothing deploys automatically from GitHub; deploys are manual.
-- After each piece of work: commit on `personal-website-v2`, push, deploy the preview, and give Satyam the preview link. Bring `main` up to date (fast-forward) whenever production is deployed.
+- After each piece of work: commit on `personal-website-v2`, push, deploy the preview, and give Satyam the preview link. A change isn't done until it's on the preview and Satyam has the link. Bring `main` up to date (fast-forward) whenever production is deployed.
 - Files not uploaded to the site are listed in `.assetsignore` (notes/, *.md, media-src, tools, worker.js…).
 
 ## Sources of truth

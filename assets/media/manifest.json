@@ -908,7 +908,7 @@
   },
   "zorro-run-detail": {
    "w": 786,
-   "h": 380,
+   "h": 491,
    "widths": [
     393,
     786,
@@ -919,43 +919,43 @@
    "files": [
     {
      "file": "zorro-run-detail-393.avif",
-     "bytes": 3171
+     "bytes": 4551
     },
     {
      "file": "zorro-run-detail-393.webp",
-     "bytes": 3602
+     "bytes": 5818
     },
     {
      "file": "zorro-run-detail-786.avif",
-     "bytes": 8411
+     "bytes": 12813
     },
     {
      "file": "zorro-run-detail-786.webp",
-     "bytes": 10832
+     "bytes": 17710
     },
     {
      "file": "zorro-run-detail-1125.avif",
-     "bytes": 14112
+     "bytes": 20308
     },
     {
      "file": "zorro-run-detail-1125.webp",
-     "bytes": 19394
+     "bytes": 29326
     },
     {
      "file": "zorro-run-detail-1572.avif",
-     "bytes": 21995
+     "bytes": 35302
     },
     {
      "file": "zorro-run-detail-1572.webp",
-     "bytes": 30516
+     "bytes": 46824
     },
     {
      "file": "zorro-run-detail-2250.avif",
-     "bytes": 35315
+     "bytes": 52971
     },
     {
      "file": "zorro-run-detail-2250.webp",
-     "bytes": 48182
+     "bytes": 74050
     }
    ]
   },

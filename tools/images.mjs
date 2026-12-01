@@ -51,7 +51,7 @@ const CASE_STUDIES = [
   ['jumbo-wallet', 786],
   ['zorro-hero', 786],
   ['zorro-tests', 786],
-  ['zorro-run-detail', 786, 380],
+  ['zorro-run-detail', 786, 491],
   ['zorro-agent-working', 385, 268],
   ['zorro-agent-input', 385, 268],
   ['zorro-setup', 786],

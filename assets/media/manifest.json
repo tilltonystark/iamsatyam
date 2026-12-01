@@ -151,27 +151,27 @@
    "files": [
     {
      "file": "cover-zorro-540.avif",
-     "bytes": 5576
+     "bytes": 5663
     },
     {
      "file": "cover-zorro-540.webp",
-     "bytes": 6820
+     "bytes": 6846
     },
     {
      "file": "cover-zorro-1080.avif",
-     "bytes": 15506
+     "bytes": 16564
     },
     {
      "file": "cover-zorro-1080.webp",
-     "bytes": 21064
+     "bytes": 21252
     },
     {
      "file": "cover-zorro-1620.avif",
-     "bytes": 22579
+     "bytes": 22800
     },
     {
      "file": "cover-zorro-1620.webp",
-     "bytes": 38822
+     "bytes": 39286
     }
    ]
   },
@@ -813,43 +813,43 @@
    "files": [
     {
      "file": "zorro-hero-393.avif",
-     "bytes": 3304
+     "bytes": 3377
     },
     {
      "file": "zorro-hero-393.webp",
-     "bytes": 3658
+     "bytes": 3746
     },
     {
      "file": "zorro-hero-786.avif",
-     "bytes": 9358
+     "bytes": 9475
     },
     {
      "file": "zorro-hero-786.webp",
-     "bytes": 11970
+     "bytes": 12188
     },
     {
      "file": "zorro-hero-1125.avif",
-     "bytes": 17338
+     "bytes": 17460
     },
     {
      "file": "zorro-hero-1125.webp",
-     "bytes": 21372
+     "bytes": 21496
     },
     {
      "file": "zorro-hero-1572.avif",
-     "bytes": 25886
+     "bytes": 25978
     },
     {
      "file": "zorro-hero-1572.webp",
-     "bytes": 35756
+     "bytes": 35990
     },
     {
      "file": "zorro-hero-2250.avif",
-     "bytes": 43379
+     "bytes": 43641
     },
     {
      "file": "zorro-hero-2250.webp",
-     "bytes": 60756
+     "bytes": 61016
     }
    ]
   },

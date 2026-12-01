@@ -42,6 +42,7 @@
   --weight-regular: 400;
   --weight-425: 425;
   --weight-465: 465;
+  --weight-560: 560;
   --weight-medium: 500;
   --weight-semibold: 600;
 
@@ -112,12 +113,14 @@
   --size-nav: var(--size-13);
   --weight-nav: var(--weight-425);
   --weight-nav-active: var(--weight-465);
-  /* Case study reading pair (2026-12-01): key phrases stand out in strong ink at 465,
+  /* Case study reading pair (2026-12-01): key phrases stand out in strong ink at 560,
      the rest of the paragraph steps back in muted ink at 425. */
-  --weight-key: var(--weight-465);
+  --weight-key: var(--weight-560);
   --weight-quiet: var(--weight-425);
-  /* Case study intro quote: body size + 2px (16 → 17px), set off by a rule on the left. */
-  --type-lead: var(--weight-key) calc(var(--size-body-fluid) + var(--px-2)) / 1.5 var(--font);
+  /* Body + 2px (16 → 17px): the case study intro quote and the homepage greeting. */
+  --size-lead: calc(var(--size-body-fluid) + var(--px-2));
+  /* Case study intro quote, set off by a rule on the left. */
+  --type-lead: var(--weight-465) var(--size-lead) / 1.5 var(--font);
 
   /* SPACE */
   --gap-hair: var(--px-2);      /* title + subtitle pairs */
@@ -166,7 +169,8 @@
   --sheet-wide-max: 1024px;     /* swipe file sheet */
   --sheet-inset: var(--px-24);  /* space around a sheet on desktop */
   --size-dismiss: var(--px-32);
-  --size-dismiss-hit-area: 44px;
+  --size-touch-target: 44px;
+  --size-dismiss-hit-area: var(--size-touch-target);
   --size-swipe-card: 276px;     /* sidebar swipe file card stops growing here (wide screens) */
   --size-focus-marker: var(--px-8);
   --measure: 65ch;              /* longest readable line */
@@ -184,6 +188,7 @@
   --dur-sheet: 240ms;    /* case study opening, with its overlay */
   --dur-sheet-out: 180ms;
   --dur-reveal: 700ms;   /* scroll reveal, kept from v1 */
+  --dur-logo-loop: 24s;  /* one pass through the mobile logo strip */
   --dur-image: 500ms;    /* real image resolving over the wireframe, kept from v1 */
   --stagger: 70ms;       /* siblings arriving together, capped at 6 */
   --reveal-blur: 10px;

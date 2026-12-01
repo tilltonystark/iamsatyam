@@ -41,7 +41,7 @@
   background: var(--bg-inverse);
 }
 .about-text { display: flex; flex-direction: column; gap: var(--gap-group); max-width: min(100% - 217px, 560px); position: relative; z-index: 1; } /* everything left of the badge (169 + 46 in from the edge), up to a comfortable line; Figma: 366 at 1024 */
-.about-text .hello { color: var(--text-strong); }
+.about-text .hello { font-size: var(--size-lead); color: var(--text-strong); }
 .about-text p { color: var(--text-muted); text-wrap: pretty; }
 .about-text p em { font-weight: var(--weight-regular); color: var(--text-body); }
 .about-badge { position: absolute; top: 0; right: 46px; width: 169px; pointer-events: none; } /* hangs from the top edge, 46px in from the right (Figma) */

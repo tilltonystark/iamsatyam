@@ -601,43 +601,43 @@
    "files": [
     {
      "file": "jumbo-hero-393.avif",
-     "bytes": 12517
+     "bytes": 12538
     },
     {
      "file": "jumbo-hero-393.webp",
-     "bytes": 13356
+     "bytes": 13348
     },
     {
      "file": "jumbo-hero-786.avif",
-     "bytes": 30655
+     "bytes": 30676
     },
     {
      "file": "jumbo-hero-786.webp",
-     "bytes": 34634
+     "bytes": 34682
     },
     {
      "file": "jumbo-hero-1125.avif",
-     "bytes": 47249
+     "bytes": 47434
     },
     {
      "file": "jumbo-hero-1125.webp",
-     "bytes": 55012
+     "bytes": 54932
     },
     {
      "file": "jumbo-hero-1572.avif",
-     "bytes": 68460
+     "bytes": 68430
     },
     {
      "file": "jumbo-hero-1572.webp",
-     "bytes": 84216
+     "bytes": 84304
     },
     {
      "file": "jumbo-hero-2250.avif",
-     "bytes": 101660
+     "bytes": 101897
     },
     {
      "file": "jumbo-hero-2250.webp",
-     "bytes": 134840
+     "bytes": 134888
     }
    ]
   },
@@ -654,131 +654,96 @@
    "files": [
     {
      "file": "jumbo-ludo-393.avif",
-     "bytes": 11392
+     "bytes": 12013
     },
     {
      "file": "jumbo-ludo-393.webp",
-     "bytes": 12462
+     "bytes": 13176
     },
     {
      "file": "jumbo-ludo-786.avif",
-     "bytes": 28365
+     "bytes": 30037
     },
     {
      "file": "jumbo-ludo-786.webp",
-     "bytes": 34004
+     "bytes": 34994
     },
     {
      "file": "jumbo-ludo-1125.avif",
-     "bytes": 44216
+     "bytes": 46490
     },
     {
      "file": "jumbo-ludo-1125.webp",
-     "bytes": 54956
+     "bytes": 55552
     },
     {
      "file": "jumbo-ludo-1572.avif",
-     "bytes": 64038
+     "bytes": 66707
     },
     {
      "file": "jumbo-ludo-1572.webp",
-     "bytes": 82568
+     "bytes": 85222
     },
     {
      "file": "jumbo-ludo-2250.avif",
-     "bytes": 98537
+     "bytes": 100314
     },
     {
      "file": "jumbo-ludo-2250.webp",
-     "bytes": 131220
+     "bytes": 132254
     }
    ]
   },
-  "jumbo-next-tournament": {
-   "w": 387,
+  "jumbo-handoff": {
+   "w": 786,
    "h": 440,
    "widths": [
-    387,
-    557,
-    774,
-    1161
+    393,
+    786,
+    1125,
+    1572,
+    2250
    ],
    "files": [
     {
-     "file": "jumbo-next-tournament-387.avif",
-     "bytes": 7863
+     "file": "jumbo-handoff-393.avif",
+     "bytes": 7715
     },
     {
-     "file": "jumbo-next-tournament-387.webp",
-     "bytes": 9364
+     "file": "jumbo-handoff-393.webp",
+     "bytes": 8726
     },
     {
-     "file": "jumbo-next-tournament-557.avif",
-     "bytes": 11052
+     "file": "jumbo-handoff-786.avif",
+     "bytes": 18847
     },
     {
-     "file": "jumbo-next-tournament-557.webp",
-     "bytes": 14534
+     "file": "jumbo-handoff-786.webp",
+     "bytes": 23498
     },
     {
-     "file": "jumbo-next-tournament-774.avif",
-     "bytes": 15187
+     "file": "jumbo-handoff-1125.avif",
+     "bytes": 28551
     },
     {
-     "file": "jumbo-next-tournament-774.webp",
-     "bytes": 20936
+     "file": "jumbo-handoff-1125.webp",
+     "bytes": 38498
     },
     {
-     "file": "jumbo-next-tournament-1161.avif",
-     "bytes": 19160
+     "file": "jumbo-handoff-1572.avif",
+     "bytes": 38278
     },
     {
-     "file": "jumbo-next-tournament-1161.webp",
-     "bytes": 32390
-    }
-   ]
-  },
-  "jumbo-seat-pool": {
-   "w": 387,
-   "h": 440,
-   "widths": [
-    387,
-    557,
-    774,
-    1161
-   ],
-   "files": [
-    {
-     "file": "jumbo-seat-pool-387.avif",
-     "bytes": 11732
+     "file": "jumbo-handoff-1572.webp",
+     "bytes": 55980
     },
     {
-     "file": "jumbo-seat-pool-387.webp",
-     "bytes": 14136
+     "file": "jumbo-handoff-2250.avif",
+     "bytes": 55632
     },
     {
-     "file": "jumbo-seat-pool-557.avif",
-     "bytes": 17654
-    },
-    {
-     "file": "jumbo-seat-pool-557.webp",
-     "bytes": 23398
-    },
-    {
-     "file": "jumbo-seat-pool-774.avif",
-     "bytes": 24482
-    },
-    {
-     "file": "jumbo-seat-pool-774.webp",
-     "bytes": 35590
-    },
-    {
-     "file": "jumbo-seat-pool-1161.avif",
-     "bytes": 33000
-    },
-    {
-     "file": "jumbo-seat-pool-1161.webp",
-     "bytes": 58136
+     "file": "jumbo-handoff-2250.webp",
+     "bytes": 86564
     }
    ]
   },
@@ -795,43 +760,43 @@
    "files": [
     {
      "file": "jumbo-wallet-393.avif",
-     "bytes": 9989
+     "bytes": 10029
     },
     {
      "file": "jumbo-wallet-393.webp",
-     "bytes": 12156
+     "bytes": 12202
     },
     {
      "file": "jumbo-wallet-786.avif",
-     "bytes": 25876
+     "bytes": 25898
     },
     {
      "file": "jumbo-wallet-786.webp",
-     "bytes": 31302
+     "bytes": 31346
     },
     {
      "file": "jumbo-wallet-1125.avif",
-     "bytes": 41329
+     "bytes": 41293
     },
     {
      "file": "jumbo-wallet-1125.webp",
-     "bytes": 51450
+     "bytes": 51508
     },
     {
      "file": "jumbo-wallet-1572.avif",
-     "bytes": 60776
+     "bytes": 60672
     },
     {
      "file": "jumbo-wallet-1572.webp",
-     "bytes": 79276
+     "bytes": 79318
     },
     {
      "file": "jumbo-wallet-2250.avif",
-     "bytes": 93706
+     "bytes": 93850
     },
     {
      "file": "jumbo-wallet-2250.webp",
-     "bytes": 124210
+     "bytes": 124306
     }
    ]
   },

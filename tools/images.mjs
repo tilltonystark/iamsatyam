@@ -47,8 +47,7 @@ const HOME = [
 const CASE_STUDIES = [
   ['jumbo-hero', 786],
   ['jumbo-ludo', 786],
-  ['jumbo-next-tournament', 387],
-  ['jumbo-seat-pool', 387],
+  ['jumbo-handoff', 786],
   ['jumbo-wallet', 786],
   ['zorro-hero', 786],
   ['zorro-tests', 786],

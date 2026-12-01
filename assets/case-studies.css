@@ -69,6 +69,76 @@
   padding: var(--gap-inline) var(--gap-group);
 }
 
+/* Long-form story sheet (Jumbo, Figma 411:57929): page-coloured sheet so
+   surface cards and sunken callouts read as they do in Figma. */
+.case-sheet.is-story { background: var(--bg-page); }
+.case-sheet.is-story .case-media { border-radius: var(--radius-large); }
+
+.case-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-chapter);
+  border-block-start: thin solid var(--border-default);
+  padding-block-start: var(--gap-chapter);
+  margin-block-start: var(--gap-section);
+}
+
+.case-head,
+.case-callout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-stack);
+}
+
+.case-head > p:last-child,
+.case-point > p { max-inline-size: var(--measure); }
+
+.case-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-chapter) var(--gap-list);
+}
+
+.case-point,
+.case-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-inline);
+}
+
+.case-callout {
+  padding: var(--gap-list);
+  border-radius: var(--radius-large);
+  background: var(--bg-sunken);
+}
+
+.case-steps,
+.case-outcomes {
+  display: grid;
+  gap: var(--gap-group);
+  align-items: start;
+  padding: 0;
+  list-style: none;
+}
+
+.case-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.case-outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.case-card {
+  padding: var(--gap-list);
+  border: thin solid var(--border-subtle);
+  border-radius: var(--radius-large);
+  background: var(--bg-surface);
+}
+
+.case-outcomes .case-card { gap: var(--gap-group); }
+
+.case-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-inline);
+}
+
 @media (min-width: 720px) {
   .case-sheet {
     /* Keep the Figma ratio (834 / 1024) as the site grows to its page cap. */
@@ -82,6 +152,9 @@
 @media (max-width: 719px) {
   .case-sheet .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-prose { max-inline-size: none; }
+  .case-points,
+  .case-steps,
+  .case-outcomes { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

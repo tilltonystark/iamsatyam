@@ -74,7 +74,10 @@ const CASE_STUDIES = [
   profile: 'screen',
   // Full-width artwork grows to 1125 CSS px when the site reaches its cap.
   widths: width === 786 ? [393, 786, 1125, 1572, 2250] : [385, 557, 770, 1155],
-}));
+})).concat([
+  // Testimonial portrait: Suchit, Zorro's founder (photo he shared, screenshot frame trimmed).
+  { name: 'zorro-suchit', src: 'case-studies/zorro-suchit.png', slot: [40, 40], profile: 'photo' },
+]);
 
 async function build(entry, group) {
   const input = path.join(SRC, entry.src);

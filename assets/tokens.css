@@ -167,6 +167,7 @@
   --sheet-wide-max: 1024px;     /* swipe file sheet */
   --sheet-inset: var(--px-24);  /* space around a sheet on desktop */
   --size-dismiss: var(--px-32);
+  --size-avatar: 40px;          /* testimonial portrait */
   --size-dismiss-hit-area: 44px;
   --size-swipe-card: 276px;     /* sidebar swipe file card stops growing here (wide screens) */
   --size-focus-marker: var(--px-8);

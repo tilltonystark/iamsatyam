@@ -906,6 +906,59 @@
     }
    ]
   },
+  "zorro-bulk": {
+   "w": 786,
+   "h": 174,
+   "widths": [
+    393,
+    786,
+    1125,
+    1572,
+    2250
+   ],
+   "files": [
+    {
+     "file": "zorro-bulk-393.avif",
+     "bytes": 2273
+    },
+    {
+     "file": "zorro-bulk-393.webp",
+     "bytes": 2848
+    },
+    {
+     "file": "zorro-bulk-786.avif",
+     "bytes": 6573
+    },
+    {
+     "file": "zorro-bulk-786.webp",
+     "bytes": 8534
+    },
+    {
+     "file": "zorro-bulk-1125.avif",
+     "bytes": 10586
+    },
+    {
+     "file": "zorro-bulk-1125.webp",
+     "bytes": 13936
+    },
+    {
+     "file": "zorro-bulk-1572.avif",
+     "bytes": 15532
+    },
+    {
+     "file": "zorro-bulk-1572.webp",
+     "bytes": 21090
+    },
+    {
+     "file": "zorro-bulk-2250.avif",
+     "bytes": 24665
+    },
+    {
+     "file": "zorro-bulk-2250.webp",
+     "bytes": 32522
+    }
+   ]
+  },
   "zorro-run-detail": {
    "w": 786,
    "h": 491,
@@ -959,94 +1012,6 @@
     }
    ]
   },
-  "zorro-agent-working": {
-   "w": 385,
-   "h": 268,
-   "widths": [
-    385,
-    557,
-    770,
-    1155
-   ],
-   "files": [
-    {
-     "file": "zorro-agent-working-385.avif",
-     "bytes": 2803
-    },
-    {
-     "file": "zorro-agent-working-385.webp",
-     "bytes": 3206
-    },
-    {
-     "file": "zorro-agent-working-557.avif",
-     "bytes": 4480
-    },
-    {
-     "file": "zorro-agent-working-557.webp",
-     "bytes": 5748
-    },
-    {
-     "file": "zorro-agent-working-770.avif",
-     "bytes": 7415
-    },
-    {
-     "file": "zorro-agent-working-770.webp",
-     "bytes": 8842
-    },
-    {
-     "file": "zorro-agent-working-1155.avif",
-     "bytes": 11436
-    },
-    {
-     "file": "zorro-agent-working-1155.webp",
-     "bytes": 14950
-    }
-   ]
-  },
-  "zorro-agent-input": {
-   "w": 385,
-   "h": 268,
-   "widths": [
-    385,
-    557,
-    770,
-    1155
-   ],
-   "files": [
-    {
-     "file": "zorro-agent-input-385.avif",
-     "bytes": 4969
-    },
-    {
-     "file": "zorro-agent-input-385.webp",
-     "bytes": 6070
-    },
-    {
-     "file": "zorro-agent-input-557.avif",
-     "bytes": 8708
-    },
-    {
-     "file": "zorro-agent-input-557.webp",
-     "bytes": 11252
-    },
-    {
-     "file": "zorro-agent-input-770.avif",
-     "bytes": 13574
-    },
-    {
-     "file": "zorro-agent-input-770.webp",
-     "bytes": 16920
-    },
-    {
-     "file": "zorro-agent-input-1155.avif",
-     "bytes": 23140
-    },
-    {
-     "file": "zorro-agent-input-1155.webp",
-     "bytes": 28900
-    }
-   ]
-  },
   "zorro-setup": {
    "w": 786,
    "h": 440,
@@ -1097,6 +1062,270 @@
     {
      "file": "zorro-setup-2250.webp",
      "bytes": 43320
+    }
+   ]
+  },
+  "zorro-agent-working": {
+   "w": 385,
+   "h": 268,
+   "widths": [
+    385,
+    557,
+    770,
+    1155
+   ],
+   "files": [
+    {
+     "file": "zorro-agent-working-385.avif",
+     "bytes": 4446
+    },
+    {
+     "file": "zorro-agent-working-385.webp",
+     "bytes": 5218
+    },
+    {
+     "file": "zorro-agent-working-557.avif",
+     "bytes": 7516
+    },
+    {
+     "file": "zorro-agent-working-557.webp",
+     "bytes": 9086
+    },
+    {
+     "file": "zorro-agent-working-770.avif",
+     "bytes": 10691
+    },
+    {
+     "file": "zorro-agent-working-770.webp",
+     "bytes": 13734
+    },
+    {
+     "file": "zorro-agent-working-1155.avif",
+     "bytes": 16017
+    },
+    {
+     "file": "zorro-agent-working-1155.webp",
+     "bytes": 21348
+    }
+   ]
+  },
+  "zorro-agent-input": {
+   "w": 385,
+   "h": 268,
+   "widths": [
+    385,
+    557,
+    770,
+    1155
+   ],
+   "files": [
+    {
+     "file": "zorro-agent-input-385.avif",
+     "bytes": 4757
+    },
+    {
+     "file": "zorro-agent-input-385.webp",
+     "bytes": 6070
+    },
+    {
+     "file": "zorro-agent-input-557.avif",
+     "bytes": 8472
+    },
+    {
+     "file": "zorro-agent-input-557.webp",
+     "bytes": 11252
+    },
+    {
+     "file": "zorro-agent-input-770.avif",
+     "bytes": 13335
+    },
+    {
+     "file": "zorro-agent-input-770.webp",
+     "bytes": 16920
+    },
+    {
+     "file": "zorro-agent-input-1155.avif",
+     "bytes": 22892
+    },
+    {
+     "file": "zorro-agent-input-1155.webp",
+     "bytes": 28900
+    }
+   ]
+  },
+  "zorro-stages": {
+   "w": 385,
+   "h": 440,
+   "widths": [
+    385,
+    557,
+    770,
+    1155
+   ],
+   "files": [
+    {
+     "file": "zorro-stages-385.avif",
+     "bytes": 2063
+    },
+    {
+     "file": "zorro-stages-385.webp",
+     "bytes": 3064
+    },
+    {
+     "file": "zorro-stages-557.avif",
+     "bytes": 3133
+    },
+    {
+     "file": "zorro-stages-557.webp",
+     "bytes": 5460
+    },
+    {
+     "file": "zorro-stages-770.avif",
+     "bytes": 4546
+    },
+    {
+     "file": "zorro-stages-770.webp",
+     "bytes": 8296
+    },
+    {
+     "file": "zorro-stages-1155.avif",
+     "bytes": 6556
+    },
+    {
+     "file": "zorro-stages-1155.webp",
+     "bytes": 13956
+    }
+   ]
+  },
+  "zorro-credentials": {
+   "w": 385,
+   "h": 440,
+   "widths": [
+    385,
+    557,
+    770,
+    1155
+   ],
+   "files": [
+    {
+     "file": "zorro-credentials-385.avif",
+     "bytes": 3743
+    },
+    {
+     "file": "zorro-credentials-385.webp",
+     "bytes": 4682
+    },
+    {
+     "file": "zorro-credentials-557.avif",
+     "bytes": 5453
+    },
+    {
+     "file": "zorro-credentials-557.webp",
+     "bytes": 7428
+    },
+    {
+     "file": "zorro-credentials-770.avif",
+     "bytes": 7786
+    },
+    {
+     "file": "zorro-credentials-770.webp",
+     "bytes": 10964
+    },
+    {
+     "file": "zorro-credentials-1155.avif",
+     "bytes": 11575
+    },
+    {
+     "file": "zorro-credentials-1155.webp",
+     "bytes": 17070
+    }
+   ]
+  },
+  "zorro-report-before": {
+   "w": 385,
+   "h": 440,
+   "widths": [
+    385,
+    557,
+    770,
+    1155
+   ],
+   "files": [
+    {
+     "file": "zorro-report-before-385.avif",
+     "bytes": 13816
+    },
+    {
+     "file": "zorro-report-before-385.webp",
+     "bytes": 18978
+    },
+    {
+     "file": "zorro-report-before-557.avif",
+     "bytes": 22467
+    },
+    {
+     "file": "zorro-report-before-557.webp",
+     "bytes": 30244
+    },
+    {
+     "file": "zorro-report-before-770.avif",
+     "bytes": 33294
+    },
+    {
+     "file": "zorro-report-before-770.webp",
+     "bytes": 45202
+    },
+    {
+     "file": "zorro-report-before-1155.avif",
+     "bytes": 52084
+    },
+    {
+     "file": "zorro-report-before-1155.webp",
+     "bytes": 75352
+    }
+   ]
+  },
+  "zorro-report-after": {
+   "w": 385,
+   "h": 440,
+   "widths": [
+    385,
+    557,
+    770,
+    1155
+   ],
+   "files": [
+    {
+     "file": "zorro-report-after-385.avif",
+     "bytes": 11340
+    },
+    {
+     "file": "zorro-report-after-385.webp",
+     "bytes": 13958
+    },
+    {
+     "file": "zorro-report-after-557.avif",
+     "bytes": 16369
+    },
+    {
+     "file": "zorro-report-after-557.webp",
+     "bytes": 20288
+    },
+    {
+     "file": "zorro-report-after-770.avif",
+     "bytes": 21964
+    },
+    {
+     "file": "zorro-report-after-770.webp",
+     "bytes": 27082
+    },
+    {
+     "file": "zorro-report-after-1155.avif",
+     "bytes": 29081
+    },
+    {
+     "file": "zorro-report-after-1155.webp",
+     "bytes": 39368
     }
    ]
   },
@@ -1155,7 +1384,7 @@
   },
   "zorro-evidence": {
    "w": 786,
-   "h": 390,
+   "h": 197,
    "widths": [
     393,
     786,
@@ -1166,96 +1395,219 @@
    "files": [
     {
      "file": "zorro-evidence-393.avif",
-     "bytes": 3366
+     "bytes": 2063
     },
     {
      "file": "zorro-evidence-393.webp",
-     "bytes": 3896
+     "bytes": 2546
     },
     {
      "file": "zorro-evidence-786.avif",
-     "bytes": 8777
+     "bytes": 6068
     },
     {
      "file": "zorro-evidence-786.webp",
-     "bytes": 10720
+     "bytes": 7202
     },
     {
      "file": "zorro-evidence-1125.avif",
-     "bytes": 14167
+     "bytes": 9886
     },
     {
      "file": "zorro-evidence-1125.webp",
-     "bytes": 17188
+     "bytes": 11592
     },
     {
      "file": "zorro-evidence-1572.avif",
-     "bytes": 20942
+     "bytes": 14810
     },
     {
      "file": "zorro-evidence-1572.webp",
-     "bytes": 26252
+     "bytes": 18416
     },
     {
      "file": "zorro-evidence-2250.avif",
-     "bytes": 30202
+     "bytes": 20959
     },
     {
      "file": "zorro-evidence-2250.webp",
-     "bytes": 41038
+     "bytes": 27476
     }
    ]
   },
-  "zorro-states": {
-   "w": 786,
-   "h": 440,
+  "zorro-state-empty": {
+   "w": 385,
+   "h": 241,
    "widths": [
-    393,
-    786,
-    1125,
-    1572,
-    2250
+    385,
+    557,
+    770,
+    1155
    ],
    "files": [
     {
-     "file": "zorro-states-393.avif",
-     "bytes": 6500
+     "file": "zorro-state-empty-385.avif",
+     "bytes": 2185
     },
     {
-     "file": "zorro-states-393.webp",
-     "bytes": 7898
+     "file": "zorro-state-empty-385.webp",
+     "bytes": 2844
     },
     {
-     "file": "zorro-states-786.avif",
-     "bytes": 19892
+     "file": "zorro-state-empty-557.avif",
+     "bytes": 3302
     },
     {
-     "file": "zorro-states-786.webp",
-     "bytes": 24662
+     "file": "zorro-state-empty-557.webp",
+     "bytes": 4852
     },
     {
-     "file": "zorro-states-1125.avif",
-     "bytes": 27503
+     "file": "zorro-state-empty-770.avif",
+     "bytes": 5066
     },
     {
-     "file": "zorro-states-1125.webp",
-     "bytes": 39174
+     "file": "zorro-state-empty-770.webp",
+     "bytes": 7628
     },
     {
-     "file": "zorro-states-1572.avif",
-     "bytes": 44010
+     "file": "zorro-state-empty-1155.avif",
+     "bytes": 9071
     },
     {
-     "file": "zorro-states-1572.webp",
-     "bytes": 58108
+     "file": "zorro-state-empty-1155.webp",
+     "bytes": 12516
+    }
+   ]
+  },
+  "zorro-state-suite": {
+   "w": 385,
+   "h": 241,
+   "widths": [
+    385,
+    557,
+    770,
+    1155
+   ],
+   "files": [
+    {
+     "file": "zorro-state-suite-385.avif",
+     "bytes": 3256
     },
     {
-     "file": "zorro-states-2250.avif",
-     "bytes": 63442
+     "file": "zorro-state-suite-385.webp",
+     "bytes": 4412
     },
     {
-     "file": "zorro-states-2250.webp",
-     "bytes": 86808
+     "file": "zorro-state-suite-557.avif",
+     "bytes": 5321
+    },
+    {
+     "file": "zorro-state-suite-557.webp",
+     "bytes": 7012
+    },
+    {
+     "file": "zorro-state-suite-770.avif",
+     "bytes": 7526
+    },
+    {
+     "file": "zorro-state-suite-770.webp",
+     "bytes": 10354
+    },
+    {
+     "file": "zorro-state-suite-1155.avif",
+     "bytes": 12339
+    },
+    {
+     "file": "zorro-state-suite-1155.webp",
+     "bytes": 16578
+    }
+   ]
+  },
+  "zorro-state-no-results": {
+   "w": 385,
+   "h": 241,
+   "widths": [
+    385,
+    557,
+    770,
+    1155
+   ],
+   "files": [
+    {
+     "file": "zorro-state-no-results-385.avif",
+     "bytes": 2071
+    },
+    {
+     "file": "zorro-state-no-results-385.webp",
+     "bytes": 2686
+    },
+    {
+     "file": "zorro-state-no-results-557.avif",
+     "bytes": 3684
+    },
+    {
+     "file": "zorro-state-no-results-557.webp",
+     "bytes": 4238
+    },
+    {
+     "file": "zorro-state-no-results-770.avif",
+     "bytes": 5526
+    },
+    {
+     "file": "zorro-state-no-results-770.webp",
+     "bytes": 7018
+    },
+    {
+     "file": "zorro-state-no-results-1155.avif",
+     "bytes": 8391
+    },
+    {
+     "file": "zorro-state-no-results-1155.webp",
+     "bytes": 11302
+    }
+   ]
+  },
+  "zorro-state-run-failed": {
+   "w": 385,
+   "h": 241,
+   "widths": [
+    385,
+    557,
+    770,
+    1155
+   ],
+   "files": [
+    {
+     "file": "zorro-state-run-failed-385.avif",
+     "bytes": 2654
+    },
+    {
+     "file": "zorro-state-run-failed-385.webp",
+     "bytes": 3452
+    },
+    {
+     "file": "zorro-state-run-failed-557.avif",
+     "bytes": 4389
+    },
+    {
+     "file": "zorro-state-run-failed-557.webp",
+     "bytes": 6256
+    },
+    {
+     "file": "zorro-state-run-failed-770.avif",
+     "bytes": 6639
+    },
+    {
+     "file": "zorro-state-run-failed-770.webp",
+     "bytes": 9642
+    },
+    {
+     "file": "zorro-state-run-failed-1155.avif",
+     "bytes": 11706
+    },
+    {
+     "file": "zorro-state-run-failed-1155.webp",
+     "bytes": 15778
     }
    ]
   },
@@ -1309,6 +1661,41 @@
     {
      "file": "vertera-hero-2250.webp",
      "bytes": 83138
+    }
+   ]
+  },
+  "zorro-suchit": {
+   "w": 40,
+   "h": 40,
+   "widths": [
+    40,
+    80,
+    120
+   ],
+   "files": [
+    {
+     "file": "zorro-suchit-40.avif",
+     "bytes": 888
+    },
+    {
+     "file": "zorro-suchit-40.webp",
+     "bytes": 748
+    },
+    {
+     "file": "zorro-suchit-80.avif",
+     "bytes": 1902
+    },
+    {
+     "file": "zorro-suchit-80.webp",
+     "bytes": 1734
+    },
+    {
+     "file": "zorro-suchit-120.avif",
+     "bytes": 2998
+    },
+    {
+     "file": "zorro-suchit-120.webp",
+     "bytes": 2924
     }
    ]
   }

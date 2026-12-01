@@ -66,8 +66,12 @@
   content: ""; position: absolute; inset: 0; pointer-events: none;
   border: thin solid var(--border-default); border-radius: inherit;
 }
-.project-text { color: var(--text-muted); }
-.project-text em { color: var(--text-strong); }
+/* Frame the panoramic export at the cover ratio without cropping out the games. */
+.project-media.has-cover.is-panoramic { aspect-ratio: 10 / 7; background: var(--bg-surface); }
+.project-media.has-cover.is-panoramic picture { width: 100%; }
+.project-text { display: grid; gap: var(--gap-inline); color: var(--text-muted); }
+.project-text header { display: grid; gap: var(--gap-hair); }
+.project-text .project-meta { text-transform: none; letter-spacing: var(--track-body); }
 @media (hover: hover) and (pointer: fine) {
   .project-link { transition: box-shadow var(--dur-hover) ease; }
   .project-link:hover { box-shadow: var(--shadow-photo); }

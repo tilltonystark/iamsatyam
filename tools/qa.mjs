@@ -13,11 +13,18 @@ const check = async (frame, label) => frame.evaluate(async label => {
   await new Promise(r => setTimeout(r, 400)); scrollTo(0, 0); await new Promise(r => setTimeout(r, 300));
   const issues = [];
   if (document.documentElement.scrollWidth > innerWidth) issues.push(`horizontal overflow ${document.documentElement.scrollWidth}>${innerWidth}`);
-  const blocks = ['.about', '#work .feature:nth-child(1)', '#work .feature:nth-child(2)', '#work .feature:nth-child(3)', '.process', '.note-paper', '.photos'].map(s => [s, document.querySelector(s).getBoundingClientRect()]);
+  const blocks = ['.about', '#work .feature:nth-child(1)', '#work .feature:nth-child(2)', '.process', '.note-paper', '.photos'].map(s => [s, document.querySelector(s).getBoundingClientRect()]);
   for (let i = 1; i < blocks.length; i++) if (blocks[i][1].top < blocks[i - 1][1].bottom - 0.5) issues.push(`overlap ${blocks[i - 1][0]} / ${blocks[i][0]}`);
   const R = s => document.querySelector(s).getBoundingClientRect();
-  const gaps = { 'about→zorro': [R('.about').bottom, R('#work .feature:nth-child(1)').top, 32], 'zorro→jumbo': [R('#work .feature:nth-child(1)').bottom, R('#work .feature:nth-child(2)').top, 32], 'jumbo→vertera': [R('#work .feature:nth-child(2)').bottom, R('#work .feature:nth-child(3)').top, 32], 'vertera→process': [R('#work').bottom, R('.process').top, 44], 'process→note': [R('.process').bottom, R('.note-paper').top, 44] };
+  const gaps = { 'about→zorro': [R('.about').bottom, R('#work .feature:nth-child(1)').top, 32], 'zorro→jumbo': [R('#work .feature:nth-child(1)').bottom, R('#work .feature:nth-child(2)').top, 32], 'jumbo→process': [R('#work').bottom, R('.process').top, 44], 'process→note': [R('.process').bottom, R('.note-paper').top, 44] };
   for (const [k, [a, z, want]] of Object.entries(gaps)) if (Math.abs(z - a - want) > 1) issues.push(`${k} is ${Math.round(z - a)}px, expected ${want}px`);
+  const jumboText = R('#work .feature:nth-child(2) .project-text');
+  const jumboCover = R('[data-case-study="case-jumbo"]');
+  const zorroCover = R('[data-case-study="case-zorro"]');
+  if (R('[data-case-study="case-vertera"]').width) issues.push('VerteraHealth appears on the homepage');
+  if (innerWidth >= 720 && jumboCover.left < jumboText.right) issues.push('Jumbo cover is not to the right of its description');
+  if (innerWidth < 720 && jumboCover.bottom > jumboText.top) issues.push('Jumbo cover is not stacked above its description');
+  if (Math.abs(jumboCover.height - zorroCover.height) > 1) issues.push('case study covers have unequal heights');
   const pols = [...document.querySelectorAll('.polaroid')].map(e => e.getBoundingClientRect());
   const vis = Math.min(...pols.map(r => r.top)) - document.querySelector('.note-paper').getBoundingClientRect().bottom;
   if (Math.abs(vis - 44) > 2) issues.push(`polaroids are ${Math.round(vis)}px under the note, expected about 44px`);
@@ -45,7 +52,7 @@ const checkCaseStudies = async (frame, expectedWidth) => {
       ? getComputedStyle(element, '::before').content === '""'
       : style.backgroundColor === 'rgb(35, 35, 35)' && style.color === 'rgb(255, 255, 255)';
   };
-  for (const project of ['jumbo', 'zorro', 'vertera']) {
+  for (const project of ['jumbo', 'zorro']) {
     const selector = `#case-${project}`;
     const link = `[data-case-study="case-${project}"]`;
     await frame.click(`.feature:has(${link}) .project-text`);

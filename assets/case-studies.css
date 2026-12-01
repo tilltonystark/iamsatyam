@@ -80,15 +80,28 @@
   gap: var(--gap-chapter);
   border-block-start: thin solid var(--border-default);
   padding-block-start: var(--gap-chapter);
-  margin-block-start: var(--gap-section);
+  margin-block-start: var(--gap-case-section);
 }
 
+/* Reading hierarchy, one step per level:
+   section  label 8 → title 12 → intro
+   point    heading 8 → paragraph, 28 between points
+   Every text block, callout and step list shares one reading column;
+   only images run the full sheet width. */
 .case-head,
 .case-callout {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-stack);
+  gap: var(--gap-inline);
 }
+
+.case-head > h3 + p,
+.case-callout > h4 + p { margin-block-start: var(--gap-tight); }
+
+.case-head h3,
+.case-point h4,
+.case-callout h4,
+.case-card h4 { text-wrap: balance; }
 
 .case-head > p:last-child,
 .case-point > p { max-inline-size: var(--measure); }
@@ -107,6 +120,7 @@
 }
 
 .case-callout {
+  max-inline-size: var(--measure);
   padding: var(--gap-list);
   border-radius: var(--radius-large);
   background: var(--bg-sunken);
@@ -121,7 +135,28 @@
   list-style: none;
 }
 
-.case-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Numbered steps: a quiet list in the reading column, not a row of cards. */
+.case-steps {
+  gap: 0;
+  max-inline-size: var(--measure);
+  border-block-end: thin solid var(--border-default);
+}
+
+.case-steps .case-card {
+  display: grid;
+  grid-template-columns: var(--px-32) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--gap-inline);
+  row-gap: var(--gap-tight);
+  padding: var(--gap-group) 0;
+  border: 0;
+  border-block-start: thin solid var(--border-default);
+  border-radius: 0;
+  background: none;
+}
+
+.case-steps .case-card > :not(:first-child) { grid-column: 2; }
+.case-steps .case-card > :first-child { grid-row: 1; }
 .case-outcomes { max-inline-size: var(--measure); }
 
 .case-card {
@@ -152,7 +187,6 @@
 @media (max-width: 719px) {
   .case-sheet .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-prose { max-inline-size: none; }
-  .case-steps { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

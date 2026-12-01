@@ -50,6 +50,13 @@ html { overscroll-behavior-y: none; }
 .rail-meta-group { display: inline-flex; align-items: center; gap: inherit; }
 .rail-meta svg, .meta-row svg { flex: none; }
 .rail-stack { display: flex; flex-direction: column; gap: var(--gap-list); margin-top: auto; padding-top: var(--gap-list); } /* cards sit at the bottom of the sidebar, 24px from the edge */
+.rail-social { display: flex; align-items: center; gap: var(--gap-stack); font-size: var(--size-nav); font-weight: var(--weight-nav); letter-spacing: var(--track-nav); color: var(--text-muted); } /* Figma 453:28963: 13px nav type, 12px between items */
+.rail-social a { display: block; border-radius: var(--radius-tile); }
+.rail-social img { display: block; border-radius: var(--radius-tile); }
+@media (prefers-reduced-motion: no-preference) {
+  .rail-social a { transition: scale var(--dur-press) var(--ease-enter); }
+  .rail-social a:active { scale: var(--press-scale); }
+}
 
 /* Nav: at the top of the sidebar, under the meta row. A small square marks the active item and
    slides to whichever item becomes active. Muted → body on hover → strong when active. */

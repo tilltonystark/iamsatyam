@@ -23,6 +23,9 @@ const PROFILES = {
 const HOME = [
   { name: 'video-card', src: 'home/video-card.png', slot: [235, 156], profile: 'photo', crop: { x: .0205, y: .002, w: .959, h: .99 }, tint: { r: 3, g: 26, b: 44, alpha: .16 } },
   { name: 'swipe-cover', src: 'home/swipe-cover@3x.png', slot: [235, 178], profile: 'flat' },
+  // Sidebar social icons (Figma 453:28963), 18px squares.
+  { name: 'social-x', src: 'home/social-x@3x.png', slot: [18, 18], profile: 'flat' },
+  { name: 'social-linkedin', src: 'home/social-linkedin@3x.png', slot: [18, 18], profile: 'flat' },
   { name: 'about-badge', src: 'home/about-badge@3x.png', slot: [169, 259], profile: 'flat' },
   // Case study covers (Figma "Cover", 385:57750): each cover is one composed frame, exported at 3×.
   // Zorro and VerteraHealth carry a 3px shadow margin; the crop trims it back to the frame.

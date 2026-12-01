@@ -47,6 +47,7 @@ html { overscroll-behavior-y: none; }
 }
 .rail-meta, .meta-row { display: flex; align-items: center; gap: var(--gap-inline); min-height: 20px; white-space: nowrap; font-size: var(--size-nav); } /* the whole sidebar top (meta, nav, Book a call) is 13px */
 .rail-meta .sep, .meta-row .sep { flex: none; width: var(--gap-hair); height: var(--gap-hair); border-radius: var(--radius-pill); background: currentColor; opacity: .75; }
+.rail-meta-group { display: inline-flex; align-items: center; gap: inherit; }
 .rail-meta svg, .meta-row svg { flex: none; }
 .rail-stack { display: flex; flex-direction: column; gap: var(--gap-list); margin-top: auto; padding-top: var(--gap-list); } /* cards sit at the bottom of the sidebar, 24px from the edge */
 
@@ -123,10 +124,12 @@ html { overscroll-behavior-y: none; }
   .page { --grid-columns: 4; --grid-margin: var(--px-16); }
   .rail {
     grid-column: 1 / -1; position: static; height: auto; overflow: visible; padding-bottom: 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--gap-stack);
   }
   .rail-meta { flex-wrap: wrap; row-gap: var(--gap-hair); }
-  .rail-cta { margin: 0; }
+  .rail-cta { grid-column: 2; grid-row: 1; margin: 0; align-self: center; }
+  .rail-nav, .rail-stack { grid-column: 1 / -1; }
   .rail-nav {
     padding: var(--gap-hair);
     border: thin solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface);

@@ -176,8 +176,8 @@
     mask-image: linear-gradient(to right, transparent, var(--text-strong) var(--gap-inline), var(--text-strong) calc(100% - var(--gap-inline)), transparent);
   }
   .card-swipe > picture img { height: 100%; object-position: center bottom; }
-  .about { min-height: 0; }
-  .about-badge { position: relative; right: auto; top: auto; align-self: center; margin-block: calc(-1 * var(--gap-section)) 0; order: -1; }
+  .about { min-height: 0; padding-block-start: 0; }
+  .about-badge { position: relative; right: auto; top: auto; align-self: center; order: -1; }
   .about-text { max-width: none; }
   .process-board { padding-top: var(--gap-section); }
   .process-row { width: 100%; }

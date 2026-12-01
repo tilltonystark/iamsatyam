@@ -40,6 +40,8 @@
   --size-body-fluid: clamp(14px, calc(14px + (100vw - 1024px) / 416), 15px);
   --size-label-fluid: clamp(12px, calc(12px + (100vw - 1024px) / 416), 13px);
   --weight-regular: 400;
+  --weight-425: 425;
+  --weight-465: 465;
   --weight-medium: 500;
   --weight-semibold: 600;
 
@@ -88,6 +90,7 @@
   --border-subtle: var(--black-a5);  /* card edges, frames */
   --border-default: var(--black-a8); /* dividers */
   --border-strong: var(--black-a14); /* margin-note rule */
+  --border-quote: var(--px-2) solid var(--border-strong); /* case study intro quote */
 
   /* TYPE: four styles, no more. Use the shorthand vars below, never set size/weight by hand.
      Emphasis inside body text is --weight-medium (names) or --weight-semibold (key phrases); nothing else. */
@@ -107,8 +110,14 @@
   --weight-emphasis: var(--weight-medium);
   --weight-strong: var(--weight-semibold);
   --size-nav: var(--size-13);
-  --weight-nav: 425;
-  --weight-nav-active: 465;
+  --weight-nav: var(--weight-425);
+  --weight-nav-active: var(--weight-465);
+  /* Case study reading pair (2026-12-01): key phrases stand out in strong ink at 465,
+     the rest of the paragraph steps back in muted ink at 425. */
+  --weight-key: var(--weight-465);
+  --weight-quiet: var(--weight-425);
+  /* Case study intro quote: body size + 2px (16 → 17px), set off by a rule on the left. */
+  --type-lead: var(--weight-key) calc(var(--size-body-fluid) + var(--px-2)) / 1.5 var(--font);
 
   /* SPACE */
   --gap-hair: var(--px-2);      /* title + subtitle pairs */

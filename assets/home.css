@@ -48,9 +48,8 @@
 .about-divider { position: absolute; left: 0; top: 222px; width: 317px; pointer-events: none; }
 .worked-for { display: flex; flex-direction: column; gap: var(--gap-inline); position: relative; z-index: 1; }
 .worked-for .t-label { color: var(--text-faint); }
-.logos { display: flex; align-items: center; gap: var(--gap-list); flex-wrap: wrap; }
-.logos img { height: 14px; width: auto; }
-.logos img.is-small { height: 12.25px; }
+.logos { display: flex; align-items: center; gap: var(--gap-stack) var(--gap-list); flex-wrap: wrap; }
+/* Logos keep the size Figma draws each one at (372:51474); width/height live on the <img>. */
 
 /* ── Project rows ── */
 .content > #work {

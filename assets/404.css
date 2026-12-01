@@ -1,0 +1,54 @@
+/* Not-found page (404.html): one quiet column on the page colour, the homepage's type and buttons. */
+.lost {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--gap-inline);
+  min-block-size: 100dvh;
+  max-inline-size: calc(var(--measure) + 2 * var(--pad-page));
+  margin-inline: auto;
+  padding: var(--gap-end) var(--pad-page);
+}
+
+.lost .t-title { text-wrap: balance; }
+
+.lost-smiley { margin-block-end: var(--gap-group); }
+
+.lost-kicker { font-size: var(--size-nav); color: var(--text-muted); }
+
+.lost-copy { font: var(--type-body); letter-spacing: var(--track-body); color: var(--text-muted); }
+
+.lost-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-group);
+  margin-block-start: var(--gap-group);
+}
+
+/* Same filled pill as "Book a call" in the sidebar. */
+.lost-cta {
+  padding: var(--pad-chip);
+  border-radius: var(--radius-pill);
+  font-size: var(--size-nav);
+  background: var(--bg-action);
+  color: var(--text-on-action);
+  touch-action: manipulation;
+}
+.lost-cta:focus-visible { text-decoration: underline; }
+
+.lost-link { font-size: var(--size-nav); color: var(--text-muted); }
+
+@media (hover: hover) and (pointer: fine) {
+  .lost-cta { transition: background-color var(--dur-hover) ease; }
+  .lost-cta:hover { background: var(--bg-inverse); }
+  .lost-link { transition: color var(--dur-hover) ease; }
+  .lost-link:hover { color: var(--text-strong); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lost-cta { transition: background-color var(--dur-hover) ease, scale var(--dur-press) var(--ease-enter); }
+  .lost-cta:active { scale: var(--press-scale); }
+}
+
+.lost .t-title + .lost-copy { margin-block-start: var(--gap-tight); } /* label 8 → title 12 → copy, as in the case studies */

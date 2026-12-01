@@ -51,6 +51,12 @@
 .logo-pause, .logos.logo-copy { display: none; }
 .worked-for .t-label { color: var(--text-faint); }
 .logos { display: flex; align-items: center; gap: var(--gap-stack) var(--gap-list); flex-wrap: wrap; }
+.logos a { display: block; position: relative; padding-block: var(--gap-inline); margin-block: calc(-1 * var(--gap-inline)); } /* taller tap target, same layout */
+.logos a:focus-visible::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: var(--px-2); block-size: var(--px-2); background: var(--text-muted); }
+@media (hover: hover) and (pointer: fine) {
+  .logos img { transition: filter var(--dur-hover) ease; }
+  .logos a:hover img { filter: brightness(1.45); } /* the grey logo lifts toward white on the dark card */
+}
 /* Logos keep the size Figma draws each one at (372:51474); width/height live on the <img>. */
 
 /* ── Project rows ── */

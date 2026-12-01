@@ -39,6 +39,7 @@ if (workedFor) {
     const copy = logos.cloneNode(true);
     copy.classList.add('logo-copy');
     copy.setAttribute('aria-hidden', 'true');
+    copy.inert = true; // the copies are decoration: no repeated tab stops for the logo links
     logos.parentElement.append(copy);
   }
   pause.hidden = false;

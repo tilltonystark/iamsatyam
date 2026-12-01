@@ -62,6 +62,7 @@
 .project-media { display: grid; place-items: center; border-radius: var(--radius-card); box-shadow: inset 0 0 0 1px var(--border-subtle); padding-block: var(--gap-section); container-type: inline-size; }
 .project-media.is-wide { border-radius: var(--radius-large); }
 .project-media.has-cover { padding: 0; border-radius: var(--radius-card); background: none; box-shadow: none; } /* one composed Figma cover per case study, its own background and corners */
+.project-media.has-cover picture { inline-size: 100%; } /* the centred grid would otherwise shrink it to 0 until the image loads */
 .project-media.has-cover img { width: 100%; height: auto; }
 .project-media.has-cover::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -221,6 +222,13 @@
 .reveal { opacity: 0; filter: blur(var(--reveal-blur)); translate: 0 var(--reveal-rise); transition: opacity var(--dur-reveal) var(--ease-enter), filter var(--dur-reveal) var(--ease-enter), translate var(--dur-reveal) var(--ease-enter); transition-delay: var(--d, 0s); }
 .reveal.in { opacity: 1; filter: none; translate: none; }
 /* Images: a quiet surface first, then the image resolves over it (v1 rule). */
+/* Loading state: until its image arrives, every picture frame shows a sunken block in the image's exact
+   shape that breathes slowly, so the page never has holes. The image then resolves on top of it. */
+:is(.media, .case-media, .swipe-media, .polaroid picture, .step picture, .case-avatar):has(img.loading-blur:not(.is-loaded)) {
+  background-color: var(--bg-sunken);
+  animation: image-wait var(--dur-wait) ease-in-out infinite alternate;
+}
+@keyframes image-wait { to { background-color: var(--bg-surface); } }
 img.loading-blur { opacity: 0; filter: blur(8px); transition: opacity var(--dur-image) var(--ease-enter), filter var(--dur-image) var(--ease-enter); }
 img.loading-blur.is-loaded { opacity: 1; filter: none; }
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
 // Page motion for v2, carried over from v1's rules (notes/animation.md §5):
 // - blocks rise in from a soft blur as they reach the screen, siblings slightly staggered (max 6);
-// - each image starts as a quiet surface and resolves over it once it has loaded.
+// - each image starts as a placeholder block in its own shape and resolves over it once it has loaded.
 // Content is only hidden once this script runs, so nothing disappears without JavaScript.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -17,8 +17,8 @@ export function reveal(elements) {
   for (const el of elements) { el.classList.add('reveal'); io.observe(el); }
 }
 
+// Reduced motion keeps the placeholder block (still) but skips the fade; the CSS handles both.
 export function resolveImages(root = document) {
-  if (reduced) return;
   for (const img of root.querySelectorAll('img[data-resolve]')) {
     if (img.complete && img.naturalWidth) continue;            // already here: no entrance needed
     img.classList.add('loading-blur');

@@ -190,6 +190,7 @@
   --dur-sheet: 240ms;    /* case study opening, with its overlay */
   --dur-sheet-out: 180ms;
   --dur-reveal: 700ms;   /* scroll reveal, kept from v1 */
+  --dur-wait: 1200ms;    /* an image's placeholder block breathing while the image loads */
   --dur-logo-loop: 24s;  /* one pass through the mobile logo strip */
   --dur-image: 500ms;    /* real image resolving over the wireframe, kept from v1 */
   --stagger: 70ms;       /* siblings arriving together, capped at 6 */

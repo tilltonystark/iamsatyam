@@ -51,8 +51,8 @@ save(in_well(load('b9-run-failed.png').crop((430, 540, 1710, 1342)), tile, 60), 
 # Before / after (385 x 440 each).
 half = (1155, 1320)
 save(crop_to(load('b7-findings.png'), 385 / 440), 'zorro-report-before', half)
-o = Image.open(OUT + 'zorro-options@3x.png').convert('RGB').crop((596, 0, 1188, 864))
-save(crop_to(o, 385 / 440), 'zorro-report-after', half)
+# After: the product-area report frame, exported on its own at ~3x (884 px wide) by Satyam.
+save(crop_to(load('report-after.png'), 385 / 440), 'zorro-report-after', half)
 
 # Motion: stage illustrations beside the input-needed card (its own message and action).
 save(load('stage-illustrations.png'), 'zorro-stages', half)

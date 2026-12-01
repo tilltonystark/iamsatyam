@@ -30,3 +30,23 @@ export function resolveImages(root = document) {
 
 reveal(document.querySelectorAll('[data-reveal]'));
 resolveImages();
+
+const workedFor = document.querySelector('.worked-for');
+if (workedFor) {
+  const logos = workedFor.querySelector('.logos');
+  const pause = workedFor.querySelector('.logo-pause');
+  for (let i = 0; i < 3; i++) {
+    const copy = logos.cloneNode(true);
+    copy.classList.add('logo-copy');
+    copy.setAttribute('aria-hidden', 'true');
+    logos.parentElement.append(copy);
+  }
+  pause.hidden = false;
+  pause.addEventListener('click', () => {
+    pause.setAttribute('aria-pressed', String(pause.getAttribute('aria-pressed') !== 'true'));
+  });
+  new IntersectionObserver(([entry]) => {
+    workedFor.classList.toggle('is-visible', entry.isIntersecting);
+  }).observe(workedFor);
+  workedFor.classList.add('is-looping');
+}

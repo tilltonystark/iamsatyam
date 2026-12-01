@@ -47,6 +47,8 @@
 .about-badge { position: absolute; top: 0; right: 46px; width: 169px; pointer-events: none; } /* hangs from the top edge, 46px in from the right (Figma) */
 .about-divider { position: absolute; left: 0; top: 222px; width: 317px; pointer-events: none; }
 .worked-for { display: flex; flex-direction: column; gap: var(--gap-inline); position: relative; z-index: 1; }
+.worked-for-head { display: flex; align-items: center; justify-content: space-between; }
+.logo-pause, .logos.logo-copy { display: none; }
 .worked-for .t-label { color: var(--text-faint); }
 .logos { display: flex; align-items: center; gap: var(--gap-list); flex-wrap: wrap; }
 .logos img { height: 14px; width: auto; }
@@ -168,6 +170,13 @@
   .photos { overflow-x: clip; }
 }
 @media (max-width: 719px) {
+  .card-swipe { width: 100%; block-size: calc(var(--size-swipe-card) * 178 / 235); background: var(--bg-sunken); }
+  .card-swipe > picture {
+    inline-size: min(100%, calc(var(--size-swipe-card) + var(--gap-section)));
+    min-block-size: 0; justify-self: center;
+    mask-image: linear-gradient(to right, transparent, var(--text-strong) var(--gap-inline), var(--text-strong) calc(100% - var(--gap-inline)), transparent);
+  }
+  .card-swipe > picture img { height: 100%; object-position: center bottom; }
   .about { min-height: 0; }
   .about-badge { position: relative; right: auto; top: auto; align-self: center; margin-block: calc(-1 * var(--gap-section)) 0; order: -1; }
   .about-text { max-width: none; }
@@ -178,6 +187,35 @@
   .polaroid { margin-inline-end: 0; padding: 5px 5px 4px; gap: var(--gap-tight); }
   .polaroid img { width: min(40vw, calc(var(--w) * 1px)); height: auto; }
   .photos { margin-bottom: -20px; }
+}
+
+/* A static, scrollable row is the fallback and the reduced motion presentation. */
+@media (max-width: 719px) {
+  .logo-viewport { overflow-x: auto; scrollbar-width: none; }
+  .logo-track { display: flex; inline-size: max-content; }
+  .logos { flex: none; flex-wrap: nowrap; }
+  .logos li { flex: none; }
+}
+@media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
+  .worked-for.is-looping .logo-viewport {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, var(--text-strong) var(--gap-group), var(--text-strong) calc(100% - var(--gap-group)), transparent);
+  }
+  .worked-for.is-looping .logos { display: flex; padding-inline-end: var(--gap-list); }
+  .worked-for.is-looping .logo-track { animation: logo-loop var(--dur-logo-loop) linear infinite paused; }
+  .worked-for.is-looping.is-visible:not(:has(.logo-pause[aria-pressed="true"])) .logo-track { animation-play-state: running; }
+  .logo-pause {
+    display: grid; place-items: center; position: relative;
+    inline-size: var(--gap-chapter); block-size: var(--gap-chapter);
+    border-radius: var(--radius-small); color: var(--text-muted);
+    touch-action: manipulation;
+  }
+  .logo-pause::after { content: ""; position: absolute; inset: calc((var(--gap-chapter) - var(--size-touch-target)) / 2); }
+  .logo-pause svg { inline-size: var(--gap-group); }
+  .logo-play-icon, .logo-pause[aria-pressed="true"] .logo-pause-icon { display: none; }
+  .logo-pause[aria-pressed="true"] .logo-play-icon { display: block; }
+  /* Four identical groups share the track. Moving by one group brings the first repeat into place. */
+  @keyframes logo-loop { to { transform: translateX(-25%); } }
 }
 
 /* ── Arrival: blocks rise in from a soft blur as they reach the screen (v1 rule) ── */

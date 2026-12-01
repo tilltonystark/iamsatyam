@@ -34,7 +34,19 @@ const check = async (frame, label) => frame.evaluate(async label => {
   const clipped = [...document.querySelectorAll('p, h1, h2, span, figcaption, a, li')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== 'visible').map(e => e.className || e.tagName);
   if (clipped.length) issues.push('clipped text: ' + clipped.slice(0, 5).join(', '));
   const dot = document.querySelector('.nav-dot').getBoundingClientRect(), cur = document.querySelector('.rail-nav [aria-current]').getBoundingClientRect();
-  if (Math.abs((dot.top + dot.height / 2) - (cur.top + cur.height / 2)) > 2) issues.push('nav dot not beside the active item');
+  if (innerWidth >= 720 && Math.abs((dot.top + dot.height / 2) - (cur.top + cur.height / 2)) > 2) issues.push('nav dot not beside the active item');
+  if (innerWidth < 720) {
+    const mobileNav = document.querySelector('.rail-nav');
+    const navLinks = [...mobileNav.querySelectorAll('a')];
+    if (dot.width || navLinks.some(link => link.getBoundingClientRect().height < 44) ||
+        new Set(navLinks.map(link => link.getBoundingClientRect().top)).size !== 1) issues.push('mobile navigation does not fit one row of touch targets');
+    if (Math.abs(R('.card-swipe').width - R('.rail').width) > 1) issues.push('Swipe file card does not fill the mobile rail');
+    const logoCenters = [...document.querySelectorAll('.logo-track .logos:first-child li')].map(logo => {
+      const rect = logo.getBoundingClientRect();
+      return rect.top + rect.height / 2;
+    });
+    if (Math.max(...logoCenters) - Math.min(...logoCenters) > 1) issues.push('Worked for logos wrap');
+  }
   const bottomBleed = Math.round(Math.max(...pols.map(r => r.bottom)) + scrollY - document.documentElement.scrollHeight);
   return `${label}: ${issues.length ? issues.join(' | ') : 'OK'}  (polaroid gap ${Math.round(vis)}px, bleed ${bottomBleed}px)`;
 }, label);

@@ -59,7 +59,7 @@
           <li><a href="#home" aria-current="location">Home</a></li>
           <li><a href="#work">Case studies</a></li>
           <li><a href="#process">Design process</a></li>
-          <li><a href="#other">Other than design</a></li>
+          <li><a href="#other">About me</a></li>
         </ul>
         <span class="nav-dot" aria-hidden="true"></span>
       </nav>
@@ -68,7 +68,7 @@
         <!-- Video card: hidden until the video is ready; then remove `hidden` and swap the image for the video. -->
         <div class="media card-video rail-optional" hidden><picture><source type="image/avif" srcset="assets/media/home/video-card-235.avif 235w, assets/media/home/video-card-470.avif 470w, assets/media/home/video-card-480.avif 480w" sizes="(max-width: 719px) 45vw, 24vw"><source type="image/webp" srcset="assets/media/home/video-card-235.webp 235w, assets/media/home/video-card-470.webp 470w, assets/media/home/video-card-480.webp 480w" sizes="(max-width: 719px) 45vw, 24vw"><img src="assets/media/home/video-card-470.webp" width="235" height="156" alt="Satyam cooking in a small kitchen with green tiles"  decoding="async" data-resolve></picture></div>
         <button class="media card-swipe t-body" type="button" data-open="swipe">
-          <picture><source type="image/avif" srcset="assets/media/home/swipe-cover-235.avif 235w, assets/media/home/swipe-cover-470.avif 470w, assets/media/home/swipe-cover-705.avif 705w" sizes="(max-width: 719px) 45vw, 24vw"><source type="image/webp" srcset="assets/media/home/swipe-cover-235.webp 235w, assets/media/home/swipe-cover-470.webp 470w, assets/media/home/swipe-cover-705.webp 705w" sizes="(max-width: 719px) 45vw, 24vw"><img src="assets/media/home/swipe-cover-470.webp" width="235" height="178" alt="" decoding="async" data-resolve></picture>
+          <picture><source type="image/avif" srcset="assets/media/home/swipe-cover-235.avif 235w, assets/media/home/swipe-cover-470.avif 470w, assets/media/home/swipe-cover-705.avif 705w" sizes="(max-width: 340px) calc(100vw - 32px), (max-width: 719px) 308px, 24vw"><source type="image/webp" srcset="assets/media/home/swipe-cover-235.webp 235w, assets/media/home/swipe-cover-470.webp 470w, assets/media/home/swipe-cover-705.webp 705w" sizes="(max-width: 340px) calc(100vw - 32px), (max-width: 719px) 308px, 24vw"><img src="assets/media/home/swipe-cover-470.webp" width="235" height="178" alt="" decoding="async" data-resolve></picture>
           <span class="label">Check out Swipe file <img src="assets/media/home/swipe-arrow.svg" alt=""></span>
         </button>
       </div>
@@ -81,14 +81,26 @@
           <p class="t-body">I help startups turn messy problems into products people enjoy using. These days I’m <em>freelancing</em>, and always happy to <em>team up with people building something thoughtful</em>. I bring <em>a researcher’s questions</em> and <em>an eye for type and layout</em>.</p>
         </div>
         <div class="worked-for">
-          <h2 class="t-label">Worked for</h2>
-          <ul role="list" class="logos">
-            <li><img src="assets/media/home/logo-1.svg" alt="Greptile"></li>
-            <li><img src="assets/media/home/logo-2.svg" alt="Workers" class="is-small"></li>
-            <li><img src="assets/media/home/logo-3.svg" alt="Gan.AI" class="is-small"></li>
-            <li><img src="assets/media/home/logo-4.svg" alt="Jumbo" class="is-small"></li>
-            <li><img src="assets/media/home/logo-5.svg" alt="Zorro"></li>
-          </ul>
+          <div class="worked-for-head">
+            <h2 class="t-label">Worked for</h2>
+            <button class="logo-pause" type="button" aria-label="Pause logo carousel" aria-pressed="false" hidden>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path class="logo-pause-icon" d="M5 3h2v10H5zM9 3h2v10H9z" fill="currentColor"/>
+                <path class="logo-play-icon" d="m6 3 7 5-7 5z" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+          <div class="logo-viewport">
+            <div class="logo-track">
+              <ul role="list" class="logos">
+                <li><img src="assets/media/home/logo-1.svg" alt="Greptile"></li>
+                <li><img src="assets/media/home/logo-2.svg" alt="Workers" class="is-small"></li>
+                <li><img src="assets/media/home/logo-3.svg" alt="Gan.AI" class="is-small"></li>
+                <li><img src="assets/media/home/logo-4.svg" alt="Jumbo" class="is-small"></li>
+                <li><img src="assets/media/home/logo-5.svg" alt="Zorro"></li>
+              </ul>
+            </div>
+          </div>
         </div>
         <img src="assets/media/home/about-divider.svg" alt="" class="about-divider">
         <picture class="about-badge"><source type="image/avif" srcset="assets/media/home/about-badge-169.avif 169w, assets/media/home/about-badge-338.avif 338w, assets/media/home/about-badge-507.avif 507w" sizes="169px"><source type="image/webp" srcset="assets/media/home/about-badge-169.webp 169w, assets/media/home/about-badge-338.webp 338w, assets/media/home/about-badge-507.webp 507w" sizes="169px"><img src="assets/media/home/about-badge-338.webp" width="169" height="259" alt="Satyam’s designer ID badge with his photo" fetchpriority="high" decoding="async" data-resolve></picture>

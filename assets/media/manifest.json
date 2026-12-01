@@ -106,37 +106,37 @@
    ]
   },
   "cover-jumbo": {
-   "w": 832,
+   "w": 540,
    "h": 378,
    "widths": [
-    832,
-    1664,
-    2496
+    540,
+    1080,
+    1620
    ],
    "files": [
     {
-     "file": "cover-jumbo-832.avif",
-     "bytes": 25430
+     "file": "cover-jumbo-540.avif",
+     "bytes": 15099
     },
     {
-     "file": "cover-jumbo-832.webp",
-     "bytes": 27942
+     "file": "cover-jumbo-540.webp",
+     "bytes": 16426
     },
     {
-     "file": "cover-jumbo-1664.avif",
-     "bytes": 57620
+     "file": "cover-jumbo-1080.avif",
+     "bytes": 35196
     },
     {
-     "file": "cover-jumbo-1664.webp",
-     "bytes": 71160
+     "file": "cover-jumbo-1080.webp",
+     "bytes": 41626
     },
     {
-     "file": "cover-jumbo-2496.avif",
-     "bytes": 85424
+     "file": "cover-jumbo-1620.avif",
+     "bytes": 56475
     },
     {
-     "file": "cover-jumbo-2496.webp",
-     "bytes": 119000
+     "file": "cover-jumbo-1620.webp",
+     "bytes": 71140
     }
    ]
   },

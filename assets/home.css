@@ -66,9 +66,6 @@
   content: ""; position: absolute; inset: 0; pointer-events: none;
   border: thin solid var(--border-default); border-radius: inherit;
 }
-/* Frame the panoramic export at the cover ratio without cropping out the games. */
-.project-media.has-cover.is-panoramic { aspect-ratio: 10 / 7; background: var(--bg-surface); }
-.project-media.has-cover.is-panoramic picture { width: 100%; }
 .project-text { display: grid; gap: var(--gap-inline); color: var(--text-muted); }
 .project-text header { display: grid; gap: var(--gap-hair); }
 .project-text .project-meta { text-transform: none; letter-spacing: var(--track-body); }

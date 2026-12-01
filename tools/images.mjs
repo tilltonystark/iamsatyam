@@ -25,8 +25,8 @@ const HOME = [
   { name: 'swipe-cover', src: 'home/swipe-cover@3x.png', slot: [235, 178], profile: 'flat' },
   { name: 'about-badge', src: 'home/about-badge@3x.png', slot: [169, 259], profile: 'flat' },
   // Case study covers (Figma "Cover", 385:57750): each cover is one composed frame, exported at 3×.
-  // The export carries a 3px shadow margin on every side; the crop trims it back to the frame.
-  { name: 'cover-jumbo', src: 'home/cover-jumbo@3x.png', slot: [832, 378], profile: 'screen', crop: { x: 3 / 2502, y: 3 / 1140, w: 2496 / 2502, h: 1134 / 1140 } },
+  // Zorro and VerteraHealth carry a 3px shadow margin; the crop trims it back to the frame.
+  { name: 'cover-jumbo', src: 'home/cover-jumbo@3x.png', slot: [540, 378], profile: 'screen' },
   { name: 'cover-zorro', src: 'home/cover-zorro@3x.png', slot: [540, 378], profile: 'screen', crop: { x: 3 / 1626, y: 3 / 1140, w: 1620 / 1626, h: 1134 / 1140 } },
   { name: 'cover-vertera', src: 'home/cover-vertera@3x.png', slot: [540, 378], profile: 'screen', crop: { x: 3 / 1626, y: 3 / 1140, w: 1620 / 1626, h: 1134 / 1140 } },
   { name: 'process-problem', src: 'home/process-problem@3x.png', slot: [89, 42], profile: 'flat' },

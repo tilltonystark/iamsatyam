@@ -95,8 +95,8 @@
 
 .case-points {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap-chapter) var(--gap-list);
+  gap: var(--gap-chapter);
+  max-inline-size: var(--measure);
 }
 
 .case-point,
@@ -122,7 +122,7 @@
 }
 
 .case-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.case-outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.case-outcomes { max-inline-size: var(--measure); }
 
 .case-card {
   padding: var(--gap-list);
@@ -152,9 +152,7 @@
 @media (max-width: 719px) {
   .case-sheet .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-prose { max-inline-size: none; }
-  .case-points,
-  .case-steps,
-  .case-outcomes { grid-template-columns: minmax(0, 1fr); }
+  .case-steps { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

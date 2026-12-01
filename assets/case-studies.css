@@ -181,3 +181,23 @@
   border-inline-start: var(--border-quote);
   padding-inline-start: var(--gap-group);
 }
+
+.case-sheet.is-story .case-media { border: thin solid var(--border-subtle); }
+
+.case-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-inline);
+  padding-inline-start: var(--gap-list);
+  list-style: disc;
+}
+
+.case-sheet.is-story .case-list li {
+  font-weight: var(--weight-quiet);
+  color: var(--text-muted);
+}
+
+.case-sheet.is-story .case-callout figcaption {
+  font-weight: var(--weight-quiet);
+  color: var(--text-muted);
+}

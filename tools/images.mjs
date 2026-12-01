@@ -51,23 +51,21 @@ const CASE_STUDIES = [
   ['jumbo-wallet', 786],
   ['zorro-hero', 786],
   ['zorro-tests', 786],
-  ['zorro-empty-suite', 387],
-  ['zorro-selected-tests', 387],
-  ['zorro-filters', 387],
-  ['zorro-test-menu', 387],
-  ['zorro-composer', 786],
-  ['zorro-bug-bash-examples', 387],
-  ['zorro-login-prompt', 387],
-  ['zorro-run-activity', 387],
-  ['zorro-run-steps', 387],
+  ['zorro-run-detail', 786, 380],
+  ['zorro-agent-working', 385, 268],
+  ['zorro-agent-input', 385, 268],
+  ['zorro-setup', 786],
+  ['zorro-options', 786, 288],
+  ['zorro-evidence', 786, 390],
+  ['zorro-states', 786],
   ['vertera-hero', 786],
-].map(([name, width]) => ({
+].map(([name, width, height = 440]) => ({
   name,
   src: `case-studies/${name}@3x.png`,
-  slot: [width, 440],
+  slot: [width, height],
   profile: 'screen',
   // Full-width artwork grows to 1125 CSS px when the site reaches its cap.
-  widths: width === 786 ? [393, 786, 1125, 1572, 2250] : [387, 557, 774, 1161],
+  widths: width === 786 ? [393, 786, 1125, 1572, 2250] : [385, 557, 770, 1155],
 }));
 
 async function build(entry, group) {

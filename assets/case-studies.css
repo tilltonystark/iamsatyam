@@ -218,3 +218,9 @@
   letter-spacing: var(--track-body);
   color: var(--text-muted);
 }
+
+.case-shot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-inline);
+}

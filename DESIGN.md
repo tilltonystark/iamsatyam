@@ -36,6 +36,8 @@ Faint is #707070, not Figma's #8e8e8e, because #8e8e8e reads at 3.1:1 and fails 
 - Emphasis inside body: `--weight-emphasis` for names (Zorro, Jumbo), `--weight-strong` for a key phrase. Never a size change.
 - Homepage greeting ("Hi, I’m Satyam", handwritten) uses `--size-lead`.
 - Case study sheets (`is-story`): paragraphs use `--weight-quiet` (425) in muted ink; key phrases are `<strong>` in `--weight-key` (560) and strong ink. The intro is a quote: `--type-lead` (465, `--size-lead` = body + 2px) with `--border-quote` on the left.
+- Case study hierarchy (2026-12-01): Title is only for the sheet title and section headings. Point, callout and step headings are Heading; nothing inside a section is Title size. Section: label → 8 → title → 12 → intro. Point: heading → 8 → paragraph, 28 between blocks, `--gap-case-section` (48) above each section rule.
+- Case study widths: all text (intros, points, callouts, step lists, bullet lists, quotes) sits in one `--measure` reading column; only images and figures run the full sheet width. Numbered steps are a divided list (number + heading + line), not a row of cards.
 - Body and Label are fluid (2026-12-01): Body 14px at a 1024 screen → 15px at 1440+, Label 12 → 13px; phones (<720) use 15/13. Set in tokens only. Nothing renders below 11px. Figma's 9 and 10px captions become Label or Body.
 - Headings use Inter's built-in optical size, so 28px gets the Display cut automatically. Don't load a separate Inter Display.
 - Two families only: Inter and the handwritten face (`--font-hand`). No serif, no third family.

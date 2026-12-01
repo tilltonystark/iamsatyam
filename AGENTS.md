@@ -4,7 +4,7 @@ Satyam's personal website: plain HTML, CSS and JS, no framework, no build step f
 
 ## Where things stand (update this section at the end of every task)
 
-**v2 is live at iamsatyam.com (launched 2026-11-30)** from branch `personal-website-v2`; `main` was fast-forwarded to it. The homepage is the root `index.html` (`/v2/` just redirects to `/`). v1 is kept as git tag `v1-final`; the last v1 Cloudflare version was `7cc59d63-ba23-471f-8b8f-54cc5fa5d86e` (roll back with `npx wrangler rollback 7cc59d63-ba23-471f-8b8f-54cc5fa5d86e`). Last updated 2026-12-01 (fluid body 14→15px and labels 12→13px, louder click, live nav dot, rebuilt design-process row).
+**v2 is live at iamsatyam.com (launched 2026-11-30)** from branch `personal-website-v2`; `main` was fast-forwarded to it. The homepage is the root `index.html` (`/v2/` just redirects to `/`). v1 is kept as git tag `v1-final`; the last v1 Cloudflare version was `7cc59d63-ba23-471f-8b8f-54cc5fa5d86e` (roll back with `npx wrangler rollback 7cc59d63-ba23-471f-8b8f-54cc5fa5d86e`). Last updated 2026-12-01 (production f86cf146: case study type hierarchy, image loading placeholders, seven client logos, Zorro testimonial portrait and sharp after-report).
 
 | Area | Status | Files |
 |---|---|---|

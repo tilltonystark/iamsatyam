@@ -125,8 +125,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-weight: 800; font-size: 20px; border: 3px solid var(--ink); flex: none; }
 
 /* ---------- narrator ---------- */
-.char { position: absolute; left: 150px; bottom: 0; width: 250px; height: 362px; overflow: hidden; z-index: 3; pointer-events: none; }
-.char img { display: block; width: 250px; filter: drop-shadow(0 12px 22px rgba(0,0,0,.4)); }
+.char { position: absolute; left: 92px; bottom: 0; width: 360px; height: 352px; overflow: hidden; z-index: 3; pointer-events: none; }
+.char img { position: absolute; left: 0; bottom: 0; display: block; width: 360px; opacity: 0; filter: drop-shadow(0 12px 22px rgba(0,0,0,.4)); }
+.char img.is-on { opacity: 1; }
+.char img.is-in { z-index: 1; }
 .emote { position: absolute; z-index: 4; font-family: var(--comic); font-weight: 700; font-size: 64px; line-height: 1; color: var(--yellow);
   -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; transform: rotate(-10deg); pointer-events: none; }
 .story .emote { left: 352px; top: 700px; }
@@ -190,13 +192,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .cover .sub { margin-top: 30px; font-size: 32px; line-height: 1.35; color: var(--muted); max-width: 700px; }
 .cover .meta { display: flex; align-items: center; gap: 12px; margin-top: 28px; font-size: 26px; color: var(--muted); }
 .cover .meta svg { width: 30px; height: 30px; }
-.cover .char { left: 140px; width: 300px; height: 330px; }
-.cover .char img { width: 300px; }
-/* drawn poses from the expression sheet: 440x430 canvas, waist-up, bottom-aligned */
-.char.drawn { left: 92px; width: 360px; height: 352px; }
-.char.drawn img { width: 360px; }
-.cover .char.drawn { left: 92px; width: 380px; height: 372px; }
-.cover .char.drawn img { width: 380px; }
+.cover .char { left: 92px; width: 380px; height: 372px; }
+.cover .char img { width: 380px; }
 .cover .bubble { left: 440px; top: 806px; font-size: 32px; }
 .keys { position: absolute; right: 150px; top: 790px; width: 300px; height: 200px; border-radius: 24px; background: rgba(255,255,255,.08); }
 .key { position: absolute; width: 82px; height: 76px; border-radius: 12px; background: #ECEEF6; box-shadow: 0 8px 0 #A9ADC6; display: grid; place-items: center; }
@@ -318,11 +315,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (prefers-reduced-motion: no-preference) {
   .slide.is-active .browser.main, .slide.is-active .terminal.main { animation: rise 420ms var(--ease-out) both; }
   .slide.is-active .bubble:not(.is-hidden-step) { animation: pop 240ms var(--ease-out) both; animation-delay: 120ms; }
-  .slide.is-active .char img { animation: rise 380ms var(--ease-out) both; animation-delay: 60ms; }
+  .slide.is-active .char { animation: rise 380ms var(--ease-out) both; animation-delay: 60ms; }
+  .char img.is-in { animation: pose-in 180ms var(--ease-out) both; }
   .slide.is-active .insight:not(.is-hidden-step) { animation: slide-in 300ms var(--ease-out) both; }
   .slide.is-active .ring:not(.is-hidden-step) { animation: ring-in 320ms var(--ease-out) both; }
   .slide.is-active .emote { animation: wobble 520ms var(--ease-out) both; animation-delay: 200ms; }
 }
+@keyframes pose-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: scale(.94); transform-origin: 0 50%; } to { opacity: 1; transform: none; } }
 @keyframes slide-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }

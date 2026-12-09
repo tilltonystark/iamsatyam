@@ -11,11 +11,6 @@
     7: { name: 'Appendix', color: '#22243F', glow: 'rgba(155,140,255,.14)' },
   };
   const JOURNEY = ['Sign up', 'Set up', 'Bring my app', 'Deploy', 'Share it'];
-  // poses come from assets/avatar/poses/<pose>.png (cut from the expression sheets); busts are stand-ins for poses not drawn yet
-  const POSE_FALLBACK = { thoughtful: 'assets/avatar/b2-bust.png', proud: 'assets/avatar/b2-bust.png', relieved: 'assets/avatar/c1-bust.png',
-    excited: 'assets/avatar/c1-bust.png', amazed: 'assets/avatar/c1-bust.png' };
-  const DEFAULT_POSE = 'assets/avatar/c2-bust.png';
-  const MARKED_POSES = new Set(['excited', 'puzzled', 'overwhelmed', 'frustrated', 'relieved', 'shocked']);
 
   const stage = document.getElementById('stage');
   const slides = [...stage.querySelectorAll('.slide')];
@@ -32,20 +27,35 @@
     `<div class="jstep" data-i="${i + 1}"><span class="jdot">${i + 1}</span><span class="jlabel">${l}</span></div>`).join(''));
   const jsteps = [...journey.querySelectorAll('.jstep')];
 
-  // characters: resolve pose images
+  // characters: one drawn pose per step (img[data-at]); poses live in assets/avatar/poses/<pose>.png
   slides.forEach((s) => s.querySelectorAll('.char img[data-pose]').forEach((img) => {
-    const pose = img.dataset.pose;
-    img.src = `assets/avatar/poses/${pose}.png`;
-    img.onerror = () => { img.onerror = null; img.src = POSE_FALLBACK[pose] || DEFAULT_POSE; };
-    // drawn sheet poses: own framing, and their own comic marks replace the slide's emote
-    img.onload = () => {
-      if (!img.src.includes('/poses/')) return;
-      const box = img.closest('.char');
-      box.classList.add('drawn');
-      const emote = box.nextElementSibling;
-      if (MARKED_POSES.has(pose) && emote && emote.classList.contains('emote')) emote.hidden = true;
-    };
+    img.src = `assets/avatar/poses/${img.dataset.pose}.png`;
   }));
+  // swap: the new pose fades in on top while the old one stays fully opaque, then the old one is dropped
+  function showPose(s, fresh) {
+    s.querySelectorAll('.char').forEach((box) => {
+      const imgs = [...box.querySelectorAll('img[data-at]')];
+      if (!imgs.length) return;
+      const active = imgs.filter((i) => +i.dataset.at <= step).pop() || imgs[0];
+      const prevAt = fresh ? undefined : box.dataset.on;
+      clearTimeout(box._t);
+      if (prevAt === undefined || prevAt === active.dataset.at) {
+        imgs.forEach((i) => { i.classList.toggle('is-on', i === active); i.classList.remove('is-in'); });
+      } else {
+        const old = imgs.find((i) => i.dataset.at === prevAt);
+        imgs.forEach((i) => { if (i !== active && i !== old) i.classList.remove('is-on', 'is-in'); });
+        active.classList.add('is-on', 'is-in');
+        box._t = setTimeout(() => { if (old) old.classList.remove('is-on'); active.classList.remove('is-in'); }, 200);
+      }
+      const changed = prevAt !== undefined && prevAt !== active.dataset.at;
+      box.dataset.on = active.dataset.at;
+      s.querySelectorAll('.emote[data-at]').forEach((e) => {
+        const on = e.dataset.at === active.dataset.at;
+        if (on && changed) { e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; }
+        e.hidden = !on;
+      });
+    });
+  }
 
   const stepsOf = (s) => Math.max(1, ...[...s.querySelectorAll('[data-step],[data-only]')].map((e) => +(e.dataset.step || e.dataset.only)));
   let cur = 0, step = 1;
@@ -57,7 +67,7 @@
 
   function meterColor(v) { return v >= 60 ? 'var(--mint)' : v >= 35 ? 'var(--amber)' : 'var(--coral)'; }
 
-  function render(announce = true) {
+  function render(announce = true, fresh = false) {
     const s = slides[cur];
     const total = stepsOf(s);
     slides.forEach((el, i) => {
@@ -68,6 +78,7 @@
     });
     s.querySelectorAll('[data-step]').forEach((e) => e.classList.toggle('is-hidden-step', +e.dataset.step > step));
     s.querySelectorAll('[data-only]').forEach((e) => e.classList.toggle('is-hidden-step', +e.dataset.only !== step));
+    showPose(s, fresh);
 
     // act colour + label
     const a = ACTS[s.dataset.act || 0];
@@ -121,7 +132,7 @@
     cur = Math.max(0, Math.min(slides.length - 1, i));
     step = Math.max(1, Math.min(stepsOf(slides[cur]), st));
     slides[cur].classList.remove('is-active'); void slides[cur].offsetWidth; // replay enter animations
-    render();
+    render(true, true);
   }
   function next() { if (step < stepsOf(slides[cur])) { step++; render(); } else if (cur < slides.length - 1) go(cur + 1, 1); }
   function prev() { if (step > 1) { step--; render(); } else if (cur > 0) go(cur - 1, stepsOf(slides[cur - 1])); }

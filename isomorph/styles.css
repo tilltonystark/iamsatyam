@@ -192,6 +192,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .cover .meta svg { width: 30px; height: 30px; }
 .cover .char { left: 140px; width: 300px; height: 330px; }
 .cover .char img { width: 300px; }
+/* drawn poses from the expression sheet: 440x430 canvas, waist-up, bottom-aligned */
+.char.drawn { left: 92px; width: 360px; height: 352px; }
+.char.drawn img { width: 360px; }
+.cover .char.drawn { left: 92px; width: 380px; height: 372px; }
+.cover .char.drawn img { width: 380px; }
 .cover .bubble { left: 440px; top: 806px; font-size: 32px; }
 .keys { position: absolute; right: 150px; top: 790px; width: 300px; height: 200px; border-radius: 24px; background: rgba(255,255,255,.08); }
 .key { position: absolute; width: 82px; height: 76px; border-radius: 12px; background: #ECEEF6; box-shadow: 0 8px 0 #A9ADC6; display: grid; place-items: center; }

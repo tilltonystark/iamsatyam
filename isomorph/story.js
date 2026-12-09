@@ -11,10 +11,11 @@
     7: { name: 'Appendix', color: '#22243F', glow: 'rgba(155,140,255,.14)' },
   };
   const JOURNEY = ['Sign up', 'Set up', 'Bring my app', 'Deploy', 'Share it'];
-  // stand-in poses until the pose sheet arrives: drop assets/avatar/poses/<pose>.png to replace
+  // poses come from assets/avatar/poses/<pose>.png (cut from the expression sheets); busts are stand-ins for poses not drawn yet
   const POSE_FALLBACK = { thoughtful: 'assets/avatar/b2-bust.png', proud: 'assets/avatar/b2-bust.png', relieved: 'assets/avatar/c1-bust.png',
     excited: 'assets/avatar/c1-bust.png', amazed: 'assets/avatar/c1-bust.png' };
   const DEFAULT_POSE = 'assets/avatar/c2-bust.png';
+  const MARKED_POSES = new Set(['excited', 'puzzled', 'overwhelmed', 'frustrated', 'relieved', 'shocked']);
 
   const stage = document.getElementById('stage');
   const slides = [...stage.querySelectorAll('.slide')];
@@ -36,6 +37,14 @@
     const pose = img.dataset.pose;
     img.src = `assets/avatar/poses/${pose}.png`;
     img.onerror = () => { img.onerror = null; img.src = POSE_FALLBACK[pose] || DEFAULT_POSE; };
+    // drawn sheet poses: own framing, and their own comic marks replace the slide's emote
+    img.onload = () => {
+      if (!img.src.includes('/poses/')) return;
+      const box = img.closest('.char');
+      box.classList.add('drawn');
+      const emote = box.nextElementSibling;
+      if (MARKED_POSES.has(pose) && emote && emote.classList.contains('emote')) emote.hidden = true;
+    };
   }));
 
   const stepsOf = (s) => Math.max(1, ...[...s.querySelectorAll('[data-step],[data-only]')].map((e) => +(e.dataset.step || e.dataset.only)));

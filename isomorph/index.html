@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I tried to ship one app on Isomorph · a UX story by Satyam Gopal</title>
+<meta name="description" content="A designer brings an app built with Claude Code to Isomorph and tries to get it live. A screen-by-screen story of onboarding, emotion and the psychology behind each moment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=Comic+Neue:ital,wght@0,700;1,700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="brain" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 4a3 3 0 0 0-3 3v.2A3 3 0 0 0 4 10a3 3 0 0 0 1 2.2A3 3 0 0 0 6 17a3 3 0 0 0 3 3h0a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2ZM15 4a3 3 0 0 1 3 3v.2A3 3 0 0 1 20 10a3 3 0 0 1-1 2.2A3 3 0 0 1 18 17a3 3 0 0 1-3 3h0a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></symbol>
+</svg>
+
+<main class="stage" id="stage" aria-roledescription="story" aria-label="I tried to ship one app on Isomorph">
+
+  <div class="act off" aria-hidden="true"><span class="act-pill">Act 1</span><span class="act-title"></span></div>
+  <div class="journey off" role="img" aria-label="My goal: get name-checker live and shared with my team"><p class="goal">Goal: <b>name-checker, live</b></p></div>
+  <div class="meter off" role="img" aria-label="My motivation">
+    <p class="meter-label">Psych<br>level</p>
+    <div class="meter-track"><div class="meter-fill"></div></div>
+    <p class="meter-value" aria-hidden="true"></p>
+    <p class="meter-delta" aria-hidden="true"></p>
+  </div>
+
+  <!-- 1 · COVER -->
+  <section class="slide cover" data-act="0" aria-label="Cover">
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span>platform.isomorph.ai</span></div>
+      <div class="shot"><img src="assets/screens/09.webp" alt="Isomorph's home screen: three setup cards sit above the question “What are you building?”">
+        <i class="ring" style="--x:.174;--y:.079;--w:.812;--h:.51"></i></div>
+    </div>
+    <div class="laptop-base"></div>
+    <p class="sticker" style="left:640px;top:128px">wait… homework first?</p>
+    <div class="title-block">
+      <p class="kicker">A UX story</p>
+      <h1>I tried to ship <span class="mark">one app</span> on Isomorph.</h1>
+      <p class="sub">A first-time builder’s walkthrough, screen by screen, from sign-up to almost live. Written for the Isomorph team.</p>
+      <p class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8 min · by Satyam Gopal, product designer</p>
+    </div>
+    <div class="char"><img data-pose="excited" alt="Satyam, the narrator: a cartoon designer with glasses, a moustache and a cream overshirt"></div>
+    <p class="bubble">Spoiler: it’s <em>not live</em> yet…</p>
+    <div class="keys" aria-hidden="true">
+      <div class="key k-up"><svg viewBox="0 0 24 24"><path d="M12 6l7 10H5z"/></svg></div>
+      <div class="key k-left"><svg viewBox="0 0 24 24"><path d="M6 12l10-7v14z"/></svg></div>
+      <div class="key k-down"><svg viewBox="0 0 24 24"><path d="M12 18L5 8h14z"/></svg></div>
+      <div class="key k-right"><svg viewBox="0 0 24 24"><path d="M18 12L8 19V5z"/></svg></div>
+    </div>
+    <div class="hand" aria-hidden="true">👆</div>
+    <p class="caption">Use your <b>arrow keys</b> (or swipe) to follow the story!</p>
+  </section>
+
+  <!-- ACT 1 · THE ITCH -->
+  <!-- 2 · Me and my app -->
+  <section class="slide story" data-act="1" data-meter="75" data-delta="0" data-journey="1" aria-label="Me and my app">
+    <div class="app-card" style="left:180px;top:170px;width:900px">
+      <h4>Built with Claude Code · runs on my laptop</h4>
+      <p class="big">name-checker</p>
+      <p>Checks whether a brand name is free across domains, social handles and company registries.</p>
+      <div class="chip-row"><span class="chip">Next.js</span><span class="chip">Domains</span><span class="chip">Social handles</span><span class="chip">Company registries</span></div>
+    </div>
+    <div class="ping" style="left:1210px;top:190px"><b>Priya · #studio</b><span class="t">10:42</span>Can you run name-checker for “Northwind”? 🙏</div>
+    <div class="ping" style="left:1290px;top:330px"><b>Arjun · DM</b><span class="t">11:15</span>hey, is the name tool up? need it for a pitch</div>
+    <div class="ping" style="left:1230px;top:462px"><b>Meera · #studio</b><span class="t">14:03</span>@Satyam one more check pls 😅</div>
+    <aside class="insight" style="left:180px;top:450px;width:900px" data-only="2"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>External trigger</h3><p>A cue from outside, like a teammate’s ping, that <b>prompts us to act</b>. Mine was arriving several times a day.</p><p class="src">Nir Eyal, Hooked (2014)</p></aside>
+    <aside class="legend" style="left:1210px;top:575px;width:660px;padding:22px 28px" data-only="3"><h3>How to read this story</h3><ul>
+      <li><span class="sw"></span><b>Psych level</b> (left): my motivation, rebuilt from my notes and screenshots. A feeling, not data.</li>
+      <li><mark class="bad">Red, wavy underline</mark> — where I got stuck or worried</li>
+      <li><mark class="good">Green, straight underline</mark> — what worked well</li>
+      <li><span class="q">Grey chip</span> — Isomorph’s exact words on screen</li></ul></aside>
+    <div class="char"><img data-pose="proud" alt="Satyam, proud, holding his notepad"></div>
+    <p class="bubble" data-only="1">Hi, I’m Satyam, a product designer at Vizually, a small design studio. I’m not an engineer, but I built <span class="q">name-checker</span> with Claude Code. It checks whether a brand name is free.</p>
+    <p class="bubble" data-only="2">The team uses it every day, but it only runs on my laptop. So <mark class="bad">every check is a ping to me</mark>. I want it live, safe, with a link my team can open.</p>
+    <p class="bubble" data-only="3">So I tried Isomorph. Here’s how to read what happened next.</p>
+  </section>
+
+  <!-- 3 · The promise -->
+  <section class="slide story" data-act="1" data-meter="80" data-journey="1" aria-label="The promise">
+    <p class="context"><span><b>Trying to</b>find a safe home for name-checker</span></p>
+    <div class="quote" style="left:180px;top:160px;width:1000px">
+      <p class="from">Isomorph’s website</p>
+      <blockquote>“Employees build with any AI coding tool. Isomorph <mark>tests, deploys, secures and maintains</mark> every app in your cloud.”</blockquote>
+    </div>
+    <figure class="zoom" style="left:1250px;top:160px;width:600px;--x:.34;--y:.27;--w:.32;--h:.32;--ar:1.83" data-step="2">
+      <figcaption>The sign-in page says</figcaption>
+      <div class="lens"><img src="assets/screens/04.webp" alt="Isomorph sign-in page headline: “Build anything. Run it on Isomorph.”"></div>
+    </figure>
+    <p class="note" style="left:1250px;top:560px" data-step="2"><b>Same product, two promises.</b> Safety and “your cloud” sold me. The first screen inside doesn’t mention either.</p>
+    <div class="char"><img data-pose="excited" alt="Satyam, excited"></div><span class="emote">!</span>
+    <p class="bubble" data-only="1">Isomorph’s website says it <mark class="good">tests, deploys, secures and maintains</mark> every app people build with AI tools. That’s exactly my problem. <span class="sfx">⸗sign up⸗</span></p>
+    <p class="bubble" data-only="2">The sign-in page says something else: <span class="q">“Build anything. Run it on Isomorph.”</span> Not wrong, but <mark class="bad">the safety promise that brought me here is gone</mark>.</p>
+  </section>
+
+
+  <!-- My plan -->
+  <section class="slide story" data-act="1" data-meter="80" data-delta="0" data-journey="1" aria-label="My plan">
+    <div class="statement" style="left:150px;top:120px;width:1600px"><p class="eyebrow">My plan for the afternoon</p><h2 style="font-size:56px">Get name-checker live, and send my team a link</h2></div>
+    <div class="plan">
+      <div class="step"><span class="n">1</span><h4>Sign up</h4><p>I expect: <b>my work email and a code.</b></p></div>
+      <div class="step"><span class="n">2</span><h4>Set up</h4><p>I expect: <b>skip what I don’t need yet.</b></p></div>
+      <div class="step"><span class="n">3</span><h4>Bring my app</h4><p>I expect: <b>point it at my GitHub repo.</b></p></div>
+      <div class="step"><span class="n">4</span><h4>Deploy</h4><p>I expect: <b>a security check, then a live link.</b></p></div>
+      <div class="step"><span class="n">5</span><h4>Share it</h4><p>I expect: <b>my team stops pinging me.</b></p></div>
+    </div>
+    <div class="char"><img data-pose="excited" alt="Satyam, excited"></div><span class="emote">let’s go!</span>
+    <p class="bubble">Five steps, one sitting. The tracker at the top follows me through them. Spoiler: <mark class="bad">I don’t reach step 5</mark>.</p>
+  </section>
+
+  <!-- ACT 2 · GETTING IN -->
+  <!-- 4 · My email isn't good enough -->
+  <section class="slide story" data-act="2" data-meter="70" data-journey="1" aria-label="My email isn't good enough">
+    <p class="context"><span><b>Step 1 · Sign up</b></span><span><b>Trying to</b>create an account</span><span><b>Expecting</b>type my email, get a code</span></p>
+    <div class="browser main"><div class="bar"><i></i><i></i><i></i><span>platform.isomorph.ai/sign-in</span></div>
+      <div class="shot"><img src="assets/screens/04.webp" alt="Sign-in page showing a red message: “That’s a personal email address. Use your work address so your colleagues can join the same workspace.”">
+        <i class="ring" data-n="1" style="--x:.37;--y:.44;--w:.27;--h:.11"></i></div></div>
+    <figure class="zoom" style="left:1250px;top:160px;width:600px;--x:.34;--y:.455;--w:.33;--h:.12;--ar:1.83" data-step="2">
+      <figcaption><span class="num">2</span>While I type my work email</figcaption>
+      <div class="lens"><img src="assets/screens/05.webp" alt="The same red message is still shown after typing a work address"></div>
+    </figure>
+    <aside class="insight good" style="left:1250px;top:590px"><p class="kicker"><svg><use href="#check"/></svg>Works well</p>
+      <h3>It explains the rule</h3><p>Not just “invalid email”: it tells me <b>why</b>, so the rule feels fair.</p></aside>
+    <div class="char"><img data-pose="puzzled" alt="Satyam, puzzled"></div><span class="emote">hm?</span>
+    <p class="bubble" data-only="1">Step one, sign up. My usual email gets <span class="q">“That’s a personal email address. Use your work address…”</span> <mark class="good">It tells me why</mark>, which feels fair. But <mark class="bad">there’s no way to look around first</mark>.</p>
+    <p class="bubble" data-only="2">I switch to my work email, and <mark class="bad">the red message stays while I type</mark>. It still looks like I’m doing it wrong.</p>
+  </section>
+
+  <!-- 5 · I expected a code -->
+  <section class="slide story" data-act="2" data-meter="60" data-journey="1" aria-label="I expected a code">
+    <p class="context"><span><b>Step 1 · Sign up</b></span><span><b>Trying to</b>sign in with my work email</span><span><b>Expecting</b>a code in my inbox, like last time</span></p>
+    <div class="browser main"><div class="bar"><i></i><i></i><i></i><span>accounts.google.com</span></div>
+      <div class="shot"><img src="assets/screens/03.webp" alt="Google’s “Choose an account” dialog listing a personal Gmail account first">
+        <i class="ring" data-n="1" style="--x:.505;--y:.36;--w:.37;--h:.09"></i></div></div>
+    <p class="sticker bad" style="left:700px;top:520px">my personal Gmail?!</p>
+    <figure class="zoom" style="left:1250px;top:160px;width:600px;--x:.33;--y:.3;--w:.34;--h:.27;--ar:1.827">
+      <figcaption>Last time, the same box said</figcaption>
+      <div class="lens"><img src="assets/screens/01.webp" alt="Earlier sign-in: “Check your inbox. Enter the code.”"></div>
+    </figure>
+    <aside class="insight" style="left:1250px;top:580px" data-step="2"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>Mental models</h3><p>We act on what we <b>expect</b> to happen. When the product does something else, trust dips, even if nothing is wrong.</p><p class="src">NN/g, “Mental Models” (Nielsen, 2010)</p></aside>
+    <div class="char"><img data-pose="puzzled" alt="Satyam, confused"></div><span class="emote">?!</span>
+    <p class="bubble" data-only="1">Last time, this box sent a code to my inbox. Today it <mark class="bad">jumps straight to a Google account picker</mark>, with my personal Gmail on top: the kind of address it just turned down.</p>
+    <p class="bubble" data-only="2">Nothing broke, but <mark class="bad">I’m not sure I did it right</mark>. One line would settle it, like <em>“Vizually signs in with Google.”</em></p>
+  </section>
+
+  <!-- 6 · Creating something for the whole company -->
+  <section class="slide story" data-act="2" data-meter="55" data-journey="1" aria-label="Am I creating something for my whole company?">
+    <p class="context"><span><b>Step 1 · Sign up</b></span><span><b>Trying to</b>finish signing in</span><span><b>Expecting</b>to land in the app</span></p>
+    <div class="browser main"><div class="bar"><i></i><i></i><i></i><span>platform.isomorph.ai/welcome</span></div>
+      <div class="shot"><img src="assets/screens/07.webp" alt="“No one from your company is here yet. Create its workspace.” with a terms checkbox and a Create workspace button">
+        <i class="ring" data-n="1" style="--x:.37;--y:.3;--w:.27;--h:.4"></i></div></div>
+    <figure class="zoom" style="left:1250px;top:160px;width:600px;--x:.36;--y:.3;--w:.38;--h:.3;--ar:1.826" data-step="2">
+      <figcaption><span class="num">2</span>A colleague, later</figcaption>
+      <div class="lens"><img src="assets/screens/20.webp" alt="Inside the app, a dialog: “Accept the terms to continue”"></div>
+    </figure>
+    <aside class="insight" style="left:1250px;top:590px"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>Visibility of system status</h3><p>Tell people <b>what’s happening and what happens next</b>. A company-wide action with no preview feels risky.</p><p class="src">Nielsen’s usability heuristic #1 (1994)</p></aside>
+    <div class="char"><img data-pose="unsure" alt="Satyam, unsure"></div><span class="emote">…</span>
+    <p class="bubble" data-only="1">Then: <span class="q">“No one from your company is here yet. Create its workspace.”</span> I only wanted an account. <mark class="bad">What will it be called? Who sees it? Can I undo it?</mark> I tick the box and hope.</p>
+    <p class="bubble" data-only="2">Later, a teammate signs in and <mark class="bad">lands inside the app first</mark>, then sees <span class="q">“Accept the terms to continue”</span>. Terms should come before the door opens.</p>
+  </section>
+
+  <!-- 7 · The first screen -->
+  <section class="slide story" data-act="2" data-meter="45" data-journey="2" aria-label="The first screen">
+    <p class="context"><span><b>Step 2 · Set up</b></span><span><b>Trying to</b>start bringing name-checker over</span><span><b>Expecting</b>somewhere to begin</span></p>
+    <div class="browser main"><div class="bar"><i></i><i></i><i></i><span>platform.isomorph.ai/home</span></div>
+      <div class="shot"><img src="assets/screens/09.webp" alt="Home: three setup cards (Become your company’s admin, Save your code to your company’s GitHub, Invite your colleagues) take most of the screen; “What are you building?” sits at the bottom">
+        <i class="ring" data-n="1" data-step="1" style="--x:.174;--y:.075;--w:.812;--h:.52"></i>
+        <i class="ring" data-n="2" data-step="2" style="--x:.18;--y:.158;--w:.1;--h:.056"></i>
+        <i class="ring" data-n="3" data-step="3" style="--x:.385;--y:.66;--w:.39;--h:.335"></i></div></div>
+    <p class="sticker" style="left:880px;top:118px" data-only="1">≈ 60% of the screen</p>
+    <figure class="zoom" style="left:1250px;top:160px;width:600px;--x:.175;--y:.075;--w:.3;--h:.13;--ar:1.82" data-step="2">
+      <figcaption><span class="num">2</span>Ask to be the admin</figcaption>
+      <div class="lens p1"><img src="assets/screens/09.webp" alt="“Become your company’s admin. We confirm by email first.” with an Ask to be the admin button"></div>
+    </figure>
+    <aside class="insight" style="left:1250px;top:440px" data-step="3"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>Fogg Behavior Model</h3><p>Behaviour happens when <b>motivation, ability and a prompt</b> meet. Asking for effort before showing any value drains ability while motivation is still untested.</p><p class="src">BJ Fogg, behaviormodel.org</p></aside>
+    <div class="char"><img data-pose="overwhelmed" alt="Satyam, overwhelmed"></div><span class="emote">?!?</span>
+    <p class="bubble" data-only="1">I’m in! The first thing I see is a to-do list: become the admin, connect GitHub, invite colleagues. <mark class="bad">About 60% of the screen is setup</mark>, before I’ve done anything.</p>
+    <p class="bubble" data-only="2">I can’t do the first two alone, so I tap <span class="q">Ask to be the admin</span>: <span class="q">“We confirm by email first.”</span> <mark class="bad">The email never came</mark>, and nothing says who confirms, or when.</p>
+    <p class="bubble" data-only="3">What I came for, <span class="q">“What are you building?”</span>, sits at the bottom. <mark class="bad">Nothing asks what I’m here to do</mark>, so I start working down the list.</p>
+  </section>
+
+  <!-- 8 · The GitHub detour -->
+  <section class="slide story" data-act="2" data-meter="40" data-journey="2" aria-label="The GitHub detour">
+    <p class="context"><span><b>Step 2 · Set up</b></span><span><b>Trying to</b>connect GitHub, next on the list</span><span><b>Expecting</b>sign in, pick a repo</span></p>
+    <div class="browser main"><div class="bar"><i></i><i></i><i></i><span>platform.isomorph.ai/home</span></div>
+      <div class="shot"><img src="assets/screens/23.webp" alt="GitHub card with a red line: “Your organization restricts outside apps; an owner must approve Isomorph on GitHub.”">
+        <i class="ring" data-n="2" style="--x:.18;--y:.112;--w:.34;--h:.05"></i></div></div>
+    <figure class="zoom" style="left:1250px;top:160px;width:600px;--x:.18;--y:.085;--w:.36;--h:.1;--ar:1.826">
+      <figcaption><span class="num">1</span>First try</figcaption>
+      <div class="lens p1"><img src="assets/screens/24.webp" alt="Red error: “Your GitHub account isn’t a member of tilltonystark.”"></div>
+    </figure>
+    <aside class="insight" style="left:1250px;top:470px" data-step="2"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>Locus of control</h3><p>We stay motivated when we feel <b>our actions decide the outcome</b>. “An owner must approve” hands my progress to someone I can’t name.</p><p class="src">Julian Rotter (1966)</p></aside>
+    <div class="char"><img data-pose="frustrated" alt="Satyam, frustrated"></div><span class="emote">ugh</span>
+    <p class="bubble" data-only="1">GitHub first. <span class="q">“Your GitHub account isn’t a member of tilltonystark.”</span> That’s my personal GitHub, and <mark class="bad">I can’t tell which account it wants</mark>.</p>
+    <p class="bubble" data-only="2">Next try: <span class="q">“an owner must approve Isomorph on GitHub.”</span> <mark class="bad">Who’s the owner? How do I ask them?</mark> And why GitHub before I’ve built anything?</p>
+  </section>
+
+  <!-- 9 · Leaving Isomorph -->
+  <section class="slide story" data-act="2" data-meter="30" data-journey="2" aria-label="Leaving Isomorph to get unstuck">
+    <p class="context"><span><b>Step 2 · Set up</b></span><span><b>Trying to</b>get Isomorph approved on GitHub</span><span><b>Expecting</b>Isomorph to tell me how</span></p>
+    <div class="browser main"><div class="bar"><i></i><i></i><i></i><span>github.com/organizations/…/settings</span></div>
+      <div class="shot"><img src="assets/screens/25.webp" alt="GitHub organization settings with Chrome’s Gemini panel open, giving steps to approve a third-party app">
+        <i class="ring" style="--x:.757;--y:.01;--w:.238;--h:.98"></i></div></div>
+    <p class="sticker" style="left:760px;top:118px">asking Gemini for help</p>
+    <aside class="insight" style="left:1250px;top:170px"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>Help users recover from errors</h3><p>Say what went wrong <b>and how to fix it</b>, in plain words, where it happens.</p><p class="src">Nielsen’s usability heuristic #9 (1994)</p></aside>
+    <aside class="insight" style="left:1250px;top:520px" data-step="2"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>Attention residue</h3><p>Switch tasks and <b>part of your attention stays behind</b>. Every trip out of the product costs focus coming back.</p><p class="src">Sophie Leroy (2009)</p></aside>
+    <div class="char"><img data-pose="frustrated" alt="Satyam, frustrated"></div><span class="emote">sigh</span>
+    <p class="bubble" data-only="1">Isomorph doesn’t say how, so <mark class="bad">I leave</mark>. Now I’m in GitHub’s settings, asking Chrome’s Gemini how to approve an outside app.</p>
+    <p class="bubble" data-only="2">Even with its steps, it takes a while to work out. And <mark class="bad">I still haven’t touched my app</mark>.</p>
+  </section>
+
+  <!-- 10 · A small win -->
+  <section class="slide story" data-act="2" data-meter="45" data-journey="3" aria-label="A small win">
+    <p class="context"><span><b>Step 2 · Set up</b></span><span><b>Trying to</b>finish setup and get to my app</span></p>
+    <div class="browser main"><div class="bar"><i></i><i></i><i></i><span>platform.isomorph.ai/home</span></div>
+      <div class="shot"><img src="assets/screens/28.webp" alt="GitHub card now reads “GitHub connected as tilltonystark” with Reconnect and Close buttons">
+        <i class="ring good" style="--x:.17;--y:.085;--w:.5;--h:.13"></i></div></div>
+    <figure class="zoom" style="left:1250px;top:160px;width:600px;--x:.175;--y:.09;--w:.3;--h:.11;--ar:1.825">
+      <figcaption><span class="tag ok">Works well</span></figcaption>
+      <div class="lens good"><img src="assets/screens/28.webp" alt="“GitHub connected as tilltonystark.”"></div>
+    </figure>
+    <aside class="insight good" style="left:1250px;top:430px"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>Small wins</h3><p>Visible progress, even small, <b>lifts motivation at work</b>. This calm state does exactly that.</p><p class="src">Amabile &amp; Kramer, The Progress Principle (2011)</p></aside>
+    <div class="char"><img data-pose="relieved" alt="Satyam, relieved"></div><span class="emote">phew!</span>
+    <p class="bubble">Finally: <span class="q">“GitHub connected as tilltonystark.”</span> <mark class="good">Calm and clear, with Reconnect and Close.</mark> Setup is sort of done. On to my app!</p>
+  </section>
+
+  <!-- ACT 3 · DETOUR -->
+  <!-- 11 · One more stop, then a name -->
+  <section class="slide story" data-act="3" data-meter="45" data-delta="0" data-journey="3" aria-label="One more stop, then a name">
+    <p class="context"><span><b>Step 3 · Bring my app</b></span><span><b>Trying to</b>learn how building works here</span><span><b>Expecting</b>an idea in, a preview out</span></p>
+    <div class="browser main"><div class="bar"><i></i><i></i><i></i><span>platform.isomorph.ai/apps</span></div>
+      <div class="shot"><img src="assets/screens/29.webp" alt="My apps, empty: “No registered apps yet” with Import an app and Build a new app">
+        <i class="ring" data-n="1" style="--x:.174;--y:.135;--w:.808;--h:.3"></i></div></div>
+    <figure class="zoom" style="left:1250px;top:160px;width:520px;--x:.17;--y:.16;--w:.36;--h:.62;--ar:1.83" data-step="2">
+      <figcaption><span class="num">2</span>Next screen</figcaption>
+      <div class="lens"><img src="assets/screens/32.webp" alt="“Give your idea a name” card with an App name field and a Start building button"></div>
+    </figure>
+    <div class="char"><img data-pose="puzzled" alt="Satyam, thinking"></div><span class="emote">hmm</span>
+    <p class="bubble" data-only="1">Before moving name-checker, I try a quick test build to learn how Isomorph works. Home → <span class="q">My apps</span> → <span class="q">Build a new app</span>. <mark class="bad">One more stop before anything happens.</mark></p>
+    <p class="bubble" data-only="2">Then: <span class="q">“Give your idea a name.”</span> <mark class="bad">A name before the idea</mark>, while I’m still working out what it is. I’d rather describe it and get a suggested name.</p>
+  </section>
+
+  <!-- 12 · Waiting, and a surprise -->
+  <section class="slide story" data-act="3" data-meter="40" data-journey="3" aria-label="Waiting, and a surprise">
+    <p class="context"><span><b>Step 3 · Bring my app</b></span><span><b>Trying to</b>see my test app’s first preview</span></p>
+    <div class="browser main"><div class="bar"><i></i><i></i><i></i><span>platform.isomorph.ai/apps/screen-recorder</span></div>
+      <div class="shot"><img src="assets/screens/35.webp" alt="Builder: chat on the left, and a dark preview on the right titled “Isomorph starter” with Notes, Files and Setup panels">
+        <i class="ring" data-n="2" data-step="2" style="--x:.44;--y:.11;--w:.53;--h:.88"></i></div></div>
+    <figure class="zoom" style="left:1250px;top:160px;width:600px;--x:.56;--y:.36;--w:.34;--h:.3;--ar:1.826">
+      <figcaption><span class="num">1</span>First, the wait <span class="tag ok">Works well</span></figcaption>
+      <div class="lens good"><img src="assets/screens/34.webp" alt="“Your workspace is waking up” with a checklist: Starting a workspace, Signing you in, Restoring your saved files, Installing and starting your preview"></div>
+    </figure>
+    <aside class="insight" style="left:1250px;top:640px" data-step="2"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>Labor illusion</h3><p>Showing the work makes people <b>value the wait</b>. The checklist does this. A placeholder that looks finished does the opposite.</p><p class="src">Buell &amp; Norton, Management Science (2011)</p></aside>
+    <div class="char"><img data-pose="puzzled" alt="Satyam, surprised"></div><span class="emote">huh?</span>
+    <p class="bubble" data-only="1"><span class="q">“Your workspace is waking up”</span>, with each step ticked off. <mark class="good">Seeing the steps makes the wait feel shorter.</mark> (One oddity: <span class="q">Signing you in</span>. I’m already in.)</p>
+    <p class="bubble" data-only="2">Then the preview shows <span class="q">“Isomorph starter”</span>: Notes, Files, Set role. It says “placeholder” in small text, but <mark class="bad">at a glance it looks like it built the wrong app</mark>.</p>
+  </section>
+
+  <!-- 13 · It needs me, quietly -->
+  <section class="slide story" data-act="3" data-meter="45" data-journey="3" aria-label="It needs me, quietly">
+    <p class="context"><span><b>Step 3 · Bring my app</b></span><span><b>Trying to</b>build the test app from a GitHub repo</span></p>
+    <div class="browser main"><div class="bar"><i></i><i></i><i></i><span>platform.isomorph.ai/apps/screen-recorder</span></div>
+      <div class="shot"><img src="assets/screens/37.webp" alt="Builder chat showing “Question 2 of 3” as one card among others, while Save &amp; end, Save draft, Run checks and Publish preview sit at the top">
+        <i class="ring" data-n="1" style="--x:.095;--y:.3;--w:.32;--h:.36"></i>
+        <i class="ring" data-n="2" data-step="2" style="--x:.7;--y:.06;--w:.26;--h:.055"></i></div></div>
+    <figure class="zoom" style="left:1250px;top:160px;width:600px;--x:.09;--y:.57;--w:.33;--h:.15;--ar:1.826" data-step="3">
+      <figcaption><span class="tag ok">Works well</span></figcaption>
+      <div class="lens good"><img src="assets/screens/39.webp" alt="“Get a notification when Isomorph finishes or needs you?” with Turn on notifications and No thanks"></div>
+    </figure>
+    <aside class="insight" style="left:1250px;top:170px" data-only="2"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>Von Restorff effect</h3><p>The item that <b>looks different</b> is the one we notice. Here the question that needs me looks like every other card, and four buttons shout louder.</p><p class="src">Hedwig von Restorff (1933)</p></aside>
+    <div class="char"><img data-pose="relieved" alt="Satyam, focused"></div><span class="emote">!</span>
+    <p class="bubble" data-only="1">I paste a GitHub link. The assistant reads the code and asks three questions, <mark class="good">multiple choice with sensible defaults</mark>. Nice.</p>
+    <p class="bubble" data-only="2">But <span class="q">Question 2 of 3</span> looks like any other chat card, while <span class="q">Run checks</span> and <span class="q">Publish preview</span> stand out at the top, <mark class="bad">with nothing to check yet</mark>. I nearly missed it.</p>
+    <p class="bubble" data-only="3">Then: <span class="q">“Get a notification when Isomorph finishes or needs you?”</span> <mark class="good">Good timing</mark>, since the workspace shuts down when I’m idle.</p>
+  </section>
+
+  <!-- 14 · Where did my build go? -->
+  <section class="slide story" data-act="3" data-meter="30" data-journey="3" aria-label="Where did my build go?">
+    <p class="context"><span><b>Step 3 · Bring my app</b></span><span><b>Trying to</b>pick up my test build where I left it</span></p>
+    <div class="browser main"><div class="bar"><i></i><i></i><i></i><span>platform.isomorph.ai/apps/name-checker</span></div>
+      <div class="shot"><img src="assets/screens/50.webp" alt="App page showing only “Start a temporary workspace…” and a Start workspace button; no chat, status or preview">
+        <i class="ring" data-n="1" style="--x:.084;--y:.115;--w:.875;--h:.2"></i></div></div>
+    <p class="sticker bad" style="left:640px;top:420px">my chat? my preview?</p>
+    <aside class="insight" style="left:1250px;top:170px"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>Zeigarnik effect</h3><p>Unfinished tasks <b>stay on our minds</b>, all the more when we can’t get back to them.</p><p class="src">Bluma Zeigarnik (1927)</p></aside>
+    <div class="char"><img data-pose="lost" alt="Satyam, lost"></div><span class="emote">where…?</span>
+    <p class="bubble">I step away for a bit. When I’m back, the page only offers <span class="q">“Start a temporary workspace”</span>. <mark class="bad">My chat, build status and preview are gone</mark>, with no way back to them.</p>
+  </section>
+
+  <!-- ACT 4 · BRINGING MY OWN APP -->
+  <!-- 15 · Import, but only from Replit -->
+  <section class="slide story" data-act="4" data-meter="30" data-delta="0" data-journey="3" aria-label="Import, but only from Replit">
+    <p class="context"><span><b>Step 3 · Bring my app</b></span><span><b>Trying to</b>import name-checker from GitHub</span><span><b>Expecting</b>a list of my repos</span></p>
+    <div class="browser main"><div class="bar"><i></i><i></i><i></i><span>platform.isomorph.ai/import</span></div>
+      <div class="shot"><img src="assets/screens/30.webp" alt="Import existing code: Replit is the only source listed">
+        <i class="ring" data-n="1" style="--x:.176;--y:.22;--w:.808;--h:.12"></i></div></div>
+    <p class="sticker" style="left:820px;top:236px">the only source</p>
+    <div class="card dark" style="position:absolute;left:1250px;top:170px;width:600px"><p class="k">What I expected</p>
+      <h4>My GitHub repos</h4><p>I’d connected GitHub an hour earlier, <em>for this</em>. Is GitHub import planned, or does bringing code work another way?</p></div>
+    <div class="char"><img data-pose="lost" alt="Satyam, confused"></div><span class="emote">?</span>
+    <p class="bubble">Test over. Now the real goal: bring name-checker over. I open <span class="q">Import existing code</span>, and <mark class="bad">Replit is the only source</mark>. My code is on GitHub, which I connected for exactly this.</p>
+  </section>
+
+  <!-- 16 · Use your AI tool -->
+  <section class="slide story" data-act="4" data-meter="40" data-journey="3" aria-label="Use your AI tool">
+    <p class="context"><span><b>Step 3 · Bring my app</b></span><span><b>Trying to</b>bring name-checker in through Claude Code, where I built it</span></p>
+    <div class="browser main"><div class="bar"><i></i><i></i><i></i><span>platform.isomorph.ai/build/ai-tool</span></div>
+      <div class="shot"><img src="assets/screens/44.webp" alt="Build with your AI tool page with stacked titles (Claude Code, Prompt ready, Install Isomorph, Install Isomorph in Claude Code, Paste into Claude Code) and a dense prompt paragraph">
+        <i class="ring" data-n="1" style="--x:.183;--y:.14;--w:.8;--h:.16"></i>
+        <i class="ring" data-n="2" data-step="2" style="--x:.283;--y:.44;--w:.6;--h:.22"></i>
+        <i class="ring" data-n="3" data-step="2" style="--x:.278;--y:.665;--w:.41;--h:.05"></i></div></div>
+    <figure class="zoom" style="left:1250px;top:160px;width:600px;--x:.29;--y:.44;--w:.33;--h:.2;--ar:1.826" data-step="2">
+      <figcaption><span class="num">2</span>The prompt I’m asked to paste</figcaption>
+      <div class="lens"><img src="assets/screens/44.webp" alt="Prompt text: “Install Isomorph, my company’s platform for internal apps, and start it in this project. Run these as written…” followed by npm commands"></div>
+    </figure>
+    <aside class="insight" style="left:1250px;top:510px" data-step="2"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>Cognitive load</h3><p>Every extra word <b>spends limited working memory</b>. Six titles for one action leave less for the one line that matters.</p><p class="src">NN/g, “Minimize Cognitive Load” (Whitenton, 2013)</p></aside>
+    <div class="char"><img data-pose="overwhelmed" alt="Satyam, overwhelmed"></div><span class="emote">@#!</span>
+    <p class="bubble" data-only="1">Another way in: <span class="q">Use your AI tool</span> → Claude Code. <mark class="bad">One step, six headings</mark>: Build with your AI tool, Claude Code, Prompt ready, Install Isomorph…</p>
+    <p class="bubble" data-only="2">Then a dense prompt full of install commands that I’m meant to paste <mark class="bad">without really reading</mark>. The line that matters, <span class="q">“Isomorph continues in Claude Code”</span>, is the smallest text.</p>
+  </section>
+
+  <!-- 17 · My Isomorph CLI? -->
+  <section class="slide story" data-act="4" data-meter="40" data-delta="0" data-journey="3" aria-label="My… Isomorph CLI?">
+    <p class="context"><span><b>Step 3 · Bring my app</b></span><span><b>Trying to</b>connect Claude Code to Isomorph</span></p>
+    <div class="browser main"><div class="bar"><i></i><i></i><i></i><span>platform.isomorph.ai/cli/sign-in</span></div>
+      <div class="shot"><img src="assets/screens/46.webp" alt="“You’re signed in to Isomorph. Paste this code into your Isomorph CLI.” with a code and a Copy button; it expires in 5 minutes">
+        <i class="ring" style="--x:.33;--y:.15;--w:.25;--h:.1"></i></div></div>
+    <figure class="zoom" style="left:1250px;top:160px;width:600px;--x:.32;--y:.12;--w:.36;--h:.3;--ar:1.826">
+      <figcaption>A new tab opens</figcaption>
+      <div class="lens"><img src="assets/screens/46.webp" alt="Sign-in code card"></div>
+    </figure>
+    <aside class="insight" style="left:1250px;top:560px" data-step="2"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>Speak the user’s language</h3><p>Use <b>words people already know</b>, not internal names. “Isomorph CLI” is a product noun I’ve never met.</p><p class="src">Nielsen’s usability heuristic #2 (1994)</p></aside>
+    <div class="char"><img data-pose="puzzled" alt="Satyam, puzzled"></div><span class="emote">??</span>
+    <p class="bubble" data-only="1">A new tab: <span class="q">“You’re signed in to Isomorph. Paste this code into your Isomorph CLI.”</span> <mark class="bad">Signed in again?</mark> And the code expires in 5 minutes.</p>
+    <p class="bubble" data-only="2"><mark class="bad">What’s my “Isomorph CLI”?</mark> The Claude Code window I’m already in, or something else to install? I paste it into Claude Code and hope. <span class="sfx">⸗paste⸗</span></p>
+  </section>
+
+  <!-- 18 · A big choice -->
+  <section class="slide story" data-act="4" data-meter="45" data-journey="3" aria-label="A big choice, no suggestion">
+    <p class="context"><span><b>Step 3 · Bring my app</b></span><span><b>Trying to</b>bring name-checker in</span><span><b>Expecting</b>it keeps my app as is</span></p>
+    <div class="terminal main" role="img" aria-label="Claude Code terminal: Isomorph asks how to bring name-checker over, with three options and no recommendation">
+      <div class="tbar"><i></i><i></i><i></i><span>claude — ~/name-checker</span></div>
+      <p class="src-note">Re-typed from my screenshot</p>
+      <div class="tbody">
+        <p class="bold">You’re signed in to Isomorph, but this folder already has your name-checker app in it, so Isomorph wants you to pick how to bring it over. Which do you want?</p>
+        <p><span class="sel">❯ 1. Rebuild in a new folder</span><br><span class="dim-t">   Makes a copy and rewrites it on Isomorph’s own toolkit.</span></p>
+        <p class="hl"><span class="bold">  2. Host it as it is</span><br><span class="dim-t">   Keeps your current code; only changes sign-in, database, file storage and keys.</span></p>
+        <p><span class="bold">  3. Start a fresh app</span><br><span class="dim-t">   A new, empty Isomorph app, separate from name-checker.</span></p>
+      </div>
+    </div>
+    <p class="sticker" style="left:880px;top:660px" data-step="2">↑ I pick option 2</p>
+    <aside class="insight" style="left:1250px;top:170px" data-step="2"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>The power of defaults</h3><p>A <b>recommended option</b> steers choices more than any explanation. Here there’s none, and no trade-offs.</p><p class="src">Johnson &amp; Goldstein, “Do Defaults Save Lives?” (Science, 2003)</p></aside>
+    <div class="char"><img data-pose="unsure" alt="Satyam, unsure"></div><span class="emote">gulp</span>
+    <p class="bubble" data-only="1">It worked! Back in Claude Code, Isomorph asks how to bring name-checker in. <mark class="bad">Three options, each hard to undo, and none recommended.</mark></p>
+    <p class="bubble" data-only="2">My app already works, so I pick <span class="q">Host it as it is</span>. <span class="sfx">⸗enter⸗</span> Hold that thought.</p>
+  </section>
+
+  <!-- 19 · It fixed things for me (peak) -->
+  <section class="slide story" data-act="4" data-meter="80" data-journey="4" aria-label="It fixed things for me">
+    <p class="context"><span><b>Step 4 · Deploy</b></span><span><b>Trying to</b>deploy name-checker</span><span><b>Expecting</b>a live link</span></p>
+    <div class="terminal main" role="img" aria-label="Claude Code terminal: the first deploy was blocked by two critical security holes in Next.js; Isomorph upgraded Next.js and the scan now passes">
+      <div class="tbar"><i></i><i></i><i></i><span>claude — ~/name-checker · isomorph deploy</span></div>
+      <p class="src-note">Re-typed from my screenshot</p>
+      <div class="tbody">
+        <p><span class="dim-t">$</span> isomorph deploy</p>
+        <p class="hl">✗ Blocked: 2 critical security holes in your web framework (Next.js)</p>
+        <p class="hl good"><span class="bold">Security fix:</span> I updated Next.js from 16.1.6 to 16.3.3. The home, generate and results pages all still load. <span class="bold">The security scan now passes.</span></p>
+        <p class="dim-t">Updated .isomorph/check-report.json · package.json · package-lock.json</p>
+      </div>
+    </div>
+    <p class="sticker good" style="left:900px;top:600px">without me asking</p>
+    <aside class="insight good" style="left:1250px;top:170px"><p class="kicker"><svg><use href="#check"/></svg>Works well · the peak</p>
+      <h3>The promise, on my app</h3><p>It <b>found, fixed and explained</b> two critical holes I didn’t know about.</p><p class="src">Design note: this moment lives in a terminal. The product never shows it off.</p></aside>
+    <div class="char"><img data-pose="amazed" alt="Satyam, amazed"></div><span class="emote">WOW!</span>
+    <p class="bubble"><span class="sfx">⸗deploy⸗</span> First try: <mark class="bad">blocked, two critical security holes</mark> in my app. Isomorph <mark class="good">upgrades Next.js, checks every page still loads, and the scan passes</mark>. Nobody asked it to. That’s the promise!</p>
+  </section>
+
+  <!-- 20 · Isomorph says to ask Isomorph -->
+  <section class="slide story" data-act="4" data-meter="25" data-journey="4!" aria-label="Isomorph says to ask Isomorph">
+    <p class="context"><span><b>Step 4 · Deploy</b></span><span><b>Trying to</b>deploy again after the fix</span><span><b>Expecting</b>live this time</span></p>
+    <div class="terminal main" role="img" aria-label="Claude Code terminal: deploy stopped because hosting an app as it is hasn't been turned on; Isomorph says to ask Isomorph to enable it">
+      <div class="tbar"><i></i><i></i><i></i><span>claude — ~/name-checker · isomorph deploy</span></div>
+      <p class="src-note">Re-typed from my screenshot</p>
+      <div class="tbody">
+        <p class="hl">● I couldn’t deploy it: hosting an app as it is hasn’t been turned on for Vizually yet. <span class="bold">Isomorph says to ask Isomorph to enable it.</span></p>
+        <p><span class="bold">What you need to do:</span> ask Isomorph, or your company admin if they deal with Isomorph, to enable “hosting apps as they are” for Vizually.</p>
+        <p class="dim-t">Once it’s on, tell me and I’ll deploy again. It will ask you for four service keys.</p>
+      </div>
+    </div>
+    <aside class="insight" style="left:1250px;top:170px" data-step="2"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>Goal-gradient effect</h3><p>Effort <b>speeds up near the finish</b>, and so does the pain of a stop. This block hit at the very last step.</p><p class="src">Kivetz, Urminsky &amp; Zheng, J. of Marketing Research (2006)</p></aside>
+    <div class="char"><img data-pose="frustrated" alt="Satyam, frustrated"></div><span class="emote">…what?</span>
+    <p class="bubble" data-only="1">One last step to live. Then: <span class="q">“Isomorph says to ask Isomorph to enable it.”</span> <mark class="bad">Ask Isomorph… to ask Isomorph?</mark></p>
+    <p class="bubble" data-only="2">The option I picked <mark class="bad">isn’t switched on for my company</mark>. Am I the admin? I asked; the email never came. I look for the setting anyway. <mark class="bad">Stuck one step from live.</mark></p>
+  </section>
+
+  <!-- ACT 5 · LOOKING FOR ANSWERS -->
+  <!-- 21 · Where's my app at? -->
+  <section class="slide story" data-act="5" data-meter="20" data-journey="4!" aria-label="Where's my app at?">
+    <p class="context"><span><b>Step 4 · Deploy</b></span><span><b>Trying to</b>find out where name-checker stands</span><span><b>Expecting</b>a status and a next step</span></p>
+    <div class="browser main"><div class="bar"><i></i><i></i><i></i><span>platform.isomorph.ai/apps/name-checker</span></div>
+      <div class="shot"><img data-only="1" src="assets/screens/49.webp" alt="App page for name-checker with two buttons side by side: Continue in your AI tool and Continue building here">
+        <img data-only="2" src="assets/screens/53.webp" alt="Security tab: Dependency risks 1 Failed, scan history with 40 findings (2 blocking) and a table of CVEs" style="position:absolute;left:0;top:0">
+        <i class="ring" data-n="1" data-only="1" style="--x:.68;--y:.15;--w:.29;--h:.06"></i>
+        <i class="ring" data-n="2" data-only="2" style="--x:.395;--y:.215;--w:.29;--h:.14"></i>
+        <i class="ring" data-n="3" data-only="2" style="--x:.8;--y:.78;--w:.14;--h:.11"></i></div></div>
+    <figure class="zoom" style="left:1250px;top:160px;width:600px;--x:.54;--y:.75;--w:.42;--h:.2;--ar:1.83" data-step="2">
+      <figcaption><span class="num">3</span>The fix, described</figcaption>
+      <div class="lens"><img src="assets/screens/53.webp" alt="Finding row: baseline-browser-mapping, fix “Upgrade baseline-browser-mapping from 2.9.19 to 2.11.0”, no fix button"></div>
+    </figure>
+    <aside class="insight" style="left:1250px;top:520px" data-step="2"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>Progressive disclosure</h3><p>Show <b>what most people need first</b> (am I blocked? what’s next?) and keep the CVEs one click deeper.</p><p class="src">NN/g (Nielsen, 2006)</p></aside>
+    <div class="char"><img data-pose="lost" alt="Satyam, lost"></div><span class="emote">?</span>
+    <p class="bubble" data-only="1">I open the web app for answers. name-checker’s page offers <span class="q">Continue in your AI tool</span> and <span class="q">Continue building here</span>, <mark class="bad">but no status: live, blocked or waiting?</mark></p>
+    <p class="bubble" data-only="2">The Security tab: <span class="q">Dependency risks 1 Failed</span>, <span class="q">40 (2 blocking)</span>, a table of CVEs. <mark class="bad">Is this blocking me too?</mark> It writes out the fix, <mark class="bad">but there’s no button to apply it</mark>.</p>
+  </section>
+
+  <!-- 22 · An error I can't act on -->
+  <section class="slide story" data-act="5" data-meter="15" data-journey="4!" aria-label="An error I can't act on">
+    <p class="context"><span><b>Step 4 · Deploy</b></span><span><b>Trying to</b>check whether anything is running</span></p>
+    <div class="browser main"><div class="bar"><i></i><i></i><i></i><span>platform.isomorph.ai/apps/ai-activity</span></div>
+      <div class="shot"><img src="assets/screens/41.webp" alt="AI activity tab with a red banner: “Could not load applications. Name the company in the x-harbour-tenant header. (400 · tenant_required)” next to $0.00, 0% and 0 ms">
+        <i class="ring" data-n="1" style="--x:.172;--y:.185;--w:.815;--h:.065"></i>
+        <i class="ring" data-n="2" data-step="2" style="--x:.355;--y:.445;--w:.635;--h:.12"></i></div></div>
+    <figure class="zoom" style="left:1250px;top:160px;width:600px;--x:.175;--y:.175;--w:.34;--h:.085;--ar:1.824">
+      <figcaption><span class="num">1</span>Can’t dismiss it</figcaption>
+      <div class="lens p1"><img src="assets/screens/41.webp" alt="Red banner: “Could not load applications. Name the company in the x-harbour-tenant header.”"></div>
+    </figure>
+    <aside class="insight" style="left:1250px;top:420px" data-step="2"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>Ambiguity aversion</h3><p>We dislike <b>unknown risks</b> more than known ones. Zeros next to an error could mean “no data yet” or “broken”, so I assume the worst.</p><p class="src">Daniel Ellsberg (1961)</p></aside>
+    <div class="char"><img data-pose="deflated" alt="Satyam, deflated"></div><span class="emote">!!</span>
+    <p class="bubble" data-only="1">On AI activity: <span class="q">“Name the company in the x-harbour-tenant header. (400 · tenant_required)”</span> <mark class="bad">That’s a message for an engineer</mark>, and I can’t dismiss it.</p>
+    <p class="bubble" data-only="2">Next to it: <span class="q">$0.00</span>, <span class="q">0%</span>, <span class="q">0 ms</span>. <mark class="bad">No data yet, or broken?</mark> I can’t tell, so I assume broken.</p>
+  </section>
+
+  <!-- 23 · The answer -->
+  <section class="slide story" data-act="5" data-meter="10" data-journey="4!" aria-label="The answer">
+    <p class="context"><span><b>Step 4 · Deploy</b></span><span><b>Trying to</b>get hosting switched on</span></p>
+    <div class="terminal main" role="img" aria-label="Claude Code explains that being the company admin doesn't help: only Isomorph can turn on hosting as-is, and no timeframe is given">
+      <div class="tbar"><i></i><i></i><i></i><span>claude — ~/name-checker</span></div>
+      <p class="src-note">Re-typed from my screenshot</p>
+      <div class="tbody">
+        <p class="dim-t">&gt; feel free to go ahead with the best possible path from here</p>
+        <p>● I’ve asked Isomorph’s team to turn on “hosting apps as they are” for Vizually. <span class="bold">Being the company admin doesn’t help here: it’s a switch only Isomorph can flip.</span></p>
+        <p class="hl">– <span class="bold">How long:</span> no timeframe is given. Isomorph’s team has to answer.</p>
+        <p>– <span class="bold">What happens next:</span> once they’ve turned it on, say “deploy”. <span class="dim-t">It will ask you for four service keys.</span></p>
+      </div>
+    </div>
+    <aside class="insight" style="left:1250px;top:170px" data-step="2"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>False affordance</h3><p>Something that <b>looks usable but isn’t</b>. “Host it as it is” was offered as a normal choice; my workspace could never use it.</p><p class="src">William Gaver, “Technology Affordances” (CHI, 1991)</p></aside>
+    <div class="char"><img data-pose="deflated" alt="Satyam, deflated"></div><span class="emote">oh.</span>
+    <p class="bubble" data-only="1">I ask Claude Code to sort it out. <span class="q">“Being the company admin doesn’t help here: it’s a switch only Isomorph can flip.”</span></p>
+    <p class="bubble" data-only="2">It has asked Isomorph’s team for me. <span class="q">“No timeframe is given.”</span> <mark class="bad">The option I picked was never open to my company</mark>, and nothing said so when I picked it.</p>
+  </section>
+
+  <!-- 24 · The end... for now -->
+  <section class="slide story" data-act="5" data-meter="10" data-delta="0" data-journey="4!" aria-label="The end, for now">
+    <div class="statement" style="top:230px">
+      <p class="eyebrow">The end… for now</p>
+      <h2>Two apps registered.<br>None live.</h2>
+      <div class="chip-row" style="margin-top:34px;gap:14px">
+        <span class="chip ok" style="font-size:26px;padding:10px 20px">✓ 2 security holes fixed</span>
+        <span class="chip bad" style="font-size:26px;padding:10px 20px">✗ 0 apps live</span>
+        <span class="chip wait" style="font-size:26px;padding:10px 20px">⏳ 1 request waiting · no ETA</span>
+      </div>
+    </div>
+    <div class="ping" style="left:1290px;top:640px"><b>Priya · #studio</b><span class="t">now</span>is name-checker on the new thing yet? can you run “Lumen” for me?</div>
+    <div class="char"><img data-pose="deflated" alt="Satyam, deflated, looking at his phone"></div><span class="emote">sigh</span>
+    <p class="bubble">And <mark class="bad">my teammates are still pinging me</mark>.</p>
+  </section>
+
+  <!-- ACT 6 · HOW IT COULD HAVE ENDED -->
+  <!-- 25 · The curve -->
+  <section class="slide story" data-act="6" aria-label="The curve: peak and end">
+    <div class="curve" role="img" aria-label="Line chart of my motivation across the story. Starts at 75, rises to 80, falls to 30 at the GitHub detour, peaks again at 80 when Isomorph fixed my security holes, then falls to 10 at the end.">
+      <svg viewBox="0 0 1600 560" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFE45C" stop-opacity=".28"/><stop offset="1" stop-color="#FFE45C" stop-opacity="0"/></linearGradient></defs>
+        <g id="curve-g"></g>
+      </svg>
+    </div>
+    <div class="callout-pin peak" id="pin-peak"><img src="assets/avatar/c1-bust.png" alt="">Peak · “it fixed things for me” · 80</div>
+    <div class="callout-pin end" id="pin-end"><img src="assets/avatar/c2-bust.png" alt="">End · “no timeframe” · 10</div>
+    <aside class="insight" style="left:1250px;top:715px;width:610px" data-step="2"><p class="kicker"><svg><use href="#brain"/></svg>Psychology insight</p>
+      <h3>Peak-end rule</h3><p>We remember an experience by its <b>best moment and its last</b>, not the average.</p><p class="src">Kahneman, Fredrickson, Schreiber &amp; Redelmeier (1993)</p></aside>
+    <div class="char"><img data-pose="thoughtful" alt="Satyam, thoughtful, with his notepad"></div>
+    <p class="bubble" style="max-width:740px">My best moment was Isomorph <mark class="good">doing exactly what it promises</mark>. My last was <mark class="bad">an open-ended wait</mark>. That’s the part people remember, and it’s fixable.</p>
+  </section>
+
+  <!-- 26 · What stood out -->
+  <section class="slide story" data-act="6" aria-label="What stood out">
+    <div class="statement" style="left:160px;top:140px;width:1600px"><p class="eyebrow">What stood out</p><h2 style="font-size:60px">Four patterns behind 50 notes on the board</h2></div>
+    <div class="grid" style="left:160px;top:330px;width:1600px;grid-template-columns:repeat(4,1fr)">
+      <div class="card"><p class="k"><span class="tag p1">P1</span>Pattern 1</p><h4>Steps only someone else could finish</h4><p>GitHub owner, “ask Isomorph”, x-harbour-tenant. Each said what stopped, not who could help.</p><p class="ids">2.4 · 2.6 · 4.8 · 5.3 · X1</p></div>
+      <div class="card"><p class="k"><span class="tag p1">P1</span>Pattern 2</p><h4>Setup before anything of mine</h4><p>Terms, admin, GitHub, invites, a name. Each makes sense; together they bury “What are you building?”.</p><p class="ids">1.5 · 2.1 · 2.3 · 2.5 · 3.2</p></div>
+      <div class="card"><p class="k"><span class="tag p2">P2</span>Pattern 3</p><h4>Messages written for engineers</h4><p>x-harbour-tenant, CVE IDs, “Isomorph CLI”. Many builders here aren’t engineers.</p><p class="ids">4.3 · 4.5 · 5.1 · 5.3</p></div>
+      <div class="card"><p class="k"><span class="tag p1">P1</span>Pattern 4</p><h4>Easy to lose my place</h4><p>“Start workspace” instead of my chat; two apps, no single status for “my app”.</p><p class="ids">3.15 · 5.6 · X4</p></div>
+    </div>
+    <div class="char"><img data-pose="thoughtful" alt="Satyam, thoughtful"></div>
+    <p class="bubble" style="top:830px"><mark class="good">Plenty already works</mark>: errors explain the rule, waits show progress, it asks before notifying, and it <mark class="good">fixed my app’s security unasked</mark>.</p>
+  </section>
+
+  <!-- 27 · Direction A -->
+  <section class="slide story redesign" data-act="6" aria-label="Direction A: build first, set up later">
+    <div class="today" style="left:160px;top:150px;width:620px">
+      <p class="label">Today</p>
+      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="shot"><img src="assets/screens/09.webp" alt="Today’s home screen with three setup cards on top"><i class="ring" style="--x:.174;--y:.075;--w:.812;--h:.52"></i></div></div>
+    </div>
+    <div class="whatif" style="left:850px;top:150px;width:960px">
+      <p class="label"><svg width="26" height="26" style="color:var(--yellow)"><use href="#bulb"/></svg>Direction A · Build first, set up later</p>
+      <div class="mock" role="img" aria-label="Sketch of a home screen that opens on “What are you building?” with a prompt box, three starting choices, and setup moved to a quiet line underneath">
+        <div class="mbar"><span class="logo"></span>Vizually Design<span class="sp"></span><span class="av"></span></div>
+        <div class="mbody">
+          <h5>What are you building? <span>Start here. Set up later.</span></h5>
+          <div class="prompt">Describe it, or paste a GitHub link… <span class="go">→</span></div>
+          <div class="opts"><span class="opt">✦ Build something new</span><span class="opt sel">Bring my Claude Code / Codex project</span><span class="opt">Import code</span></div>
+          <div class="later"><b>When you need them:</b><span>GitHub · asked when you save code</span><span>Admin · asked when you go live</span><span>Invite · after your first preview</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="addr" style="left:850px;top:760px;width:960px"><b>Fixes</b><span>2.1</span><span>2.3</span><span>2.5</span><span>3.1</span><span>3.2</span><span>1.5</span></p>
+    <div class="char"><img data-pose="thoughtful" alt="Satyam, thoughtful"></div>
+    <p class="bubble" style="top:800px;max-width:740px">Open on <mark class="good">what I’m here to do</mark>. Ask for GitHub, admin or hosting only at the step that needs it, with one line on why.</p>
+  </section>
+
+  <!-- 28 · Direction B -->
+  <section class="slide story redesign" data-act="6" aria-label="Direction B: bring your admin in, in one click">
+    <div class="today" style="left:160px;top:150px;width:620px">
+      <p class="label">Today</p>
+      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="shot"><img src="assets/screens/23.webp" alt="Today: a red line saying an owner must approve Isomorph on GitHub, with no way to reach them"><i class="ring" style="--x:.18;--y:.112;--w:.34;--h:.05"></i></div></div>
+    </div>
+    <div class="whatif" style="left:850px;top:150px;width:960px">
+      <p class="label"><svg width="26" height="26" style="color:var(--yellow)"><use href="#bulb"/></svg>Direction B · Bring your admin in, in one click</p>
+      <div class="mock" role="img" aria-label="Sketch of a blocked step that offers Send to my GitHub owner with a ready-made note and a visible status: Sent, Waiting, Done">
+        <div class="mbar"><span class="logo"></span>Connect GitHub<span class="sp"></span></div>
+        <div class="mbody">
+          <div class="msg"><h6>Your GitHub owner needs to approve Isomorph</h6><p>Vizually-Design-Studio only allows approved apps. It takes them about a minute.</p>
+            <div class="row" style="margin-top:16px"><span class="btn">Send to my GitHub owner</span><span class="btn ghost">Preview the note</span></div></div>
+          <div class="row" style="margin-top:22px"><span class="pill done">✓ Sent to Ravi · 10:42</span><span class="pill wait">⏳ Waiting</span><span class="pill todo">Done</span></div>
+          <p class="lead" style="margin-top:16px">Meanwhile, keep building. We’ll save your code here and move it to GitHub once approved.</p>
+        </div>
+      </div>
+    </div>
+    <p class="addr" style="left:850px;top:690px;width:960px"><b>Fixes</b><span>2.2</span><span>2.4</span><span>2.6</span><span>4.8</span><span>X1</span></p>
+    <div class="char"><img data-pose="thoughtful" alt="Satyam, thoughtful"></div>
+    <p class="bubble" style="top:800px;max-width:740px">When a step needs someone else: <mark class="good">one button, a ready-made note, and a status I can see</mark>. No guessing, no leaving Isomorph.</p>
+  </section>
+
+  <!-- 29 · Direction C -->
+  <section class="slide story redesign" data-act="6" aria-label="Direction C: every message answers three things">
+    <div class="today" style="left:160px;top:150px;width:620px">
+      <p class="label">Today</p>
+      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="shot"><img src="assets/screens/41.webp" alt="Today: “Name the company in the x-harbour-tenant header. (400 · tenant_required)”"><i class="ring" style="--x:.172;--y:.185;--w:.815;--h:.065"></i></div></div>
+      <p class="note" style="position:relative;margin-top:18px;width:620px">Also: the deploy block (“ask Isomorph to ask Isomorph”) and the GitHub owner error.</p>
+    </div>
+    <div class="whatif" style="left:850px;top:150px;width:960px">
+      <p class="label"><svg width="26" height="26" style="color:var(--yellow)"><use href="#bulb"/></svg>Direction C · Every message answers three things</p>
+      <div class="mock" role="img" aria-label="Sketch of an error message split into three parts: what happened, who can fix it, what you can do now, with technical details hidden behind a link">
+        <div class="mbar"><span class="logo"></span>name-checker · Deploy<span class="sp"></span></div>
+        <div class="mbody">
+          <div class="msg"><h6>Not live yet: one switch is off for your company</h6>
+            <dl class="three">
+              <dt>What happened</dt><dd>Hosting apps “as they are” isn’t turned on for Vizually yet.</dd>
+              <dt>Who can fix it</dt><dd>Isomorph’s team. We’ve asked, and we’ll tell you here when they reply.</dd>
+              <dt>What you can do</dt><dd><b>Preview it privately now</b>, or rebuild on Isomorph’s toolkit (≈ 10 min).</dd>
+            </dl>
+            <p class="details">Details ▸ as_is_not_enabled · request 51b87d25</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="addr" style="left:850px;top:700px;width:960px"><b>Fixes</b><span>2.4</span><span>4.3</span><span>4.5</span><span>5.1</span><span>5.3</span></p>
+    <div class="char"><img data-pose="thoughtful" alt="Satyam, thoughtful"></div>
+    <p class="bubble" style="top:800px;max-width:740px">What happened, who can fix it, <mark class="good">what I can do right now</mark>. The technical bit stays behind “Details”.</p>
+  </section>
+
+  <!-- 30 · Two smaller ones -->
+  <section class="slide story redesign" data-act="6" aria-label="Two smaller directions">
+    <div class="whatif" style="left:160px;top:150px;width:800px">
+      <p class="label"><svg width="26" height="26" style="color:var(--yellow)"><use href="#bulb"/></svg>Recommend a path</p>
+      <div class="mock" role="img" aria-label="Sketch of the bring-your-app choice with a recommended option, one-line trade-offs, and an option that isn't available shown as such">
+        <div class="mbody" style="padding:24px 28px">
+          <p style="font-size:24px;font-weight:700">How should we bring name-checker over?</p>
+          <div class="choice rec"><p class="t">Rebuild on Isomorph’s toolkit <span class="badge">Recommended</span></p><p class="d">≈ 10 min · works today · Isomorph manages access for you</p></div>
+          <div class="choice off"><p class="t">Host it as it is <span class="badge grey">Needs Isomorph to enable</span></p><p class="d">Keeps your code as is · not on for Vizually yet</p></div>
+          <div class="choice"><p class="t">Start a fresh app</p><p class="d">Empty app, separate from name-checker</p></div>
+        </div>
+      </div>
+      <p class="addr" style="position:relative;margin-top:16px"><b>Fixes</b><span>4.7</span><span>X1</span></p>
+    </div>
+    <div class="whatif" style="left:1010px;top:150px;width:800px">
+      <p class="label"><svg width="26" height="26" style="color:var(--yellow)"><use href="#bulb"/></svg>One home for each app</p>
+      <div class="mock" role="img" aria-label="Sketch of an app home with status, the next step, the build chat and preview, regardless of where it was built">
+        <div class="mbody" style="padding:24px 28px">
+          <div class="row"><p style="font-size:30px;font-weight:700">name-checker</p><span class="pill wait">Waiting on Isomorph</span></div>
+          <p class="lead">Built in Claude Code · scan passed · 2 issues fixed</p>
+          <div class="msg" style="margin-top:16px"><h6>Next step</h6><p>Preview privately while you wait for hosting.</p><div class="row" style="margin-top:12px"><span class="btn">Open preview</span><span class="btn ghost">Continue in Claude Code</span></div></div>
+          <p class="lead" style="margin-top:14px">Build chat · Preview · Security · Activity</p>
+        </div>
+      </div>
+      <p class="addr" style="position:relative;margin-top:16px"><b>Fixes</b><span>3.15</span><span>5.6</span><span>X4</span></p>
+    </div>
+    <div class="char"><img data-pose="thoughtful" alt="Satyam, thoughtful"></div>
+    <p class="bubble" style="top:830px;max-width:740px">Recommend the path that <mark class="good">works for my company today</mark>, and give every app one place to come back to.</p>
+  </section>
+
+  <!-- 31 · How we'd know -->
+  <section class="slide story" data-act="6" aria-label="How we'd know it's working">
+    <div class="statement" style="left:160px;top:140px;width:1600px"><p class="eyebrow">How we’d know it’s working</p><h2 style="font-size:60px">Four numbers to watch</h2></div>
+    <div class="grid" style="left:160px;top:330px;width:1600px;grid-template-columns:repeat(4,1fr)">
+      <div class="card"><p class="k">Speed</p><h4>Time to first preview</h4><p>From sign-up to seeing my own app running.</p><p class="ids">Direction A</p></div>
+      <div class="card"><p class="k">Activation</p><h4>Builders who reach live</h4><p>Share of new builders with one live app in their first week.</p><p class="ids">A · C · smaller two</p></div>
+      <div class="card"><p class="k">Recovery</p><h4>Blocked → unblocked</h4><p>Share of blocked deploys resolved within a day.</p><p class="ids">B · C</p></div>
+      <div class="card"><p class="k">Expansion</p><h4>Admin requests sent</h4><p>Builders who bring their IT admin in. My guess: how one builder becomes a company account.</p><p class="ids">B</p></div>
+    </div>
+    <div class="char"><img data-pose="thoughtful" alt="Satyam, thoughtful"></div>
+    <p class="bubble" style="top:830px;max-width:740px">Not more sign-ups: <mark class="good">more builders with one app live, sooner</mark>, who bring IT along with them.</p>
+  </section>
+
+  <!-- 32 · Questions + close -->
+  <section class="slide story" data-act="6" aria-label="Questions and closing">
+    <div class="statement" style="left:160px;top:140px;width:1600px"><p class="eyebrow">Questions I’d love your view on</p></div>
+    <div class="grid" style="left:160px;top:215px;width:1600px;grid-template-columns:repeat(5,1fr);gap:20px">
+      <div class="card dark"><p class="k">Who</p><p>Who signs up most: builders exploring, or IT after a demo?</p></div>
+      <div class="card dark"><p class="k">Path</p><p>Web builder or AI tool: which is the main path?</p></div>
+      <div class="card dark"><p class="k">Sign-up</p><p>Only work email: is the drop-off worth tidy workspaces?</p></div>
+      <div class="card dark"><p class="k">Session one</p><p>Should it end with a preview, or a live link?</p></div>
+      <div class="card dark"><p class="k">Alone?</p><p>Can a builder finish alone, or is an admin always needed?</p></div>
+    </div>
+    <div class="quote" style="left:470px;top:530px;width:1290px" data-step="2">
+      <p class="from">The story I want every builder to tell</p>
+      <blockquote style="font-size:36px">“Isomorph fixed two critical security holes in my app <mark>without being asked</mark>.” Sooner, and without a “no timeframe” at the end.</blockquote>
+    </div>
+    <p class="note" style="left:470px;top:860px;width:1100px" data-step="2"><b>Not tested yet:</b> admin view and review queue, invite and admin emails, a teammate opening a live app.<br>Satyam Gopal · Product designer</p>
+    <div class="char"><img data-pose="thoughtful" alt="Satyam, thoughtful"></div>
+  </section>
+
+  <!-- 33 · Appendix -->
+  <section class="slide story" data-act="7" aria-label="Appendix: everything else on the board">
+    <div class="statement" style="left:160px;top:130px;width:1600px"><p class="eyebrow">Appendix</p><h2 style="font-size:52px">Everything else on the board (small polish)</h2></div>
+    <table class="table" style="top:330px">
+      <thead><tr><th>ID</th><th>What</th></tr></thead>
+      <tbody>
+        <tr><td>3.5</td><td>The page frame (top bar, side padding) takes space while building.</td></tr>
+        <tr><td>3.8</td><td>The chat opens on a message; the input sits at the bottom.</td></tr>
+        <tr><td>3.11</td><td>“Saved 17:36:20”: does it need to be on this screen?</td></tr>
+        <tr><td>3.13</td><td>“Working on your app” and “Thinking…” shown side by side.</td></tr>
+        <tr><td>5.5</td><td>“Open in Reliability →” could read “View full details ↗”.</td></tr>
+        <tr><td>X3</td><td>Blank loaders; a skeleton would help.</td></tr>
+        <tr><td>X5</td><td>Reliability has no real empty state; Integrations is a wall of text.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="progress" aria-hidden="true"></div>
+  <nav class="nav" aria-label="Story navigation">
+    <span class="stepdots" aria-hidden="true"></span>
+    <span class="count" aria-hidden="true"></span>
+    <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </nav>
+  <p id="live" class="sr-only" aria-live="polite"></p>
+</main>
+
+<script>
+/* Recap curve (slide 25), drawn from the same numbers as the meter. */
+(() => {
+  const ss = [...document.querySelectorAll('.slide[data-meter]')];
+  const pts = ss.map((s) => +s.dataset.meter), acts = ss.map((s) => s.dataset.act);
+  const W = 1600, top = 40, bot = 500, n = pts.length;
+  const x = (i) => 40 + (i * (W - 80)) / (n - 1), y = (v) => bot - ((bot - top) * v) / 100;
+  let g = '';
+  [0, 50, 100].forEach((v) => { g += `<line class="axis" x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="-8" y="${y(v) + 7}" text-anchor="end">${v}</text>`; });
+  const names = { 1: 'ITCH', 2: 'GETTING IN', 3: 'DETOUR', 4: 'MY APP', 5: 'ANSWERS' };
+  let start = 0;
+  acts.forEach((a, i) => {
+    if (i === n - 1 || acts[i + 1] !== a) {
+      const x0 = x(start) - 20, x1 = x(i) + 20;
+      if (+a % 2 === 0) g += `<rect class="act-band" x="${x0}" y="${top - 30}" width="${x1 - x0}" height="${bot - top + 30}"/>`;
+      g += `<text class="act-name" x="${(x0 + x1) / 2}" y="${bot + 44}" text-anchor="middle">${names[a] || ''}</text>`;
+      start = i + 1;
+    }
+  });
+  const d = pts.map((v, i) => `${i ? 'L' : 'M'}${x(i)},${y(v)}`).join(' ');
+  g += `<path class="area" d="${d} L${x(n - 1)},${bot} L${x(0)},${bot} Z"/><path class="line" d="${d}"/>`;
+  pts.forEach((v, i) => { g += `<circle class="pt" cx="${x(i)}" cy="${y(v)}" r="9"/>`; });
+  document.getElementById('curve-g').innerHTML = g;
+  const peakI = pts.lastIndexOf(80), endI = n - 1;
+  const pk = document.getElementById('pin-peak'), pe = document.getElementById('pin-end');
+  pk.style.left = `${160 + x(peakI) - 60}px`; pk.style.top = `${150 + y(pts[peakI]) - 100}px`;
+  pe.style.left = `${160 + x(endI) - 440}px`; pe.style.top = `${150 + y(pts[endI]) - 110}px`;
+})();
+</script>
+<script src="story.js"></script>
+</body>
+</html>

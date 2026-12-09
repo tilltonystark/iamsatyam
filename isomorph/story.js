@@ -57,7 +57,24 @@
     });
   }
 
-  const stepsOf = (s) => Math.max(1, ...[...s.querySelectorAll('[data-step],[data-only]')].map((e) => +(e.dataset.step || e.dataset.only)));
+  // step values are "n" or a range "a-b" (a bubble that stays while its step is split into one card per step)
+  const range = (v) => { const [a, b] = String(v).split('-').map(Number); return [a, b || a]; };
+  const stepsOf = (s) => Math.max(1, ...[...s.querySelectorAll('[data-step],[data-only]')].map((e) => range(e.dataset.step || e.dataset.only)[1]));
+  // one thing to read at a time: when a step brings in a card, earlier cards leave and the screenshot fades back
+  const SCREEN = '.browser.main, .terminal.main, .curve, .callout-pin';
+  const KEEP = '.bubble, .char, .emote, .context';
+  function focus(s) {
+    const kids = [...s.children].filter((e) => !e.matches(KEEP));
+    const at = (e) => { const v = e.dataset.step || e.dataset.only; return v ? range(v)[0] : 0; };
+    const isCard = (e) => !e.matches('.sticker') && !e.matches(SCREEN);
+    const carded = kids.some((e) => at(e) === step && step > 1 && isCard(e));
+    kids.forEach((e) => {
+      const a = at(e), screen = e.matches(SCREEN);
+      e.classList.toggle('is-dim', carded && a === 0 && screen);
+      if (a === 0) e.classList.toggle('is-hidden-step', carded && !screen);
+      else if (a < step) e.classList.add('is-hidden-step');
+    });
+  }
   let cur = 0, step = 1;
 
   function fit() {
@@ -76,8 +93,9 @@
       el.setAttribute('aria-hidden', on ? 'false' : 'true');
       el.inert = !on;
     });
-    s.querySelectorAll('[data-step]').forEach((e) => e.classList.toggle('is-hidden-step', +e.dataset.step > step));
-    s.querySelectorAll('[data-only]').forEach((e) => e.classList.toggle('is-hidden-step', +e.dataset.only !== step));
+    s.querySelectorAll('[data-step]').forEach((e) => e.classList.toggle('is-hidden-step', range(e.dataset.step)[0] > step));
+    s.querySelectorAll('[data-only]').forEach((e) => { const [a, b] = range(e.dataset.only); e.classList.toggle('is-hidden-step', step < a || step > b); });
+    focus(s);
     showPose(s, fresh);
 
     // act colour + label

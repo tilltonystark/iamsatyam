@@ -3,6 +3,7 @@
 // The count lives in one Durable Object, so every visit is counted exactly once with no race.
 // GET returns the count; POST (sent once per browser by assets/rail.js) adds one first.
 import { DurableObject } from 'cloudflare:workers';
+import { gate, GATE_PATH } from './gate.js';
 
 const HEAD_START = 800; // the site shows visitors counted from Nov 2026 plus 800
 
@@ -17,6 +18,8 @@ export class Visitors extends DurableObject {
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
+    // Private Isomorph Part 2 story: login first (gate.js).
+    if (pathname === GATE_PATH || pathname.startsWith(`${GATE_PATH}/`)) return gate(request, env);
     // v1 case study pages are gone: send old links to the matching case study on the homepage.
     if (pathname.startsWith('/work/')) {
       const slug = pathname.match(/^\/work\/(zorro|jumbo)(?:\.html)?\/?$/)?.[1];

@@ -17,3 +17,4 @@ package-lock.json
 tools
 media-src
 wrangler.preview.jsonc
+gate.js

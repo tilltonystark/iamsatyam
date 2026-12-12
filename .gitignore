@@ -1,3 +1,5 @@
 .wrangler/
 node_modules/
 .DS_Store
+# Private Isomorph Part 2 story: deployed from this disk only, never pushed (the repo is public)
+isomorph/automations/

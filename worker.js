@@ -18,7 +18,8 @@ export class Visitors extends DurableObject {
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
-    // Private Isomorph Part 2 story: login first (gate.js).
+    // Private Isomorph Part 2 story: login first (gate.js). /isomorph/case-study/part2/ is a second address for it.
+    if (/^\/isomorph\/case-study\/part-?2(\/.*)?$/.test(pathname)) return Response.redirect(new URL(`${GATE_PATH}/`, request.url), 301);
     if (pathname === GATE_PATH || pathname.startsWith(`${GATE_PATH}/`)) return gate(request, env);
     // v1 case study pages are gone: send old links to the matching case study on the homepage.
     if (pathname.startsWith('/work/')) {

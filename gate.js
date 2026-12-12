@@ -48,6 +48,9 @@ export async function gate(request, env) {
     });
   }
 
+  // the login page's own pictures are the only files served without the cookie
+  if (/^\/isomorph\/automations\/login-(hopeful|sheepish)\.webp$/.test(url.pathname)) return env.ASSETS.fetch(request);
+
   if (!same(cookieOf(request), token)) {
     // Only the page itself shows the login; its files answer 401 so nothing leaks.
     const isPage = url.pathname === GATE_PATH || url.pathname === `${GATE_PATH}/` || url.pathname.endsWith('.html');
@@ -105,7 +108,7 @@ button:focus-visible{outline:3px solid #6a5ae0;outline-offset:3px}
     <span class="pill">Part 2 · Browser automations</span>
     <h1>This story is private.</h1>
     <p class="lede">Log in with the email and password you were sent to read it.</p>
-    <div class="who in d2"><img src="/isomorph/assets/avatar/poses/${failed ? 'sheepish' : 'hopeful'}.png" alt="" width="180" height="176"><p class="bubble">${failed ? 'Hmm, that didn’t match. Try again?' : 'Come on in, it’s about 8 minutes.'}</p></div>
+    <div class="who in d2"><img src="${GATE_PATH}/login-${failed ? 'sheepish' : 'hopeful'}.webp" alt="" width="180" height="176"><p class="bubble">${failed ? 'Hmm, that didn’t match. Try again?' : 'Come on in, it’s about 8 minutes.'}</p></div>
   </section>
   <form class="in d3${failed ? ' shake' : ''}" method="post" action="${GATE_PATH}/login">
     <h2>Log in</h2>

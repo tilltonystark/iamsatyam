@@ -4,7 +4,7 @@
 // background colour, the JSON loads, its fonts and images decode, and only then does the artwork resolve in
 // and start at 0s, so it never plays half-loaded. Off screen (or sheet closed) the motion pauses.
 // Reduced motion: the settled last frame is shown, still.
-const sheet = document.getElementById('swipe');
+const sheet = document.querySelector('[data-swipe]');
 if (sheet) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -221,7 +221,7 @@ if (sheet) {
       title.textContent = parts[0]?.textContent.trim() || '';
       subtitle.textContent = parts[1]?.textContent.trim() || '';
       const filter = card.dataset.filter;
-      category.textContent = sheet.querySelector(`.swipe-chip[data-filter="${filter}"]`)?.textContent.trim() || filter;
+      category.textContent = sheet.querySelector(`.swipe-chip[data-filter="${filter}"]`)?.textContent.trim() || '';
       count.textContent = `${index + 1} / ${total}`;
     }
 

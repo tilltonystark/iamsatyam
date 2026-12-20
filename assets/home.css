@@ -9,27 +9,6 @@
 
 /* ── Sidebar cards ── */
 .card-video { border-radius: var(--radius-small); aspect-ratio: 235 / 156; }
-.card-swipe {
-  display: grid; border-radius: var(--radius-small);
-  width: min(100%, var(--size-swipe-card)); /* fills the sidebar up to 276px, then stays that size */
-  text-align: left;
-}
-.card-swipe > * { grid-area: 1 / 1; }
-.card-swipe > picture img { height: auto; }
-.card-swipe .label {
-  justify-self: stretch; align-self: start;
-  margin: calc(var(--gap-stack) + var(--gap-hair)) var(--gap-group); /* label top-left, arrow top-right */
-  display: flex; align-items: center; justify-content: space-between; gap: var(--gap-inline);
-  color: var(--text-muted); transition: color var(--dur-hover) ease;
-  position: relative; z-index: 1;
-}
-.card-swipe .label img { width: 9px; height: auto; opacity: .7; rotate: -45deg; transition: translate var(--dur-hover) ease; }
-@media (hover: hover) and (pointer: fine) {
-  .card-swipe:hover .label { color: var(--text-strong); }
-  .card-swipe:hover .label img { translate: 1px -1px; }
-}
-.card-swipe:active { scale: var(--press-scale); }
-.card-swipe { transition: scale var(--dur-press) var(--ease-enter); }
 
 /* ── About (dark card) ── */
 .about {
@@ -176,13 +155,6 @@
   .photos { overflow-x: clip; }
 }
 @media (max-width: 719px) {
-  .card-swipe { width: 100%; block-size: calc(var(--size-swipe-card) * 178 / 235); background: var(--bg-sunken); }
-  .card-swipe > picture {
-    inline-size: min(100%, calc(var(--size-swipe-card) + var(--gap-section)));
-    min-block-size: 0; justify-self: center;
-    mask-image: linear-gradient(to right, transparent, var(--text-strong) var(--gap-inline), var(--text-strong) calc(100% - var(--gap-inline)), transparent);
-  }
-  .card-swipe > picture img { height: 100%; object-position: center bottom; }
   .about { min-height: 0; padding-block-start: 0; }
   .about-badge { position: relative; right: auto; top: auto; align-self: center; order: -1; }
   .about-text { max-width: none; }

@@ -9,7 +9,8 @@
     "swipe": "node tools/swipe-file.mjs"
   },
   "devDependencies": {
-    "sharp": "^0.34.0",
-    "puppeteer-core": "^23.0.0"
+    "lenis": "^1.3.32",
+    "puppeteer-core": "^23.0.0",
+    "sharp": "^0.34.0"
   }
 }

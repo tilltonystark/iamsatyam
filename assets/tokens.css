@@ -154,11 +154,11 @@
   --bezel-lg: 7px;              /* phone frame, case study size */
 
   /* ELEVATION: layered, so shadows read as physical */
-  --shadow-photo: 0 0 0 .5px var(--black-a5), 0 4px 4px -2px rgb(0 0 0 / .1);   /* polaroids, app icons */
-  --shadow-card: 0 0 1px rgb(0 0 0 / .31), 0 5px 6px -4px rgb(0 0 0 / .12);     /* pinned note card */
-  --shadow-screen: 0 1px 3px var(--black-a8), 0 24px 60px -32px rgb(0 0 0 / .35); /* loose screenshots */
+  --shadow-photo: 0 0 0 .5px var(--black-a5), 0 2px 8px -2px rgb(0 0 0 / .05);   /* polaroids, app icons */
+  --shadow-card: 0 0 1px rgb(0 0 0 / .18), 0 4px 12px -6px rgb(0 0 0 / .07);     /* pinned note card */
+  --shadow-screen: 0 1px 3px var(--black-a5), 0 24px 60px -32px rgb(0 0 0 / .18); /* loose screenshots */
   --shadow-device: 0 2px 6px rgb(0 0 0 / .12), 0 30px 60px -30px rgb(0 0 0 / .45); /* phones, case study size */
-  --shadow-device-sm: 0 1px 3px rgb(0 0 0 / .12), 0 14px 28px -14px rgb(0 0 0 / .45); /* phones, homepage size (half) */
+  --shadow-device-sm: 0 1px 3px rgb(0 0 0 / .08), 0 14px 28px -14px rgb(0 0 0 / .22); /* phones, homepage size (half) */
   --shadow-highlight: inset 0 1px 1px rgb(255 255 255 / .25);                    /* close button */
 
   /* LAYOUT, read from the Figma layout grid: 12 columns, 12 gutter, 24 margin, at 1024.

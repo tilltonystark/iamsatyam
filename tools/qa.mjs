@@ -45,7 +45,6 @@ const check = async (frame, label) => frame.evaluate(async label => {
     const navLinks = [...mobileNav.querySelectorAll('a')];
     if (dot.width || navLinks.some(link => link.getBoundingClientRect().height < 44) ||
         new Set(navLinks.map(link => link.getBoundingClientRect().top)).size !== 1) issues.push('mobile navigation does not fit one row of touch targets');
-    if (Math.abs(R('.card-swipe').width - R('.rail').width) > 1) issues.push('Swipe file card does not fill the mobile rail');
     const logoCenters = [...document.querySelectorAll('.logo-track .logos:first-child li')].map(logo => {
       const rect = logo.getBoundingClientRect();
       return rect.top + rect.height / 2;

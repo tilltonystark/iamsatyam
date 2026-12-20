@@ -102,7 +102,10 @@
   --type-title: var(--weight-semibold) var(--size-28) / 32px var(--font);   /* case study title, page title */
   --type-heading: var(--weight-semibold) var(--size-18) / 24px var(--font); /* section heading, "Just a designer" */
   --type-body: var(--weight-regular) var(--size-body-fluid) / 1.5 var(--font); /* every paragraph, caption, chip, fact: 14px at 1024 → 15px at 1440+, 15px on phones */
+  --size-display: clamp(26px, calc(26px + (100vw - 1024px) * 10 / 416), 36px); /* hero title: 26px at 1024 → 36px at 1440+ */
+  --type-display: var(--weight-560) var(--size-display) / 1.1 var(--font); /* the one hero line in the left column */
   --type-label: var(--weight-medium) var(--size-label-fluid) / 18px var(--font); /* uppercase: fact names, Before/Chosen: 12px → 13px, 13px on phones */
+  --track-display: -.032em; /* big type sits tighter */
   --track-title: -.024em;
   --track-heading: -.03em;
   --track-body: -.013em;
@@ -136,6 +139,8 @@
   --gap-home-work-start: var(--px-32);
   --gap-home-projects: var(--px-24);
   --gap-work-group: var(--px-64); /* between project groups on the homepage: far more than image → caption (16), so each caption reads with the images above it */
+  --gap-intro: var(--px-28);   /* between the blocks of the left intro column */
+  --pad-cta: var(--px-12) var(--px-20); /* the Book a call button: 44px tall */
   --gap-end: var(--px-64);      /* page bottom, sidebar top to first card */
   --pad-chip: 7px var(--px-12); /* figma 7/12: keeps chips 28px tall */
   --pad-card: var(--px-12) var(--px-16);
@@ -206,7 +211,7 @@
 
 /* Phones read up close: keep the larger sizes there. */
 @media (max-width: 719px) {
-  :root { --size-body-fluid: var(--size-15); --size-label-fluid: var(--size-13); }
+  :root { --size-body-fluid: var(--size-15); --size-label-fluid: var(--size-13); --size-display: var(--size-28); }
 }
 
 /* On the dark About card the same four text roles map to light greys. Never a fifth role. */

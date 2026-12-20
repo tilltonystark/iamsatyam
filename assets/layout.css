@@ -34,12 +34,13 @@ html { overscroll-behavior-y: none; }
 
 /* ── Sidebar (rail) ── */
 .rail {
-  grid-column: 1 / span 3;
+  grid-column: 1 / span 4;
+  padding-inline-end: var(--gap-section); /* air between the intro and the work */
   position: sticky;
   top: 0;
   align-self: start;
   height: 100dvh;                 /* the sidebar holds still while the content scrolls */
-  overflow: visible;              /* the meta row may run into the air column, as in Figma */
+  overflow-y: auto;               /* short screens: the intro scrolls itself instead of being cut */
   scrollbar-width: none;
   display: flex;
   flex-direction: column;
@@ -59,40 +60,6 @@ html { overscroll-behavior-y: none; }
   .rail-social a:active { scale: var(--press-scale); }
 }
 
-/* Nav: at the top of the sidebar, under the meta row. A small square marks the active item and
-   slides to whichever item becomes active. Muted → body on hover → strong when active. */
-.rail-nav { position: relative; padding-top: var(--gap-list); }
-.rail-nav ul { display: flex; flex-direction: column; gap: var(--gap-inline); }
-
-/* Book a call: the one filled button in the sidebar, 16px under the nav. */
-.rail-cta {
-  align-self: flex-start; margin-top: var(--gap-group);
-  padding: var(--pad-chip); border-radius: var(--radius-pill);
-  font-size: var(--size-nav);
-  background: var(--bg-action); color: var(--text-on-action);
-  transition: background-color var(--dur-hover) ease;
-}
-@media (hover: hover) and (pointer: fine) { .rail-cta:hover { background: var(--bg-inverse); } }
-@media (prefers-reduced-motion: no-preference) {
-  .rail-cta { transition: background-color var(--dur-hover) ease, scale var(--dur-press) var(--ease-enter); }
-  .rail-cta:active { scale: var(--press-scale); }
-}
-.rail-nav .t-label { font-size: var(--size-nav); letter-spacing: var(--track-nav); text-transform: none; }
-.rail-nav a { display: inline-block; color: var(--text-muted); font-weight: var(--weight-nav); transition: color var(--dur-hover) ease; }
-.rail-nav a[aria-current] { color: var(--text-strong); font-weight: var(--weight-nav-active); letter-spacing: var(--track-nav); }
-@media (hover: hover) and (pointer: fine) {
-  .rail-nav a:hover { color: var(--text-body); }
-  .rail-nav a[aria-current]:hover { color: var(--text-strong); }
-}
-.nav-dot {
-  position: absolute; left: 0; top: 0;  /* an indicator over the list, placed by assets/rail.js */
-  width: var(--gap-tight); height: var(--gap-tight);
-  background: var(--text-strong);
-  pointer-events: none;
-  opacity: 0;
-}
-.nav-dot.is-placed { opacity: 1; }
-.nav-dot.is-live { transition: transform var(--dur-follow) var(--ease-enter); }
 
 /* ── Content column: an 8-column subgrid, so blocks share the page's columns ── */
 .content {
@@ -116,9 +83,6 @@ html { overscroll-behavior-y: none; }
 .feature.is-flipped > .feature-text { grid-column: 1 / span 3; grid-row: 1; }
 .feature.is-wide > * { grid-column: 1 / -1; grid-row: auto; }
 
-@media (max-width: 899px) {
-  .rail { grid-column: 1 / span 4; }
-}
 /* Short screens: the nav must stay pinned, so the least important card (.rail-optional) steps aside. */
 @media (min-width: 720px) and (max-height: 659px) {
   .rail .rail-optional { display: none; }
@@ -130,27 +94,8 @@ html { overscroll-behavior-y: none; }
 
 @media (max-width: 719px) {
   .page { --grid-columns: 4; --grid-margin: var(--px-16); }
-  .rail {
-    grid-column: 1 / -1; position: static; height: auto; overflow: visible; padding-bottom: 0;
-    display: grid; grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--gap-stack);
-  }
+  .rail { grid-column: 1 / -1; position: static; height: auto; overflow: visible; padding-inline-end: 0; padding-bottom: 0; }
   .rail-meta { flex-wrap: wrap; row-gap: var(--gap-hair); }
-  .rail-cta { grid-column: 2; grid-row: 1; margin: 0; align-self: center; }
-  .rail-nav, .rail-stack { grid-column: 1 / -1; }
-  .rail-nav {
-    padding: var(--gap-hair);
-    border: thin solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface);
-  }
-  .rail-nav ul { flex-direction: row; }
-  .rail-nav li { flex: 1 1 auto; min-inline-size: 0; }
-  .rail-nav a {
-    display: grid; place-items: center; min-block-size: var(--size-touch-target);
-    padding-inline: var(--gap-tight); border-radius: var(--radius-small);
-    text-align: center; touch-action: manipulation;
-  }
-  .rail-nav a[aria-current] { background: var(--bg-sunken); }
-  .rail-nav .nav-dot { display: none; }
   .rail-stack { margin: 0; padding: 0; }
   .rail .rail-social { display: none; }
   .rail-social.is-end { display: flex; }

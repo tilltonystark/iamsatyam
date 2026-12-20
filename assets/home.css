@@ -10,31 +10,33 @@
 /* ── Sidebar cards ── */
 .card-video { border-radius: var(--radius-small); aspect-ratio: 235 / 156; }
 
-/* ── About (dark card) ── */
-.about {
-  position: relative; overflow: hidden;
-  display: flex; flex-direction: column; justify-content: space-between; gap: var(--gap-section);
-  min-height: 271px;
-  padding: calc(var(--gap-section) + var(--gap-inline)) var(--gap-section) var(--gap-section);
-  border-radius: var(--radius-large);
-  background: var(--bg-inverse);
+/* ── Intro (left column): title, a line for founders, Book a call, Worked for ── */
+.intro { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gap-group); padding-top: var(--gap-section); }
+.intro-title { font: var(--type-display); letter-spacing: var(--track-display); color: var(--text-strong); text-wrap: balance; }
+.intro-text { font: var(--type-lead); font-weight: var(--weight-regular); letter-spacing: var(--track-body); color: var(--text-body); max-width: var(--measure); text-wrap: pretty; }
+.intro-cta {
+  margin-top: var(--gap-tight);
+  padding: var(--pad-cta); border-radius: var(--radius-pill);
+  font: var(--type-body); font-weight: var(--weight-medium); letter-spacing: var(--track-body);
+  background: var(--bg-action); color: var(--text-on-action);
 }
-.about-text { display: flex; flex-direction: column; gap: var(--gap-group); max-width: min(100% - 217px, 560px); position: relative; z-index: 1; } /* everything left of the badge (169 + 46 in from the edge), up to a comfortable line; Figma: 366 at 1024 */
-.about-text .hello { font-size: var(--size-lead); color: var(--text-strong); }
-.about-text p { color: var(--text-muted); text-wrap: pretty; }
-.about-text p em { font-weight: var(--weight-regular); color: var(--text-body); }
-.about-badge { position: absolute; top: 0; right: 46px; width: 169px; pointer-events: none; } /* hangs from the top edge, 46px in from the right (Figma) */
-.about-divider { position: absolute; left: 0; top: 222px; width: 317px; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .intro-cta:hover { background: var(--bg-inverse); } }
+@media (prefers-reduced-motion: no-preference) {
+  .intro-cta { transition: background-color var(--dur-hover) ease, scale var(--dur-press) var(--ease-enter); }
+  .intro-cta:active { scale: var(--press-scale); }
+}
+.rail > .worked-for { padding-top: var(--gap-intro); }
 .worked-for { display: flex; flex-direction: column; gap: var(--gap-inline); position: relative; z-index: 1; }
 .worked-for-head { display: flex; align-items: center; justify-content: space-between; }
 .logo-pause, .logos.logo-copy { display: none; }
 .worked-for .t-label { color: var(--text-faint); }
+.logos img { filter: brightness(.7); } /* the #a3a3a3 logo files, darkened to read on the light page */
 .logos { display: flex; align-items: center; gap: var(--gap-stack) var(--gap-list); flex-wrap: wrap; }
 .logos a { display: block; position: relative; padding-block: var(--gap-inline); margin-block: calc(-1 * var(--gap-inline)); } /* taller tap target, same layout */
 .logos a:focus-visible::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: var(--px-2); block-size: var(--px-2); background: var(--text-muted); }
 @media (hover: hover) and (pointer: fine) {
   .logos img { transition: filter var(--dur-hover) ease; }
-  .logos a:hover img { filter: brightness(1.45); } /* the grey logo lifts toward white on the dark card */
+  .logos a:hover img { filter: brightness(.25); } /* the grey logo darkens toward black on hover */
 }
 /* Logos keep the size Figma draws each one at (372:51474); width/height live on the <img>. */
 
@@ -149,15 +151,10 @@
 
 /* ── Smaller screens ── */
 @media (max-width: 899px) {
-  .about-badge { right: -24px; }
-  .about-text { max-width: 60%; }
   .step + .step::before, .process-end { display: none; }
   .photos { overflow-x: clip; }
 }
 @media (max-width: 719px) {
-  .about { min-height: 0; padding-block-start: 0; }
-  .about-badge { position: relative; right: auto; top: auto; align-self: center; order: -1; }
-  .about-text { max-width: none; }
   .process-board { padding-top: var(--gap-section); }
   .process-row { width: 100%; }
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-section) var(--gap-stack); }
